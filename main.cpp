@@ -3,9 +3,9 @@
 
 int main()
 {
-    LCD.WriteLine("Hello World!");
     FEHImage diplomacy;
-    diplomacy.Open();
+    diplomacy.Open("Images/card_spritesheet.png");
+    diplomacy.Draw(0, 0);
     while (1) {
 
         LCD.Update();

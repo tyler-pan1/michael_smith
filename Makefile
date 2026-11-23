@@ -28,8 +28,6 @@ ifeq ($(OS),Windows_NT)
 		( if exist "$(LIBRARYREPO)" \
 		( \
 			cd $(LIBRARYREPO) && \
-			$(GITBINARY) stash && \
-			$(GITBINARY) pull && \
 			cd .. \
 		) \
 		else \
