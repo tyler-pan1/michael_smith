@@ -1,0 +1,135 @@
+PSUEDOCODE
+------------------------------
+Naming Conventions
+------------------------------
+Edition:    the extra diffractive layer on top of a card (e.g. foil, polychrome), 
+            only giving extra bonuses.
+
+Enhancement:    the change of material of a card (e.g. glass, stone), fundamentally 
+                altering the playstyle of the card in some cases 
+
+Round: One cycle within a match: the player plays or sacrifices cards, combat
+       resolves (player attacks, then the enemy attacks), the win/lose check
+       happens, and the player draws a card and gains energy.
+
+Match: A single fight against one opponent, made up of rounds, ending when the
+       scale reaches the win or lose margin (10). Energy resets to its base
+       value at the start of each match.
+
+Run:    A full game, starting from the beginning deck generation to when the player
+        loses, consisting of Matches.
+
+Scale:  The win/lose meter. Equal to damage dealt to the opponent minus damage
+        dealt to the player; reaching +10 wins the match, -10 loses it.
+
+Energy: The resource spent to play cards. Gained by sacrificing cards on the
+        field and by the per-round increase.
+
+Sacrifice: Removing a card from the field to refund its energy cost.
+
+Overkill: Damage beyond a card's remaining health, which goes onto the scale.
+          The final lead past the win margin also pays out as bonus chips.
+
+Chips: The currency earned after a won match, spent in the shop.
+
+------------------------------
+Global Variables/Constants
+------------------------------
+START_BASE_ENERGY = 4
+START_ENERGY_PER_ROUND = 2
+START_HAND_SIZE = 4
+WIN_MARGIN = 10
+FIELD_SIZE = 4
+
+baseEnergy = START_BASE_ENERGY
+handSize = START_HAND_SIZE
+energyPerRound = START_ENERGY_PER_ROUND
+
+------------------------------
+Classes
+------------------------------
+/*
+Card
+
+Playing card class, holding card rank, suit, startingHealth, health, damage, cost, edition, 
+and enhancement. Manages card upgrading (partially), card graphical drawing (using image library),
+accessing and changing playing card stats, and taking/recieving damage. Includes 3 enum classes 
+called Suit (four suits), Enhancement (card upgrades), and Edition (foil, holographic, polychrome).
+function definitions:
+    Card (int rank, Suit suit = Suit::Clubs):
+        constructor, takes a rank and Suit enum constant (optional, default clubs)
+        ensures: 
+            rank 
+            default health, damage, and cost initialized from the rank and suit.
+            enhancement and edition initialized to None
+    int takeDamage (int damage):
+        takes incoming damage and subtracts it from health until health == 0 and
+        returns overkill amount
+        requires:
+            damage >= 0
+        ensures:
+            health after execution = health - damage > 0 ? health - damage : 0
+            returns damage - health > 0 ? damage - health : 0
+        
+*/
+enum class Suit {Clubs, Hearts, Diamonds, Spades};
+enum class Enhancement {None, Stone, Glass, Gold};
+enum class Edition {None, Foil, Holographic, Polychrome};
+
+class Card {
+    public:
+        Card (int rank, Suit suit = Suit::Clubs) // default clubs as suit
+    all variables will be defined private, with public getter and setter for each
+};
+
+
+/*
+Deck
+
+A dynamic multiset-ish class, without a defined size, holding player cards
+and managing drawing and adding cards.
+
+function descriptions:
+    Deck():
+        no arg constructor for the class, initializes the deck object to hold
+        the default cards
+        ensures:
+            this has 13 cards, one of each rank, all clubs
+
+    Card draw():
+        randomly chooses a card from within this, removes it from this, and
+        returns it
+        requires:
+            this is not empty
+        ensures:
+            returned Card was in this before execution
+            this contains one fewer copy of the returned Card after execution
+
+    void add(const Card& c):
+        modifies this to contain the card c
+        ensures:
+            c is added to this (allowing duplicates)
+
+    bool isEmpty() const:
+        ensures:
+            returns true if this contains no cards
+
+    std::size_t size() const:
+        ensures:
+            returns the number of cards in this
+
+    std::vector<Card> drawHand(std::size_t n):
+        draws up to n cards from this and returns them
+        ensures:
+            returned hand has min(n, size() before execution) cards
+            all returned cards are removed from this
+*/
+class Deck {
+public:
+    Deck();
+    Card draw();
+    void add(const Card& c);
+    bool isEmpty() const;
+    std::size_t size() const;
+    std::vector<Card> drawHand(std::size_t n);
+};
