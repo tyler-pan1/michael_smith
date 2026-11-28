@@ -2,7 +2,9 @@
 #include <FEHImages.h>
 #include <FEHUtility.h>
 #include <string>
+#include "FEHKeyboard.h"
 
+using namespace std;
 
 int main()
 {
@@ -20,13 +22,13 @@ int main()
         } else if (counter%13 == 0) {
             clubs.Open("Images/ck.png");
         } else {
-            std::string file = "Images/c" + std::to_string((counter%13)) + ".png";
+            string file = "Images/c" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             clubs.Open(cstr);
         }
         plain.Draw((counter-1)*8, 0);
         clubs.Draw((counter-1)*8, 0);
-        Sleep(20);
+        Sleep(10);
         LCD.Update();
         counter ++;
         clubs.Close();
@@ -43,13 +45,13 @@ int main()
         } else if (counter%13 == 0) {
             hearts.Open("Images/hk.png");
         } else {
-            std::string file = "Images/h" + std::to_string((counter%13)) + ".png";
+            string file = "Images/h" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             hearts.Open(cstr);
         }
         plain.Draw((counter-1)*8, 30);
         hearts.Draw((counter-1)*8, 30);
-        Sleep(20);
+        Sleep(10);
         LCD.Update();
         counter ++;
         hearts.Close();
@@ -68,7 +70,7 @@ int main()
         } else if (counter%13 == 0) {
             spades.Open("Images/sk.png");
         } else {
-            std::string file = "Images/s" + std::to_string((counter%13)) + ".png";
+            string file = "Images/s" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             spades.Open(cstr);
         }
@@ -91,7 +93,7 @@ int main()
         } else if (counter%13 == 0) {
             diamonds.Open("Images/dk.png");
         } else {
-            std::string file = "Images/d" + std::to_string((counter%13)) + ".png";
+            string file = "Images/d" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             diamonds.Open(cstr);
         }
@@ -103,9 +105,8 @@ int main()
         diamonds.Close();
     }
 
-    while (counter < 10000) {
+    while (!Keyboard.areAnyPressed()) {
         Sleep(1);
-        counter ++;
     }
     return 0;
 }
