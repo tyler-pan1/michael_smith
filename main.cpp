@@ -8,8 +8,23 @@ using namespace std;
 
 int main()
 {
-    FEHImage plain, clubs, hearts, spades, diamonds;
+    FEHImage plain, clubs, hearts, spades, diamonds, field, overlay;
     plain.Open("Images/plain.png");
+    field.Open("Images/play_field.png");
+    field.Draw(0, 0);
+    Sleep(10.0);
+    
+    for (int i = 1; i<9; i++){
+        string file = "Images/gui_" + to_string((i)) + ".png";
+        const char* cstr = file.c_str();
+        overlay.Open(cstr);
+        field.Draw(0, 0);
+        overlay.Draw(0, 0);
+        LCD.Update();
+        Sleep(5.0);
+        overlay.Close();
+        LCD.Clear();
+    }    
     // clubs
     int counter = 1;
     while (counter < 40) {
