@@ -98,6 +98,18 @@ FEHImage& frontImage(Suit suit, int rank) {
     return fronts[static_cast<int>(suit)][rank - 1];
 }
 
+FEHImage& editionImage(Edition e) {
+    static FEHImage editions[3];
+    static bool loaded = false;
+    if (!loaded) {
+        editions[0].Open("img/foil.png");
+        editions[1].Open("img/back_holographic.png");
+        editions[2].Open("img/back_polychrome.png");
+        loaded = true;
+    }
+    return editions[static_cast<int>(e) - 1];
+}
+
 } // namespace ends
 
 Card::Card(int rank, Suit suit, Enhancement enhancement, Edition edition)
@@ -185,6 +197,9 @@ int Card::takeDamage(int damage) {
 void Card::draw(int x, int y) const {
     backImage(enhancement_).Draw(x, y);
     frontImage(suit_, rank_).Draw(x, y);
+    if (edition_ != Edition::None) {
+        editionImage(edition_).Draw(x, y);
+    }
 }
 
 int Card::getHealth() const {
