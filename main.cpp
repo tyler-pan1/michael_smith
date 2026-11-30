@@ -9,13 +9,17 @@ using namespace std;
 int main()
 {
     FEHImage plain, clubs, hearts, spades, diamonds, field, overlay;
-    plain.Open("Images/plain.png");
-    field.Open("Images/play_field.png");
+    plain.Open("img/plain.png");
+    field.Open("img/play_field.png");
     field.Draw(0, 0);
     Sleep(10.0);
+
+
+    
+
     
     for (int i = 1; i<9; i++){
-        string file = "Images/gui_" + to_string((i)) + ".png";
+        string file = "img/gui_" + to_string((i)) + ".png";
         const char* cstr = file.c_str();
         overlay.Open(cstr);
         field.Draw(0, 0);
@@ -29,15 +33,15 @@ int main()
     int counter = 1;
     while (counter < 40) {
         if (counter%13 == 1){
-            clubs.Open("Images/ca.png");
+            clubs.Open("img/ca.png");
         } else if (counter%13 == 11) {
-            clubs.Open("Images/cj.png");
+            clubs.Open("img/cj.png");
         } else if (counter%13 == 12) {
-            clubs.Open("Images/cq.png");
+            clubs.Open("img/cq.png");
         } else if (counter%13 == 0) {
-            clubs.Open("Images/ck.png");
+            clubs.Open("img/ck.png");
         } else {
-            string file = "Images/c" + to_string((counter%13)) + ".png";
+            string file = "img/c" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             clubs.Open(cstr);
         }
@@ -52,15 +56,15 @@ int main()
     counter = 1;
     while (counter < 40) {
         if (counter%13 == 1){
-            hearts.Open("Images/ha.png");
+            hearts.Open("img/ha.png");
         } else if (counter%13 == 11) {
-            hearts.Open("Images/hj.png");
+            hearts.Open("img/hj.png");
         } else if (counter%13 == 12) {
-            hearts.Open("Images/hq.png");
+            hearts.Open("img/hq.png");
         } else if (counter%13 == 0) {
-            hearts.Open("Images/hk.png");
+            hearts.Open("img/hk.png");
         } else {
-            string file = "Images/h" + to_string((counter%13)) + ".png";
+            string file = "img/h" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             hearts.Open(cstr);
         }
@@ -77,15 +81,15 @@ int main()
     counter = 1;
     while (counter < 40) {
         if (counter%13 == 1){
-            spades.Open("Images/sa.png");
+            spades.Open("img/sa.png");
         } else if (counter%13 == 11) {
-            spades.Open("Images/sj.png");
+            spades.Open("img/sj.png");
         } else if (counter%13 == 12) {
-            spades.Open("Images/sq.png");
+            spades.Open("img/sq.png");
         } else if (counter%13 == 0) {
-            spades.Open("Images/sk.png");
+            spades.Open("img/sk.png");
         } else {
-            string file = "Images/s" + to_string((counter%13)) + ".png";
+            string file = "img/s" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             spades.Open(cstr);
         }
@@ -100,15 +104,15 @@ int main()
     counter = 1;
     while (counter < 40) {
         if (counter%13 == 1){
-            diamonds.Open("Images/da.png");
+            diamonds.Open("img/da.png");
         } else if (counter%13 == 11) {
-            diamonds.Open("Images/dj.png");
+            diamonds.Open("img/dj.png");
         } else if (counter%13 == 12) {
-            diamonds.Open("Images/dq.png");
+            diamonds.Open("img/dq.png");
         } else if (counter%13 == 0) {
-            diamonds.Open("Images/dk.png");
+            diamonds.Open("img/dk.png");
         } else {
-            string file = "Images/d" + to_string((counter%13)) + ".png";
+            string file = "img/d" + to_string((counter%13)) + ".png";
             const char* cstr = file.c_str();
             diamonds.Open(cstr);
         }
