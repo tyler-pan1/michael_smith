@@ -1,4 +1,4 @@
-#include "Field.h"
+#include "Match.h"
 #include "Card.h"
 #include "Deck.h"
 
@@ -86,7 +86,7 @@ const int HEALTH_COORDINATES[20][2] =
 
 
 // CONSTRUCTOR
-Field::Field(char* background_file_path)
+Match::Match(char* background_file_path)
 {
     round_number = 1;
 
@@ -103,7 +103,7 @@ Field::Field(char* background_file_path)
 }
 
 // GAME INFORMATION
-void Field::set_round_number(int round)
+void Match::set_round_number(int round)
 {
     if (round >= 1)
     {
@@ -111,13 +111,13 @@ void Field::set_round_number(int round)
     }
 }
 
-int Field::get_round_number() const
+int Match::get_round_number() const
 {
     return round_number;
 }
 
 // HEALTH
-void Field::set_player_damage(int damage)
+void Match::set_player_damage(int damage)
 {
     if (damage >= 0)
     {
@@ -125,7 +125,7 @@ void Field::set_player_damage(int damage)
     }
 }
 
-void Field::set_opponent_damage(int damage)
+void Match::set_opponent_damage(int damage)
 {
     if (damage >= 0)
     {
@@ -133,18 +133,18 @@ void Field::set_opponent_damage(int damage)
     }
 }
 
-int Field::get_player_damage() const
+int Match::get_player_damage() const
 {
     return player_damage;
 }
 
-int Field::get_opponent_damage() const
+int Match::get_opponent_damage() const
 {
     return opponent_damage;
 }
 
 // ENERGY
-void Field::set_energy(int amount)
+void Match::set_energy(int amount)
 {
     if (amount >= 0)
     {
@@ -152,13 +152,13 @@ void Field::set_energy(int amount)
     }
 }
 
-int Field::get_energy() const
+int Match::get_energy() const
 {
     return energy;
 }
 
 // CARD MANAGEMENT
-void Field::set_player_field_card(int position, Card card)
+void Match::set_player_field_card(int position, Card card)
 {
     if (position >= 0 && position < 4)
     {
@@ -166,7 +166,7 @@ void Field::set_player_field_card(int position, Card card)
     }
 }
 
-void Field::set_opponent_field_card(int row, int position, Card card)
+void Match::set_opponent_field_card(int row, int position, Card card)
 {
     if (row >= 0 && row < 2 &&
         position >= 0 && position < 4)
@@ -175,7 +175,7 @@ void Field::set_opponent_field_card(int row, int position, Card card)
     }
 }
 
-Card Field::get_player_field_card(int position) const
+Card Match::get_player_field_card(int position) const
 {
     if (position >= 0 && position < 4)
     {
@@ -185,7 +185,7 @@ Card Field::get_player_field_card(int position) const
     return Card();
 }
 
-Card Field::get_opponent_field_card(int row, int position) const
+Card Match::get_opponent_field_card(int row, int position) const
 {
     if (row >= 0 && row < 2 &&
         position >= 0 && position < 4)
@@ -197,7 +197,7 @@ Card Field::get_opponent_field_card(int row, int position) const
 }
 
 // RENDERING
-void Field::render_background(char file_path[50])
+void Match::render_background(char file_path[50])
 {
     if (strcat(file_path, "") == 0)
     {
@@ -210,7 +210,7 @@ void Field::render_background(char file_path[50])
 }
 
 
-void Field::render_field()
+void Match::render_field()
 {
     // Render the cards in the 4 slots for each player
     for (int i = 0; i < 4; i++)
@@ -238,7 +238,7 @@ void Field::render_field()
 }
 
 
-void Field::render_energy()
+void Match::render_energy()
 {
     // hard-code the hex color and scale of the rich-blue of energy
     LCD.SetFontColor(0x009AFA);
@@ -247,7 +247,7 @@ void Field::render_energy()
 }
 
 // TODO: Figure out some way to render the deck... Or at least deck-count. Unsure if that's going to be part of field or Deck
-// void Field::render_deck()
+// void Match::render_deck()
 // {
     
 //     // get size of deck and deck of total_size
@@ -260,7 +260,7 @@ void Field::render_energy()
 // }
 
 
-void Field::render_health()
+void Match::render_health()
 {
     int net_damage = get_player_damage() - get_opponent_damage();
     
@@ -297,7 +297,7 @@ void Field::render_health()
 }
 
 
-void Field::render()
+void Match::render()
 {
     // Render background.
     render_background(background_path);

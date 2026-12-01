@@ -1,9 +1,9 @@
-#ifndef FIELD_H
-#define FIELD_H
+#ifndef MATCH_H
+#define MATCH_H
 
 #include "Card.h"
 
-class Field
+class Match
 {
 private:
 
@@ -31,7 +31,7 @@ private:
 
 public:
     // CONSTRUCTOR
-    Field(char* background_file_path= "img/play_field.png");
+    Match(char* background_file_path= "img/play_field.png");
 
     // GAME INFORMATION
     void set_round_number(int round);
