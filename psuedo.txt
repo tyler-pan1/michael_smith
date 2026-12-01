@@ -133,3 +133,131 @@ public:
     std::size_t size() const;
     std::vector<Card> drawHand(std::size_t n);
 };
+
+
+
+/*
+Field
+
+A class to select and generate the necessary GUI elements of the playfield and handle
+combat interactions.
+
+
+function descriptions:
+    Field():
+        No argument constructor for the field class. Should initialize the field
+        object that contains background button(s)
+        ensures:
+            Initial values are set to either 0 or empty. Sets the path to field-image.
+            
+    set_round_number(int round):
+        Updates the current round number
+        Requires: 
+            round number >= 1
+        Ensures:
+            round_number = round if the input is valid. Otherwise, round_number remains unchanged.
+    
+    get_round_number():
+        returns current round number
+
+    set_player_damage(int damage):
+        Updates the player's total damage.
+        Requires:
+            damage >= 0.
+        Ensures:
+            player_damage = damage if valid. Otherwise, player_damage remains unchanged.
+
+    set_opponent_damage(int damage):
+        Updates the opponent's total damage.
+        Requires:
+            damage >= 0.
+        Ensures:
+            opponent_damage = damage if valid. Otherwise, opponent_damage remains unchanged.
+
+    get_player_damage():
+        gets player's total damage
+
+    get_player_damage():
+        gets opponent's total damage
+        
+    set_energy(int amount):
+        Updates the player's available energy.
+        Requires:
+            amount >= 0.
+        Ensures:
+            energy = amount if valid. Otherwise, energy remains unchanged.
+
+    get_energy():
+        gets player's total energy
+
+    set_player_field_card(int position, Card card):
+        Places a card into the player's field.
+        Requires:
+            0 <= position < 4.
+        Ensures:
+            The specified position contains card if valid. Otherwise, the field remains unchanged.
+
+    set_opponent_field_card(int row, int position, Card card):
+        Places a card into the opponent's field.
+            Requires:
+                0 <= row < 2.
+                0 <= position < 4.
+            Ensures:
+                The specified position contains card if valid.
+                Otherwise, the field remains unchanged.
+
+    get_player_field_card(int position):
+        Retrieves a card from the player's field.
+        Requires:
+            0 <= position < 4.
+        Ensures:
+            Returns the card at the specified position if valid. Otherwise, returns a default-constructed Card.
+
+    get_opponent_field_card(int row, int position):
+        Retrieves a card from the opponent's field.
+        Requires:
+            0 <= row < 2.
+            0 <= position < 4.
+        Ensures:
+            Returns the card at the specified position if valid. Otherwise, returns a default-constructed Card.
+
+
+    render_background(char file_path[50]):
+        Displays the background image.
+        Requires:
+            file_path references a valid image. Graphics system is initialized.
+        Ensures:
+            Background image is displayed.
+
+    render_field():
+        Displays all cards on the game field.
+        Requires:
+            Graphics system is initialized.
+        Ensures:
+            Background, all player field cards, and all opponent field cards are displayed in the correct positions.
+
+    render_energy():
+        Displays the player's available energy.
+        Requires:
+            Graphics system is initialized.
+        Ensures:
+            Current energy value is displayed.
+
+
+    render_health():
+        Displays player and opponent health information.
+        Requires:
+            Graphics system is initialized.
+        Ensures:
+            Both players' current health information is displayed.
+
+    render():
+        Renders the entire game field.
+        Requires:
+            Graphics system is initialized.
+            background_path references a valid image.
+        Ensures:
+            Background, cards, energy, and health are all displayed using their current stored values.
+
+
+*/
