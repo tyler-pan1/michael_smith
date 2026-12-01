@@ -10,7 +10,7 @@ int main()
 {
     FEHImage plain, clubs, hearts, spades, diamonds, field, overlay;
     plain.Open("img/back_none.png");
-    field.Open("img/play_field.png");
+    field.Open("img/menu_field.png");
     clubs.Open("img/c1.png");
     field.Draw(0, 0);
     
