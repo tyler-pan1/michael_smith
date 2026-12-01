@@ -258,6 +258,18 @@ function descriptions:
             background_path references a valid image.
         Ensures:
             Background, cards, energy, and health are all displayed using their current stored values.
+*/
 
+
+/*
+GUI
+    Class to deal with differing gamestates. Handles the CALLING of 
+    the necessary functions. Handles all button press handling. DOES
+    NOT RENDER ANYTHING THOUGH. ONLY USED AS A "DIRECTOR" THAT CALLS
+    THE NECESSARY FUNCTION.
+
+    CheckForUpdates()
+        requires:
+            Valid gamestate entered
 
 */

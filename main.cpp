@@ -14,15 +14,16 @@ int main()
     clubs.Open("img/c1.png");
     field.Draw(0, 0);
     
-    // float size = 0.52;
-    // for (float size=1.0; size>0.1; size -= 0.1){
-    // LCD.SetFontScale(size);
-    // int cardsleft = 0;
-    // int decksize = 90;
-    // const char* deckstring = (to_string(cardsleft) + "/" + to_string(decksize)).c_str();
-    // LCD.WriteAt(deckstring, 282-(strlen(deckstring)*2), 55);
-    // }
-    // Sleep(10.0);
+    float size = 2.0;
+    for (float size=1.0; size>0.1; size -= 0.1){
+    LCD.SetFontScale(size);
+    int cardsleft = 0;
+    int decksize = 90;
+    const char* deckstring = (to_string(cardsleft) + "/" + to_string(decksize)).c_str();
+    LCD.WriteAt(deckstring, 282-(strlen(deckstring)*2), 55);
+    LCD.WriteLine(deckstring);
+    }
+    Sleep(10.0);
 
 
     
