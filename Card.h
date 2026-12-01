@@ -91,6 +91,8 @@ enum class Edition {None, Foil, Holographic, Polychrome};
 class Card {
     public:
         Card(int rank, Suit suit = Suit::Clubs, Enhancement enhancement = Enhancement::None, Edition edition = Edition::None);
+        Card();
+        bool isNull();
         void resetHealth();
         void draw(int x, int y) const;
         int takeDamage(int damage);
@@ -124,6 +126,7 @@ class Card {
         void setEnhancement(Enhancement enhancement);
 
     private:
+        bool isNull_;
         int rank_;
         Suit suit_;
         int health_;

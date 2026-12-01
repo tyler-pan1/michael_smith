@@ -117,6 +117,15 @@ Card::Card(int rank, Suit suit, Enhancement enhancement, Edition edition)
       costBonus_(0), edition_(edition), enhancement_(enhancement) {
     baseStats(rank);
     resetHealth();
+    isNull_ = false;
+}
+
+Card::Card() {
+    isNull_ = true;
+}
+
+bool Card::isNull() {
+    return isNull_;
 }
 
 int Card::getAttack() const {
