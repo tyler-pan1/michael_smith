@@ -4,38 +4,9 @@
 
 #include "FEHLCD.h"
 #include <FEHImages.h>
-#include <FEHUtility.h>
-#include "FEHKeyboard.h"
 #include <string>
-#include <cstring>
-#include <math.h>
 
-// Player card positions
-const int PLAYER_FIELD_COORDINATES[4][2] =
-{
-    {120, 129},
-    {152, 129},
-    {184, 129},
-    {216, 129},
-};
-
-// Opponent front card positions
-const int OPPONENT_FIRST_FIELD_COORDINATES[4][2] =
-{
-    {120, 80},
-    {152, 80},
-    {184, 80},
-    {216, 80},
-};
-
-// Opponent back card positions
-const int OPPONENT_SECOND_FIELD_COORDINATES[4][2] =
-{
-    {130, 50},
-    {130, 50},
-    {130, 50},
-    {130, 50},
-};
+namespace {
 
 const int ENERGY_COORDINATES[2] = 
 {
@@ -84,166 +55,21 @@ const int HEALTH_COORDINATES[20][2] =
     {71, 148},
 };
 
-
-// CONSTRUCTOR
-Match::Match(char* background_file_path)
-{
-    round_number = 1;
-
-    // set to 10 so that damage meter is full and balanced at the start.
-    player_damage = 10;
-    opponent_damage = 10;
-
-    energy = 0;
-
-    deck_size = 0;
-    cards_remaining_in_deck = 0;
-
-    background_path = background_file_path;
-}
-
-// GAME INFORMATION
-void Match::set_round_number(int round)
-{
-    if (round >= 1)
-    {
-        round_number = round;
-    }
-}
-
-int Match::get_round_number() const
-{
-    return round_number;
-}
-
-// HEALTH
-void Match::set_player_damage(int damage)
-{
-    if (damage >= 0)
-    {
-        player_damage = damage;
-    }
-}
-
-void Match::set_opponent_damage(int damage)
-{
-    if (damage >= 0)
-    {
-        opponent_damage = damage;
-    }
-}
-
-int Match::get_player_damage() const
-{
-    return player_damage;
-}
-
-int Match::get_opponent_damage() const
-{
-    return opponent_damage;
-}
-
-// ENERGY
-void Match::set_energy(int amount)
-{
-    if (amount >= 0)
-    {
-        energy = amount;
-    }
-}
-
-int Match::get_energy() const
-{
-    return energy;
-}
-
-// CARD MANAGEMENT
-void Match::set_player_field_card(int position, Card card)
-{
-    if (position >= 0 && position < 4)
-    {
-        player_field_Cards[position] = card;
-    }
-}
-
-void Match::set_opponent_field_card(int row, int position, Card card)
-{
-    if (row >= 0 && row < 2 &&
-        position >= 0 && position < 4)
-    {
-        opponent_field_Cards[row][position] = card;
-    }
-}
-
-Card Match::get_player_field_card(int position) const
-{
-    if (position >= 0 && position < 4)
-    {
-        return player_field_Cards[position];
-    }
-
-    return Card();
-}
-
-Card Match::get_opponent_field_card(int row, int position) const
-{
-    if (row >= 0 && row < 2 &&
-        position >= 0 && position < 4)
-    {
-        return opponent_field_Cards[row][position];
-    }
-
-    return Card();
-}
-
 // RENDERING
-void Match::render_background(char file_path[50])
+void Match::renderBackground(std::string file_path)
 {
-    if (strcat(file_path, "") == 0)
-    {
-        return;
-    }
     FEHImage field;
-    field.Open(file_path);
+    field.Open(file_path.c_str());
     field.Draw(0, 0);
     field.Close();
 }
 
-
-void Match::render_field()
-{
-    // Render the cards in the 4 slots for each player
-    for (int i = 0; i < 4; i++)
-    {
-        // TODO: Figure out how to determine if the card in the array is empty or not
-        // If it's NOT an empty slot, draw the card.
-        // Draw player's cards
-        if (player_field_Cards[i] != NULL)
-        {
-            player_field_Cards[i].draw(PLAYER_FIELD_COORDINATES[i][0], PLAYER_FIELD_COORDINATES[i][0]);
-        }
-
-        // Draw opponent's frontline cards
-        if (opponent_field_Cards[i][0] != NULL)
-        {
-            opponent_field_Cards[i][0].draw(OPPONENT_FIRST_FIELD_COORDINATES[i][0], OPPONENT_FIRST_FIELD_COORDINATES[i][0]);
-        }
-        
-        // Draw opponent's backline cards
-        if (opponent_field_Cards[i][1] != NULL)
-        {
-            opponent_field_Cards[i][1].draw(OPPONENT_SECOND_FIELD_COORDINATES[i][0], OPPONENT_SECOND_FIELD_COORDINATES[i][0]);
-        }
-    }
-}
-
-
-void Match::render_energy()
+void Match::renderEnergy()
 {
     // hard-code the hex color and scale of the rich-blue of energy
     LCD.SetFontColor(0x009AFA);
     LCD.SetFontScale(0.5);
-    LCD.WriteAt(get_energy(), ENERGY_COORDINATES[0], ENERGY_COORDINATES[1]);
+    LCD.WriteAt(getEnergy(), ENERGY_COORDINATES[0], ENERGY_COORDINATES[1]);
 }
 
 // TODO: Figure out some way to render the deck... Or at least deck-count. Unsure if that's going to be part of field or Deck
@@ -260,9 +86,9 @@ void Match::render_energy()
 // }
 
 
-void Match::render_health()
+void Match::renderHealth()
 {
-    int net_damage = get_player_damage() - get_opponent_damage();
+    int net_damage = getPlayerDamage() - getOpponentDamage();
     
     // clip/clamp the damage to [-10, 10]
     if (abs(net_damage) > 10){
@@ -296,18 +122,88 @@ void Match::render_health()
     }
 }
 
+} // namespace ends
+
+
+
+// CONSTRUCTOR
+Match::Match()
+{
+    roundNumber = 1;
+
+    // set to 10 so that damage meter is full and balanced at the start.
+    playerDamage = 10;
+    opponentDamage = 10;
+
+    energy = 0;
+
+    backgroundPath = "img/menu_field.png";
+}
+
+// GAME INFORMATION
+void Match::setRoundNumber(int round)
+{
+    if (round >= 1)
+    {
+        roundNumber = round;
+    }
+}
+
+int Match::getRoundNumber() const
+{
+    return roundNumber;
+}
+
+// HEALTH
+void Match::setPlayerDamage(int damage)
+{
+    if (damage >= 0)
+    {
+        playerDamage = damage;
+    }
+}
+
+void Match::setOpponentDamage(int damage)
+{
+    if (damage >= 0)
+    {
+        opponentDamage = damage;
+    }
+}
+
+int Match::getPlayerDamage() const
+{
+    return playerDamage;
+}
+
+int Match::getOpponentDamage() const
+{
+    return opponentDamage;
+}
+
+// ENERGY
+void Match::setEnergy(int amount)
+{
+    if (amount >= 0)
+    {
+        energy = amount;
+    }
+}
+
+int Match::getEnergy() const
+{
+    return energy;
+}
+
 
 void Match::render()
 {
     // Render background.
-    render_background(background_path);
-
-    // Render cards.
-    render_field();
+    renderBackground(backgroundPath);
 
     // Render energy.
-    render_energy();
+    renderEnergy();
 
     // Render health.
-    render_health();
+    renderHealth();
 }

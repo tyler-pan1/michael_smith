@@ -2,62 +2,47 @@
 #define MATCH_H
 
 #include "Card.h"
+#include <string>
 
 class Match
 {
 private:
 
     // Game Information
-    int round_number;
+    int roundNumber;
 
     // Health
-    int player_damage;
-    int opponent_damage;
-
-    // Field Cards
-    Card player_field_Cards[4];
-    Card opponent_field_Cards[2][4];
+    int playerDamage;
+    int opponentDamage;
 
     // Energy
     int energy;
 
-    // Deck Information
-    int deck_size;
-    int cards_remaining_in_deck;
-
     // Background
-    char* background_path;
-
+    std::string backgroundPath;
 
 public:
     // CONSTRUCTOR
-    Match(char* background_file_path= "img/play_field.png");
+    Match();
 
     // GAME INFORMATION
-    void set_round_number(int round);
-    int get_round_number() const;
+    void setRoundNumber(int round);
+    int getRoundNumber() const;
 
     // HEALTH
-    void set_player_damage(int damage);
-    void set_opponent_damage(int damage);
-    int get_player_damage() const;
-    int get_opponent_damage() const;
+    void setPlayerDamage(int damage);
+    void setOpponentDamage(int damage);
+    int getPlayerDamage() const;
+    int getOpponentDamage() const;
 
     // ENERGY
-    void set_energy(int amount);
-    int get_energy() const;
-
-    // FIELD CARDS
-    void set_player_field_card(int position, Card card);
-    void set_opponent_field_card(int row, int position, Card card);
-    Card get_player_field_card(int position) const;
-    Card get_opponent_field_card(int row, int position) const;
+    void setEnergy(int amount);
+    int getEnergy() const;
 
     // RENDERING
-    void render_background(char file_path[50]);
-    void render_field();
-    void render_energy();
-    void render_health();
+    void renderBackground(std::string file_path);
+    void renderEnergy();
+    void renderHealth();
 
     void render();
 
