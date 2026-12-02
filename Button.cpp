@@ -2,13 +2,10 @@
 
 Button::Button(){}
 
-namespace {
-    bool Button::onAButton(const ButtonCoords& coordinates, int clickX, int clickY) {
-        // just check to see if it's in the bounds of a button
-        return clickX >= coordinates.x1 && clickX < coordinates.x1 + coordinates.x2 &&
-            clickY >= coordinates.y2 && clickY < coordinates.y2 + coordinates.y2;
-    }
-} // end of namespace
+bool Button::onAButton(const ButtonCoords& coordinates, int clickX, int clickY) {
+    // just check to see if it's in the bounds of a button
+    return (clickX >= coordinates.x1 && clickX <= coordinates.x2 && clickY >= coordinates.y1 && clickY <= coordinates.y2);
+}
 
 void Button::createButton(ButtonType type, const ButtonCoords& coords) {
     // adds the button to the end of the vector
@@ -29,6 +26,6 @@ ButtonType Button::getPressed(int clickX, int clickY) {
             return button.type;
         }
     }
+    // if no button was selected, return NONE
     return ButtonType::NONE;
-}
-
+} // end of namespace

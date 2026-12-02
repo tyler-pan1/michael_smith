@@ -1,5 +1,7 @@
 #include "FEHLCD.h"
 #include <FEHImages.h>
+#include <GUI.h>
+#include <Button.h>
 #include <FEHUtility.h>
 #include <string>
 #include "FEHKeyboard.h"
@@ -8,39 +10,69 @@ using namespace std;
 
 int main()
 {
-    FEHImage plain, clubs, hearts, spades, diamonds, field, overlay;
-    plain.Open("img/back_none.png");
-    field.Open("img/menu_field.png");
-    clubs.Open("img/c1.png");
-    field.Draw(0, 0);
+    FEHImage mainMenuImage;
+
+    Gui Gui;
+    mainMenuImage.Open("img/menu_main.png");
+    // initialize on main menu.
+    Gui.setGameState(GameState::MAIN_MENU);
     
-    float size = 1;
-    LCD.SetFontScale(size);
-    LCD.WriteLine("the quick brown fox jumps over the lazy dog");
-    LCD.WriteLine("THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG");
-
-
+    LCD.Clear();
+    mainMenuImage.Draw(0, 0);
+    // Sleep(2.0);
+    
     while (!Keyboard.areAnyPressed()) {
         float x_position, y_position;
         float x_trash, y_trash;
         /* Wait until the user touches the screen */
-        while(!LCD.Touch(&x_position,&y_position)) {};
+        while(!LCD.Touch(&x_position,&y_position) && !Keyboard.areAnyPressed()) {};
         /* Wait until the touch releases */
-        while(LCD.Touch(&x_trash,&y_trash)) {};
-
-        /* Print proper x and y coordinates to screen */
-        LCD.Clear();
-        field.Draw(0, 0);
-
-        LCD.WriteLine("The screen was under pressure");
-        LCD.Write("At x coordinate: ");
-        LCD.WriteLine(x_position);
-        LCD.Write("At y coordinate: ");
-        LCD.WriteLine(y_position);
-        plain.Draw(x_position, y_position);
-        clubs.Draw(x_position, y_position);
-
-
+        while(LCD.Touch(&x_trash,&y_trash) && !Keyboard.areAnyPressed()) {};
+        ButtonType buttonTypePressed = Gui.checkForUpdates(x_position, y_position);
+        LCD.Write(buttonTypePressed);
+        GameState gameState = Gui.getGameState();
+        if (gameState == GameState::QUIT){
+            return(0);
+        }
+        
+        
+        
+        
+        
+        
+        
+        // Debugging code
+        /*
+        LCD.Write(buttonTypePressed);
+        if (gameState == GameState::MAIN_MENU)
+        {
+            LCD.WriteLine("MAIN MENU");
+        }
+        else if (gameState == GameState::STATS)
+        {
+            LCD.WriteLine("STATS");
+        }
+        else if (gameState == GameState::TUTORIAL)
+        {
+            LCD.WriteLine("TUTORIAL");
+        }
+        else if (gameState == GameState::MATCH)
+        {
+            LCD.WriteLine("MATCH");
+        }
+        else if (gameState == GameState::SHOP)
+        {
+            LCD.WriteLine("SHOP");
+        }
+        else if (gameState == GameState::QUIT)
+        {
+            LCD.WriteLine("QUIT");
+        }
+        else 
+        {
+            LCD.WriteLine("OTHER");
+        }
+        */
     }
     return 0;
 }

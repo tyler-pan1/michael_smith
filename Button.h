@@ -5,17 +5,20 @@
 // All possible button types. NONE is returned when the click hit no button.
 enum ButtonType {
     NONE,
-    MENU,
+    MAIN_MENU,
     MATCH,
     STATS,
     TUTORIAL,
-    SHOP
+    TUTORIAL_NEXT,
+    SHOP,
+    END_TURN,
+    QUIT,
 };
 
 // Rectangular button area. (x1, y2) is the top-left corner.
 struct ButtonCoords {
     int x1;
-    int y2;
+    int y1;
     int x2;
     int y2;
 };

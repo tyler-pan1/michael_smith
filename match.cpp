@@ -55,6 +55,9 @@ const int HEALTH_COORDINATES[20][2] =
     {71, 148},
 };
 
+} // namespace ends
+
+
 // RENDERING
 void Match::renderBackground(std::string file_path)
 {
@@ -121,10 +124,6 @@ void Match::renderHealth()
         LCD.FillRectangle(HEALTH_COORDINATES[i-1][0], HEALTH_COORDINATES[i-1][1], 19, 3);
     }
 }
-
-} // namespace ends
-
-
 
 // CONSTRUCTOR
 Match::Match()
