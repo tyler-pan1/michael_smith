@@ -92,7 +92,7 @@ class Card {
     public:
         Card(int rank, Suit suit = Suit::Clubs, Enhancement enhancement = Enhancement::None, Edition edition = Edition::None);
         Card();
-        bool isNull();
+        bool isNull() const;
         void resetHealth();
         void draw(int x, int y) const;
         int takeDamage(int damage);

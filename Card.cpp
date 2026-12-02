@@ -120,11 +120,9 @@ Card::Card(int rank, Suit suit, Enhancement enhancement, Edition edition)
     isNull_ = false;
 }
 
-Card::Card() {
-    isNull_ = true;
-}
+Card::Card() : isNull_(true), rank_(1){}
 
-bool Card::isNull() {
+bool Card::isNull() const{
     return isNull_;
 }
 
