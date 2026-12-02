@@ -18,8 +18,8 @@ Gui::Gui(){
     statsButtons_.createButton(ButtonType::MAIN_MENU, {8, 206, 52, 225}); // Main menu
     
     // match/field buttons
-    fieldButtons_.createButton(ButtonType::MAIN_MENU, {10, 11, 91, 30}); // Main menu
-    fieldButtons_.createButton(ButtonType::END_TURN, {261, 137, 308, 165});
+    fieldButtons_.createButton(ButtonType::MAIN_MENU, {229, 11, 310, 30}); // Main menu
+    fieldButtons_.createButton(ButtonType::END_TURN, {229, 153, 310, 173});
 
     // Tutorial
     // tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {10, 10, 100, 30});
