@@ -262,7 +262,7 @@ function descriptions:
 
 
 /*
-GUI
+Gui
     Class to deal with differing gamestates. Handles the CALLING of 
     the necessary functions. Handles all button press handling. DOES
     NOT RENDER ANYTHING THOUGH. ONLY USED AS A "DIRECTOR" THAT CALLS
@@ -271,5 +271,40 @@ GUI
     CheckForUpdates()
         requires:
             Valid gamestate entered
+
+*/
+
+
+/*
+Button
+    Take mouse input location and returns a button 
+    type that was pressed based on those coords
+
+    Button():
+        Empty constructor
+        
+    onAButton(const ButtonCoords& coords, int clickX, int clickY):
+        checks to see if the mouse click was on a button
+    
+    createButton(ButtonType type, const ButtonCoords& coords):
+        Creates a new button based on given type and coordinates
+    
+    
+    enum ButtonType:
+        Contains all button types: NONE, MENU, MATCH, STATS, TUTORIAL, SHOP
+
+    struct ButtonCoords:
+        The layout of coordinates (x1, y1, x2, y2)
+    
+    createButton(ButtonType type, const ButtonCoords& coords):
+        Creates a button with the bounds at the coordinates and adds it to the vector containing all buttons
+
+    clearButtons():
+        clear the vector of buttons. Used for buttons with the same name but different positions/screens
+
+    getPressed(int clickX, int clickY):
+        takes the mouse location and returns the type of the button at that location or NONE if no button was found at that location.
+
+    
 
 */

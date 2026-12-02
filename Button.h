@@ -1,0 +1,52 @@
+#ifndef BUTTON_H
+#define BUTTON_H
+#include <vector>
+
+// All possible button types. NONE is returned when the click hit no button.
+enum ButtonType {
+    NONE,
+    MENU,
+    MATCH,
+    STATS,
+    TUTORIAL,
+    SHOP
+};
+
+// Rectangular button area. (x1, y2) is the top-left corner.
+struct ButtonCoords {
+    int x1;
+    int y2;
+    int x2;
+    int y2;
+};
+
+class Button {
+public:
+    // no parameters
+    Button();
+
+    // add a new button to the vector that contains all buttons
+    void createButton(ButtonType type, const ButtonCoords& coords);
+
+    // clear the vector of buttons. Used for buttons with the same name but different positions/screens
+    // e.g. the "return to menu" button might be in a different location in the stats screen vs the shop screen
+    void clearButtons();
+
+    // takes the mouse location and returns the type of the button at that location or NONE if no button was found at that location.
+    ButtonType getPressed(int clickX, int clickY);
+
+private:
+    // the struct of a button entry
+    struct Entry {
+        ButtonType type;
+        ButtonCoords coords;
+    };
+
+    // the vector that contains all buttons
+    std::vector<Entry> buttons_;
+
+    // checks to see if the mouse click was on a button
+    static bool onAButton(const ButtonCoords& coords, int clickX, int clickY);
+};
+
+#endif
