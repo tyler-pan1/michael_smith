@@ -103,11 +103,45 @@ FEHImage& editionImage(Edition e) {
     static bool loaded = false;
     if (!loaded) {
         editions[0].Open("img/foil.png");
-        editions[1].Open("img/back_holographic.png");
-        editions[2].Open("img/back_polychrome.png");
+        editions[1].Open("img/holographic.png");
+        editions[2].Open("img/polychrome.png");
         loaded = true;
     }
     return editions[static_cast<int>(e) - 1];
+}
+
+FEHImage& colorNumberImage(char color, int number) {
+    if ((color != 'r' && color != 'g' && color != 'b') || number >= 10 || number < 0) {
+        throw std::logic_error(std::string("inaccessible color or number attempted to be accessed: ") + std::to_string(number));
+    }
+    static FEHImage r[10];
+    static FEHImage g[10];
+    static FEHImage b[10];
+    static bool loaded = false;
+    if (!loaded) {
+        std::string filePath;
+        for (int i = 0; i < 10; i++) {
+            filePath =  std::string("img/r") + std::to_string(i).c_str()
+                        + std::string(".png");
+            r[i].Open(filePath.c_str());
+            filePath =  std::string("img/g") + std::to_string(i).c_str()
+                        + std::string(".png");
+            g[i].Open(filePath.c_str());
+            filePath =  std::string("img/b") + std::to_string(i).c_str()
+                        + std::string(".png");
+            b[i].Open(filePath.c_str());
+        }
+        loaded = true;
+    }
+    switch (color)
+    {
+    case 'r':
+        return r[number];
+    case 'g':
+        return g[number];
+    case 'b':
+        return b[number];
+    }
 }
 
 } // namespace ends
@@ -206,6 +240,30 @@ void Card::draw(int x, int y) const {
     frontImage(suit_, rank_).Draw(x, y);
     if (edition_ != Edition::None) {
         editionImage(edition_).Draw(x, y);
+    }
+    int atta = getAttack();
+    int heal = getHealth();
+    int cost = getCost();
+    if (atta <= 9) {
+        colorNumberImage('r', atta).Draw(x, y + 26); // attack: bottom right
+    }
+    else {
+        colorNumberImage('r', atta / 10).Draw(x, y + 26); // attack: bottom right
+        colorNumberImage('r', atta % 10).Draw(x + 4, y + 26); // attack: bottom right
+    }
+    if (heal <= 9) {
+        colorNumberImage('g', heal).Draw(x + 13, y + 26); // health: bottom left
+    }
+    else {
+        colorNumberImage('g', heal / 10).Draw(x + 9, y + 26); // health: bottom left
+        colorNumberImage('g', heal % 10).Draw(x + 13, y + 26); // health: bottom left
+    }
+    if (cost <= 9) {
+        colorNumberImage('b', cost).Draw(x + 13,y - 6); // cost: top left
+    }
+    else {
+        colorNumberImage('b', cost / 10).Draw(x + 9,y - 6); // cost: top left
+        colorNumberImage('b', cost % 10).Draw(x + 13,y - 6); // cost: top left
     }
 }
 

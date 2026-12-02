@@ -5,6 +5,7 @@
 #include <FEHUtility.h>
 #include <string>
 #include "FEHKeyboard.h"
+#include "Card.h"
 
 using namespace std;
 
@@ -34,12 +35,10 @@ int main()
         if (gameState == GameState::QUIT){
             return(0);
         }
-        
-        
-        
-        
-        
-        
+        if (gameState == GameState::MATCH) {
+            Card c = Card(11, Suit::Clubs, Enhancement::Glass);
+            c.draw(120, 200);
+        }
         
         // Debugging code
         /*
