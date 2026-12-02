@@ -2,8 +2,6 @@
 #include <FEHImages.h>
 #include <GUI.h>
 #include <Button.h>
-#include <FEHUtility.h>
-#include <string>
 #include "FEHKeyboard.h"
 #include "Card.h"
 
@@ -30,7 +28,6 @@ int main()
         /* Wait until the touch releases */
         while(LCD.Touch(&x_trash,&y_trash) && !Keyboard.areAnyPressed()) {};
         ButtonType buttonTypePressed = Gui.checkForUpdates(x_position, y_position);
-        LCD.Write(buttonTypePressed);
         GameState gameState = Gui.getGameState();
         if (gameState == GameState::QUIT){
             return(0);

@@ -12,6 +12,7 @@ enum ButtonType {
     TUTORIAL_NEXT,
     SHOP,
     END_TURN,
+    CREDITS,
     QUIT,
 };
 
