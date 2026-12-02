@@ -10,6 +10,7 @@ enum class GameState {
     TUTORIAL,
     MATCH,
     SHOP,
+    CREDITS,
     QUIT,
 };
 
@@ -33,16 +34,21 @@ private:
     Button tutorialButtons_;
     Button statsButtons_;
     Button fieldButtons_;
+    Button creditsButtons_;
     Button shopButtons_;
 
     // set the game state
     GameState state_;
 
+    // Used for the multiple tutorial pages
+    int instructionStepNum_;
+
     // functions that are called from button presses
     void startGame();
-    void goToTutorial();
+    void goToTutorial(int pageNumber);
     void goToStatistics();
     void goToMainMenu();
+    void goToCredits();
     void quitGame();
 };
 
