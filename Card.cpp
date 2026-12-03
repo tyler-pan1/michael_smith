@@ -197,23 +197,22 @@ int Card::getStartingHealth() const {
     return health;
 }
 
-int Card::getCost() const {
-    int e = static_cast<int>(enhancement_);
+int Card::costWithEnhancement(Enhancement e) const {
+    int ei = static_cast<int>(e);              // was static_cast<int>(enhancement_)
     int ed = static_cast<int>(edition_);
     int s = static_cast<int>(suit_);
 
-    int cost = applyPercent(baseStats(rank_).cost, ENHANCEMENT_PERCENT[e].cost)
+    int cost = applyPercent(baseStats(rank_).cost, ENHANCEMENT_PERCENT[ei].cost)
                + costBonus_ + SUIT_CHANGE[s].cost;
-    if (cost < 1) {
-        cost = 1;
-    }
+    if (cost < 1) cost = 1;
 
-    // only editions can make a card free
-    cost += EDITION_CHANGE[ed].cost;
-    if (cost < 0) {
-        cost = 0;
-    }
+    cost += EDITION_CHANGE[ed].cost;           // only editions can make a card free
+    if (cost < 0) cost = 0;
     return cost;
+}
+
+int Card::getCost() const {
+    return costWithEnhancement(enhancement_);
 }
 
 void Card::resetHealth() {
@@ -342,17 +341,20 @@ void Card::setEnhancement(Enhancement enhancement) {
     resetHealth();
 }
 
-int Card::getValue() const{
+int Card::getBudgetCost() const{
     if (isNull_) {
-        throw std::logic_error("value called on null card");
+        throw std::logic_error("getBudgetCost called on null card");
     }
     int hits = 1;
     if (suit_ == Suit::Spades) {
         hits = 3; // spades triple hit
     }
-    int value = hits * getAttack() * 2 + getStartingHealth();
+    Enhancement costEnh = (enhancement_ == Enhancement::Stone) ? Enhancement::None : enhancement_;
+    int discount = baseStats(rank_).cost - costWithEnhancement(costEnh);
 
+    int value = hits * getAttack() * 2 + getStartingHealth() - 2 * discount;
     if (suit_ == Suit::Hearts) value += 2;
     if (suit_ == Suit::Diamonds) value += 2;
+    if (value < 1) value = 1;
     return value;
 }

@@ -90,7 +90,7 @@ enum class Edition {None, Foil, Holographic, Polychrome};
 
 class Card {
     public:
-        Card(int rank, Suit suit = Suit::Clubs, Enhancement enhancement = Enhancement::None, Edition edition = Edition::None);
+        explicit Card(int rank, Suit suit = Suit::Clubs, Enhancement enhancement = Enhancement::None, Edition edition = Edition::None);
         Card();
         bool isNull() const;
         void resetHealth();
@@ -125,7 +125,7 @@ class Card {
         Enhancement getEnhancement() const;
         void setEnhancement(Enhancement enhancement);
 
-        int getValue() const;
+        int getBudgetCost() const;
 
     private:
         bool isNull_;
@@ -137,6 +137,8 @@ class Card {
         int costBonus_;
         Edition edition_;
         Enhancement enhancement_;
+        int costWithEnhancement(Enhancement e) const;
+
 };
 
 #endif
