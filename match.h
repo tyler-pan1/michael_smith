@@ -51,6 +51,8 @@ public:
     void appendHand(const std::vector<Card>& inCards);
     std::vector<Card> getHand() const;
     void setHand(const std::vector<Card>& inCards);
+
+    Card popCard(int cardIndex);
 };
 
 #endif

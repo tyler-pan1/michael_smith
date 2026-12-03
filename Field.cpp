@@ -8,28 +8,28 @@ namespace{
     // Player card positions
 const int PLAYER_FIELD_COORDINATES[4][2] =
 {
-    {120, 129},
-    {152, 129},
-    {184, 129},
-    {216, 129},
+    {86, 129},
+    {121, 129},
+    {155, 129},
+    {189, 129},
 };
 
 // Opponent front card positions
 const int OPPONENT_FIRST_FIELD_COORDINATES[4][2] =
 {
-    {120, 80},
-    {152, 80},
-    {184, 80},
-    {216, 80},
+    {120, 63},
+    {152, 63},
+    {184, 63},
+    {216, 63},
 };
 
 // Opponent back card positions
 const int OPPONENT_SECOND_FIELD_COORDINATES[4][2] =
 {
-    {120, 50},
-    {152, 50},
-    {184, 50},
-    {216, 50},
+    {86, 21},
+    {121, 21},
+    {155, 21},
+    {189, 21},
 };
 
 void healOne(Card& c) {

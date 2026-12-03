@@ -6,6 +6,7 @@
 #include "Card.h"
 #include "Match.h"
 #include "Deck.h"
+#include "Field.h"
 
 using namespace std;
 
@@ -15,6 +16,12 @@ int main()
 
     Gui Gui;
     Match Match;
+    Field Field;
+    Card selectedCard;
+
+    int cardIndex;
+    int buttonIndex;
+    int buttonType;
     mainMenuImage.Open("img/menu_main.png");
     // initialize on main menu.
     Gui.setGameState(GameState::MAIN_MENU);
@@ -22,6 +29,14 @@ int main()
     LCD.Clear();
     mainMenuImage.Draw(0, 0);
     // Sleep(2.0);
+    Deck Deck;
+    Card c = Card(11, Suit::Clubs, Enhancement::Glass);
+    Deck.add(c);
+    Deck.add(c);
+    Deck.add(c);
+    Deck.add(c);
+    Deck.add(c);
+    Match.setHand(Deck.drawHand(17));
     
     while (!Keyboard.areAnyPressed()) {
         float x_position, y_position;
@@ -30,26 +45,61 @@ int main()
         while(!LCD.Touch(&x_position,&y_position) && !Keyboard.areAnyPressed()) {};
         /* Wait until the touch releases */
         while(LCD.Touch(&x_trash,&y_trash) && !Keyboard.areAnyPressed()) {};
-        ButtonPress buttonTypePressed = Gui.checkForUpdates(x_position, y_position);
+        ButtonPress buttonPressed = Gui.checkForUpdates(x_position, y_position);
+        buttonIndex = buttonPressed.index;
+        buttonType = buttonPressed.type;
         GameState gameState = Gui.getGameState();
         if (gameState == GameState::QUIT){
             return(0);
         }
+        if (gameState == GameState::MAIN_MENU) {Field.clear();}
         if (gameState == GameState::MATCH) {
-            Deck Deck;
-            Card c = Card(11, Suit::Clubs, Enhancement::Glass);
-            Deck.add(c);
-            Deck.add(c);
-            Deck.add(c);
-            Deck.add(c);
-            Deck.add(c);
-            Match.setHand(Deck.drawHand(17));
+
+            
             Match.render();
+
+            // Check to see if a field-slot was selected
+            if (buttonType == 10)
+            {
+                // We know that a field slot was selected so we
+                // check to see if we have an actively selected card
+                if (!selectedCard.isNull())
+                {
+                    //
+                    if (Field.getPlayerFieldCard(buttonIndex).isNull())
+                    {
+                        // if it's empty, do one final check to see if our selected index is actually part of our hand.
+                        if ((Match.getHand().size()) > cardIndex) {
+                            Field.setPlayerFieldCard(buttonIndex, Match.popCard(cardIndex));
+                        }
+                    } 
+                }
+                else
+                {
+                    if (!Field.getPlayerFieldCard(buttonIndex).isNull())
+                    {
+                        // if a card exists in the current slot, sacrifice
+                        Field.sacrifice(buttonIndex);
+                    } 
+                }
+            }
+            Match.render();
+            Field.renderField();
+
+            // Set card to null
+            selectedCard = Card();
+            // check if click occured on a card in hand
+            if (buttonType == 9){
+                // Check to see if we're selecting a spot that isn't part of the hand
+                if ((Match.getHand().size()) > buttonIndex) {
+                    selectedCard = Match.getHand().at(buttonIndex);
+                    cardIndex = buttonIndex;
+                }
+            }
         }
         
         // Debugging code
         /*
-        LCD.Write(buttonTypePressed);
         if (gameState == GameState::MAIN_MENU)
         {
             LCD.WriteLine("MAIN MENU");

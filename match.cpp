@@ -226,3 +226,13 @@ std::vector<Card> Match::getHand() const {
 void Match::setHand(const std::vector<Card>& inCards) {
     hand = inCards;
 }
+
+Card Match::popCard(int cardIndex) {
+    if (hand.size() > cardIndex){
+        Card cardAtIndex = hand.at(cardIndex);
+        hand.erase(hand.begin() + cardIndex);
+        return cardAtIndex;
+    } else {
+        throw std::logic_error("index out of bounds: " + std::to_string(cardIndex));
+    }
+}
