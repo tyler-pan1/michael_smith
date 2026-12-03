@@ -34,7 +34,7 @@ int main()
         }
         if (gameState == GameState::MATCH) {
             Card c = Card(11, Suit::Clubs, Enhancement::Glass);
-            c.draw(120, 200);
+            c.draw(9, 203);
         }
         
         // Debugging code
