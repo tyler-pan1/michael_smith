@@ -27,6 +27,8 @@ const int DECK_COUNT_COORDINATES[2] =
     55,
 };
 
+const int FIRST_CARD_IN_HAND_COORDINATES[2] = {10, 200};
+
 // Because I am dumb, I added a 2 pixel separator at the "balanced", I'm just going to hard-code the position values of all "health" rectangles.
 const int HEALTH_COORDINATES[20][2] =
 {
@@ -59,16 +61,14 @@ const int HEALTH_COORDINATES[20][2] =
 
 
 // RENDERING
-void Match::renderBackground(std::string file_path)
-{
+void Match::renderBackground(std::string file_path) const{
     FEHImage field;
     field.Open(file_path.c_str());
     field.Draw(0, 0);
     field.Close();
 }
 
-void Match::renderEnergy()
-{
+void Match::renderEnergy() const {
     // hard-code the hex color and scale of the rich-blue of energy
     LCD.SetFontColor(0x009AFA);
     LCD.SetFontScale(0.5);
@@ -89,10 +89,8 @@ void Match::renderEnergy()
 // }
 
 
-void Match::renderHealth()
-{
+void Match::renderHealth() const {
     int net_damage = getPlayerDamage() - getOpponentDamage();
-    
     // clip/clamp the damage to [-10, 10]
     if (abs(net_damage) > 10){
         // get the sign, then mult by 10 (max health)
@@ -125,6 +123,12 @@ void Match::renderHealth()
     }
 }
 
+void Match::renderHand() const {
+    for (int i = 0; i < hand.size(); i++) {
+        hand.at(i).draw(FIRST_CARD_IN_HAND_COORDINATES[0] + 18*i, FIRST_CARD_IN_HAND_COORDINATES[1]);
+    }
+}
+
 // CONSTRUCTOR
 Match::Match()
 {
@@ -145,6 +149,9 @@ void Match::setRoundNumber(int round)
     if (round >= 1)
     {
         roundNumber = round;
+    }
+    else {
+        throw std::logic_error("invalid round number: " + std::to_string(round));
     }
 }
 
@@ -195,8 +202,7 @@ int Match::getEnergy() const
 }
 
 
-void Match::render()
-{
+void Match::render() const {
     // Render background.
     renderBackground(backgroundPath);
 
@@ -205,4 +211,18 @@ void Match::render()
 
     // Render health.
     renderHealth();
+
+    renderHand();
+}
+
+void Match::appendHand(const std::vector<Card>& inCards) {
+    hand.insert(inCards.end(), inCards.begin(), inCards.end());
+}
+
+std::vector<Card> Match::getHand() const {
+    return hand;
+}
+
+void Match::setHand(const std::vector<Card>& inCards) {
+    hand = inCards;
 }

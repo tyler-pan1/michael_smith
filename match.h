@@ -3,11 +3,11 @@
 
 #include "Card.h"
 #include <string>
+#include <vector>
 
 class Match
 {
 private:
-
     // Game Information
     int roundNumber;
 
@@ -21,6 +21,7 @@ private:
     // Background
     std::string backgroundPath;
 
+    std::vector<Card> hand;
 public:
     // CONSTRUCTOR
     Match();
@@ -40,12 +41,16 @@ public:
     int getEnergy() const;
 
     // RENDERING
-    void renderBackground(std::string file_path);
-    void renderEnergy();
-    void renderHealth();
+    void renderBackground(std::string file_path) const;
+    void renderEnergy() const;
+    void renderHealth() const;
+    void renderHand() const;
 
-    void render();
+    void render() const;
 
+    void appendHand(const std::vector<Card>& inCards);
+    std::vector<Card> getHand() const;
+    void setHand(const std::vector<Card>& inCards);
 };
 
 #endif

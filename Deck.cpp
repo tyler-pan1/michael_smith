@@ -36,6 +36,10 @@ void Deck::add(const Card& c) {
     cards_.push_back(c);
 }
 
+void Deck::append(const std::vector<Card>& inCards) {
+    cards_.insert(inCards.end(), inCards.begin(), inCards.end());
+}
+
 bool Deck::isEmpty() const {
     return cards_.empty();
 }

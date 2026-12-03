@@ -4,6 +4,8 @@
 #include <Button.h>
 #include "FEHKeyboard.h"
 #include "Card.h"
+#include "Match.h"
+#include "Deck.h"
 
 using namespace std;
 
@@ -12,6 +14,7 @@ int main()
     FEHImage mainMenuImage;
 
     Gui Gui;
+    Match Match;
     mainMenuImage.Open("img/menu_main.png");
     // initialize on main menu.
     Gui.setGameState(GameState::MAIN_MENU);
@@ -33,8 +36,11 @@ int main()
             return(0);
         }
         if (gameState == GameState::MATCH) {
+            Deck Deck;
             Card c = Card(11, Suit::Clubs, Enhancement::Glass);
-            c.draw(120, 200);
+            Deck.add(c);
+            Match.setHand(Deck.drawHand(4));
+            Match.render();
         }
         
         // Debugging code

@@ -54,6 +54,7 @@ class Deck {
         Deck();
         Card drawCard();
         void add(const Card& c);
+        void append(const std::vector<Card>& inCards);
         bool isEmpty() const;
         int size() const;
         std::vector<Card> drawHand(int n);
