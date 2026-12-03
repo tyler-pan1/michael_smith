@@ -7,6 +7,7 @@
 #include "Match.h"
 #include "Deck.h"
 #include "Field.h"
+#include "Player.h"
 
 using namespace std;
 
@@ -18,6 +19,7 @@ int main()
     Match Match;
     Field Field;
     Card selectedCard;
+    Player player;
 
     int cardIndex;
     int buttonIndex;
@@ -37,6 +39,8 @@ int main()
     Deck.add(c);
     Deck.add(c);
     Match.setHand(Deck.drawHand(17));
+
+    Match.setEnergy(player.getStartingEnergy());
     
     while (!Keyboard.areAnyPressed()) {
         float x_position, y_position;
@@ -65,21 +69,27 @@ int main()
                 // check to see if we have an actively selected card
                 if (!selectedCard.isNull())
                 {
-                    //
-                    if (Field.getPlayerFieldCard(buttonIndex).isNull())
-                    {
-                        // if it's empty, do one final check to see if our selected index is actually part of our hand.
-                        if ((Match.getHand().size()) > cardIndex) {
-                            Field.setPlayerFieldCard(buttonIndex, Match.popCard(cardIndex));
-                        }
-                    } 
+                    // Make sure we have enough energy
+                    if(selectedCard.getCost() <= Match.getEnergy()){
+                        //check to see if the field card slot is empty
+                        if (Field.getPlayerFieldCard(buttonIndex).isNull())
+                        {
+                            // if it's empty, do one final check to see if our selected index is actually part of our hand.
+                            if ((Match.getHand().size()) > cardIndex) {
+                                // play the card to the field
+                                Field.setPlayerFieldCard(buttonIndex, Match.popCard(cardIndex));
+                                // subtract the energy 
+                                Match.setEnergy(Match.getEnergy() - selectedCard.getCost());
+                            }
+                        } 
+                    }
                 }
                 else
                 {
                     if (!Field.getPlayerFieldCard(buttonIndex).isNull())
                     {
-                        // if a card exists in the current slot, sacrifice
-                        Field.sacrifice(buttonIndex);
+                        // if a card exists in the current slot, sacrifice and gain energy for sacrificing
+                        Match.setEnergy(Match.getEnergy() + Field.sacrifice(buttonIndex).getCost());
                     } 
                 }
             }
