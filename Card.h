@@ -125,6 +125,8 @@ class Card {
         Enhancement getEnhancement() const;
         void setEnhancement(Enhancement enhancement);
 
+        int getValue() const;
+
     private:
         bool isNull_;
         int rank_;
