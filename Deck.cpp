@@ -1,16 +1,12 @@
 #include "Deck.h"
 #include "Card.h"
 #include "FEHRandom.h"
+#include "RandomUtil.h"
 #include <stdexcept>
 #include <vector>
 
 namespace {
 
-// returns a random int in [min, max]
-// requires: min <= max, and max - min < 32768
-int randIntRange(int min, int max) {
-    return min + Random.RandInt() % (max - min + 1);
-}
 
 } // namespace ends
 
@@ -24,7 +20,7 @@ Card Deck::drawCard() {
     if (cards_.empty()) {
         throw std::logic_error("cannot draw from empty deck");
     }
-    int r = randIntRange(0, size() - 1);
+    int r = RandomUtil::randIntRange(0, size() - 1);
 
     Card drawn = cards_.at(r);
     cards_.at(r) = cards_.back();
