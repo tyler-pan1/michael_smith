@@ -2,6 +2,8 @@
 #include "FEHLCD.h"
 #include "FEHImages.h"
 #include <string>
+#include "Card.h"
+#include "Match.h"
 
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
@@ -81,6 +83,9 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     // Initialize the default state to NONE. Only updates to something else if a condition is fulfilled later (no need for a default statement).
     // defaults to index of -1 as well
     ButtonPress pressed = {ButtonType::NONE, -1};
+
+    Match match;
+    Card selectedCard;
     int tutorialMaxIndex = 4;
 
     // Check current gamestate
@@ -144,12 +149,14 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                     goToMainMenu();
                     break;
                 case ButtonType::HAND:
-                    printf("\nHAND:");
+                    printf("HAND:");
                     printf(std::to_string(pressed.index).c_str());
+                    printf("\n");
                     break;
                 case ButtonType::FIELD_SLOT:
-                    printf("\nFIELD: ");
+                    printf("FIELD: ");
                     printf(std::to_string(pressed.index).c_str());
+                    printf("\n");
                     break;
                 default:
                     break;
