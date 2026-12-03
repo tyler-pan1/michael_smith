@@ -57,7 +57,7 @@ const int SPADES_ATTACK_PERCENT = 50;
 // returns the pointer to table entry for rank, or throws if rank is out of range
 const Stats& baseStats(int rank) {
     if (rank < 1 || rank > 13) {
-        throw std::invalid_argument("rank must be between 1 and 13");
+        throw std::logic_error("rank must be between 1 and 13");
     }
     return BASE_STATS[rank - 1];
 }
@@ -340,4 +340,19 @@ Enhancement Card::getEnhancement() const {
 void Card::setEnhancement(Enhancement enhancement) {
     enhancement_ = enhancement;
     resetHealth();
+}
+
+int Card::getValue() const{
+    if (isNull_) {
+        throw std::logic_error("value called on null card");
+    }
+    int hits = 1;
+    if (suit_ == Suit::Spades) {
+        hits = 3; // spades triple hit
+    }
+    int value = hits * getAttack() * 2 + getStartingHealth();
+
+    if (suit_ == Suit::Hearts) value += 2;
+    if (suit_ == Suit::Diamonds) value += 2;
+    return value;
 }
