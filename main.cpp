@@ -20,6 +20,7 @@ int main()
     Card selectedCard;
 
     int cardIndex;
+    int buttonIndex;
     int buttonType;
     mainMenuImage.Open("img/menu_main.png");
     // initialize on main menu.
@@ -45,7 +46,7 @@ int main()
         /* Wait until the touch releases */
         while(LCD.Touch(&x_trash,&y_trash) && !Keyboard.areAnyPressed()) {};
         ButtonPress buttonPressed = Gui.checkForUpdates(x_position, y_position);
-        cardIndex = buttonPressed.index;
+        buttonIndex = buttonPressed.index;
         buttonType = buttonPressed.type;
         GameState gameState = Gui.getGameState();
         if (gameState == GameState::QUIT){
@@ -53,22 +54,36 @@ int main()
         }
         if (gameState == GameState::MAIN_MENU) {Field.clear();}
         if (gameState == GameState::MATCH) {
+
             
             Match.render();
 
             // Check to see if a field-slot was selected
-            if (buttonType == 10){
-                // check to see if a card exists in the current slot AND we actually have a card that's selected
-                if (Field.getPlayerFieldCard(cardIndex).isNull())
+            if (buttonType == 10)
+            {
+                // We know that a field slot was selected so we
+                // check to see if we have an actively selected card
+                if (!selectedCard.isNull())
                 {
-                    if (!selectedCard.isNull()){
-                        // if it's empty, set the card to that slot;
-                        Field.setPlayerFieldCard(cardIndex, selectedCard);
-                    }
-                } else {
-                    Field.sacrifice(cardIndex);
+                    //
+                    if (Field.getPlayerFieldCard(buttonIndex).isNull())
+                    {
+                        // if it's empty, do one final check to see if our selected index is actually part of our hand.
+                        if ((Match.getHand().size()) > cardIndex) {
+                            Field.setPlayerFieldCard(buttonIndex, Match.popCard(cardIndex));
+                        }
+                    } 
+                }
+                else
+                {
+                    if (!Field.getPlayerFieldCard(buttonIndex).isNull())
+                    {
+                        // if a card exists in the current slot, sacrifice
+                        Field.sacrifice(buttonIndex);
+                    } 
                 }
             }
+            Match.render();
             Field.renderField();
 
             // Set card to null
@@ -76,8 +91,9 @@ int main()
             // check if click occured on a card in hand
             if (buttonType == 9){
                 // Check to see if we're selecting a spot that isn't part of the hand
-                if ((Match.getHand().size())-1 >= cardIndex) {
-                    selectedCard = Match.getHand().at(cardIndex);
+                if ((Match.getHand().size()) > buttonIndex) {
+                    selectedCard = Match.getHand().at(buttonIndex);
+                    cardIndex = buttonIndex;
                 }
             }
         }
