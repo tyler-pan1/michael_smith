@@ -5,17 +5,17 @@
 #include <stdexcept>
 
 namespace {
-    const int CLUBS = 1000;
+    const int CLUBS = 1500;
     const int HEARTS = 100;
     const int DIAMONDS = 100;
     const int SPADES = 100;
 
-    const int ENHANCEMENT_NONE = 1100;
+    const int ENHANCEMENT_NONE = 1600;
     const int STONE = 100;
     const int GLASS = 100;
     const int GOLD = 0;
 
-    const int EDITION_NONE = 2000;
+    const int EDITION_NONE = 3000;
     const int FOIL = 120;
     const int HOLOGRAPHIC = 80;
     const int POLYCHROME = 50;

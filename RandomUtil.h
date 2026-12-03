@@ -1,6 +1,8 @@
 #ifndef RANDOMUTIL_H
 #define RANDOMUTIL_H
 
+#include <vector>
+
 namespace RandomUtil {
     // returns a random int in [min, max]
     // requires: min <= max, and max - min < 32768

@@ -8,6 +8,7 @@
 #include "Deck.h"
 #include "Field.h"
 #include "Player.h"
+#include "Enemy.h"
 
 using namespace std;
 
@@ -16,8 +17,8 @@ int main()
     FEHImage mainMenuImage;
 
     Gui Gui;
-    Match Match;
-    Field Field;
+    Match match;
+    Field field;
     Card selectedCard;
     Player player;
 
@@ -38,9 +39,9 @@ int main()
     Deck.add(c);
     Deck.add(c);
     Deck.add(c);
-    Match.setHand(Deck.drawHand(17));
+    match.setHand(Deck.drawHand(11));
 
-    Match.setEnergy(player.getStartingEnergy());
+    match.setEnergy(player.getStartingEnergy());
     
     while (!Keyboard.areAnyPressed()) {
         float x_position, y_position;
@@ -56,12 +57,14 @@ int main()
         if (gameState == GameState::QUIT){
             return(0);
         }
-        if (gameState == GameState::MAIN_MENU) {Field.clear();}
+        if (gameState == GameState::MAIN_MENU) {field.clear();}
         if (gameState == GameState::MATCH) {
 
+            Enemy enemy = Enemy(player.getMatchNumber());
+            enemy.placeStartingCards(field);
+            enemy.placeQueueCards(field);
+            match.render();
             
-            Match.render();
-
             // Check to see if a field-slot was selected
             if (buttonType == 10)
             {
@@ -70,39 +73,39 @@ int main()
                 if (!selectedCard.isNull())
                 {
                     // Make sure we have enough energy
-                    if(selectedCard.getCost() <= Match.getEnergy()){
+                    if(selectedCard.getCost() <= match.getEnergy()){
                         //check to see if the field card slot is empty
-                        if (Field.getPlayerFieldCard(buttonIndex).isNull())
+                        if (field.getPlayerFieldCard(buttonIndex).isNull())
                         {
                             // if it's empty, do one final check to see if our selected index is actually part of our hand.
-                            if ((Match.getHand().size()) > cardIndex) {
+                            if ((match.getHand().size()) > cardIndex) {
                                 // play the card to the field
-                                Field.setPlayerFieldCard(buttonIndex, Match.popCard(cardIndex));
+                                field.setPlayerFieldCard(buttonIndex, match.popCard(cardIndex));
                                 // subtract the energy 
-                                Match.setEnergy(Match.getEnergy() - selectedCard.getCost());
+                                match.setEnergy(match.getEnergy() - selectedCard.getCost());
                             }
                         } 
                     }
                 }
                 else
                 {
-                    if (!Field.getPlayerFieldCard(buttonIndex).isNull())
+                    if (!field.getPlayerFieldCard(buttonIndex).isNull())
                     {
                         // if a card exists in the current slot, sacrifice and gain energy for sacrificing
-                        Match.setEnergy(Match.getEnergy() + Field.sacrifice(buttonIndex).getCost());
+                        match.setEnergy(match.getEnergy() + field.sacrifice(buttonIndex).getCost());
                     } 
                 }
             }
-            Match.render();
-            Field.renderField();
+            match.render();
+            field.renderField();
 
             // Set card to null
             selectedCard = Card();
             // check if click occured on a card in hand
             if (buttonType == 9){
                 // Check to see if we're selecting a spot that isn't part of the hand
-                if ((Match.getHand().size()) > buttonIndex) {
-                    selectedCard = Match.getHand().at(buttonIndex);
+                if ((match.getHand().size()) > buttonIndex) {
+                    selectedCard = match.getHand().at(buttonIndex);
                     cardIndex = buttonIndex;
                 }
             }

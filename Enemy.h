@@ -2,15 +2,17 @@
 #define ENEMY_H
 
 #include "Field.h"
+#include "RandCardGen.h"
 
 class Enemy {
     public:
         Enemy(int matchNumber);
-        void PlaceStartingCards(Field& Field);
-        void PlaceQueueCards(Field& Field);
+        void placeStartingCards(Field& Field);
+        void placeQueueCards(Field& Field);
     private:
-        int matchGrowthFactor;
-        int roundGrowthFactor;
-        int baseBudget;
+        int matchNumber_;
+        int budget_;
+        int budgetPerRound_;
+        RandCardGen generator_;
 };
 #endif
