@@ -26,16 +26,24 @@ public:
     GameState getGameState();
 
     // called on mouse-click. Returns the type of button that was pressed (or None if none was pressed)
-    ButtonType checkForUpdates(int clickX, int clickY);
+    ButtonPress checkForUpdates(int clickX, int clickY);
+
+    // creates the buttons corresponding to each card/button inside the hand
+    void generateHandButtons(int handSize);
 
 private:
     // new button sets for each state
     Button mainButtons_;
     Button tutorialButtons_;
     Button statsButtons_;
-    Button fieldButtons_;
     Button creditsButtons_;
     Button shopButtons_;
+    Button upgradesButtons_;
+    Button fieldGuiButtons_;
+    
+    // Buttons relating to cards
+    Button fieldSlotButtons_;
+    Button handButtons_;
 
     // set the game state
     GameState state_;

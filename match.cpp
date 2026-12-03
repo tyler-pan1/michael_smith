@@ -10,8 +10,8 @@ namespace {
 
 const int ENERGY_COORDINATES[2] = 
 {
-    155,
-    178,
+    60,
+    180,
 };
 
 
@@ -27,34 +27,34 @@ const int DECK_COUNT_COORDINATES[2] =
     55,
 };
 
-const int FIRST_CARD_IN_HAND_COORDINATES[2] = {10, 200};
+const int FIRST_CARD_IN_HAND_COORDINATES[2] = {9, 203};
 
 // Because I am dumb, I added a 2 pixel separator at the "balanced", I'm just going to hard-code the position values of all "health" rectangles.
 const int HEALTH_COORDINATES[20][2] =
 {
     // Above
-    {71, 71},
-    {71, 75},
-    {71, 79},
-    {71, 83},
-    {71, 87},
-    {71, 91},
-    {71, 95},
-    {71, 99},
-    {71, 103},
-    {71, 107},
+    {20, 26},
+    {20, 32},
+    {20, 38},
+    {20, 44},
+    {20, 50},
+    {20, 56},
+    {20, 62},
+    {20, 68},
+    {20, 74},
+    {20, 80},
     
     // Below
-    {71, 112},
-    {71, 116},
-    {71, 120},
-    {71, 124},
-    {71, 128},
-    {71, 132},
-    {71, 136},
-    {71, 140},
-    {71, 144},
-    {71, 148},
+    {20, 89},
+    {20, 95},
+    {20, 101},
+    {20, 107},
+    {20, 113},
+    {20, 119},
+    {20, 125},
+    {20, 131},
+    {20, 137},
+    {20, 143},
 };
 
 } // namespace ends
@@ -106,20 +106,20 @@ void Match::renderHealth() const {
         // rectangle height: 3
         // predefined red color
         LCD.SetFontColor(0xED1C24);
-        LCD.DrawRectangle(HEALTH_COORDINATES[i][0], HEALTH_COORDINATES[i][1], 19, 3);
-        LCD.FillRectangle(HEALTH_COORDINATES[i][0], HEALTH_COORDINATES[i][1], 19, 3);
+        LCD.DrawRectangle(HEALTH_COORDINATES[i][0], HEALTH_COORDINATES[i][1], 30, 5);
+        LCD.FillRectangle(HEALTH_COORDINATES[i][0], HEALTH_COORDINATES[i][1], 30, 5);
     }
 
     // Now go from bottom-up with green for YOUR HP
     // Thes'll be green
     for (int i=20; i > (10-net_damage); i--)
     {
-        // rectangle width: 19
-        // rectangle height: 3
+        // rectangle width: 29
+        // rectangle height: 4
         // predefined green color
         LCD.SetFontColor(0x22B14C);
-        LCD.DrawRectangle(HEALTH_COORDINATES[i-1][0], HEALTH_COORDINATES[i-1][1], 19, 3);
-        LCD.FillRectangle(HEALTH_COORDINATES[i-1][0], HEALTH_COORDINATES[i-1][1], 19, 3);
+        LCD.DrawRectangle(HEALTH_COORDINATES[i-1][0], HEALTH_COORDINATES[i-1][1], 30, 5);
+        LCD.FillRectangle(HEALTH_COORDINATES[i-1][0], HEALTH_COORDINATES[i-1][1], 30, 5);
     }
 }
 

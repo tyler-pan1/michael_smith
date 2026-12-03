@@ -13,6 +13,8 @@ enum ButtonType {
     SHOP,
     END_TURN,
     CREDITS,
+    HAND,
+    FIELD_SLOT,
     QUIT,
 };
 
@@ -24,26 +26,34 @@ struct ButtonCoords {
     int y2;
 };
 
+// index defaults to -1 if not specefied. Used in card/hand selection
+struct ButtonPress {
+    ButtonType type;
+    int index;
+};
+
 class Button {
 public:
     // no parameters
     Button();
 
     // add a new button to the vector that contains all buttons
-    void createButton(ButtonType type, const ButtonCoords& coords);
+    // includes an index so that we can treat cards in hand as button. If no index specefied, then it defaults to -1
+    void createButton(ButtonType type, const ButtonCoords& coords, int index = -1);
 
     // clear the vector of buttons. Used for buttons with the same name but different positions/screens
     // e.g. the "return to menu" button might be in a different location in the stats screen vs the shop screen
     void clearButtons();
 
     // takes the mouse location and returns the type of the button at that location or NONE if no button was found at that location.
-    ButtonType getPressed(int clickX, int clickY);
+    ButtonPress getPressed(int clickX, int clickY);
 
 private:
     // the struct of a button entry
     struct Entry {
         ButtonType type;
         ButtonCoords coords;
+        int index;
     };
 
     // the vector that contains all buttons

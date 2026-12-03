@@ -22,8 +22,8 @@ Gui::Gui(){
     statsButtons_.createButton(ButtonType::MAIN_MENU, {8, 206, 52, 225}); // Main menu
     
     // match/field buttons
-    fieldButtons_.createButton(ButtonType::MAIN_MENU, {229, 11, 310, 30}); // Main menu
-    fieldButtons_.createButton(ButtonType::END_TURN, {229, 153, 310, 173}); // end turn
+    fieldGuiButtons_.createButton(ButtonType::MAIN_MENU, {229, 11, 310, 30}); // Main menu
+    fieldGuiButtons_.createButton(ButtonType::END_TURN, {229, 153, 310, 173}); // end turn
 
     // Tutorial
     tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {0, 0, 20, 20}); // next tutorial page
@@ -32,6 +32,32 @@ Gui::Gui(){
     // Credits
     creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 19}); // Main menu
 
+    // buttons for each card in hand
+    handButtons_.createButton(ButtonType::HAND, {9, 197, 24, 233}, 0); // 0-based indexing; Farthest left
+    handButtons_.createButton(ButtonType::HAND, {27, 197, 42, 233}, 1); 
+    handButtons_.createButton(ButtonType::HAND, {45, 197, 60, 233}, 2); 
+    handButtons_.createButton(ButtonType::HAND, {63, 197, 78, 233}, 3); 
+    handButtons_.createButton(ButtonType::HAND, {81, 197, 96, 233}, 4); 
+    handButtons_.createButton(ButtonType::HAND, {99, 197, 114, 233}, 5); 
+    handButtons_.createButton(ButtonType::HAND, {117, 197, 132, 233}, 6); 
+    handButtons_.createButton(ButtonType::HAND, {135, 197, 150, 233}, 7); 
+    handButtons_.createButton(ButtonType::HAND, {153, 197, 168, 233}, 8); 
+    handButtons_.createButton(ButtonType::HAND, {171, 197, 186, 233}, 9); 
+    handButtons_.createButton(ButtonType::HAND, {189, 197, 204, 233}, 10); 
+    handButtons_.createButton(ButtonType::HAND, {207, 197, 222, 233}, 11); 
+    handButtons_.createButton(ButtonType::HAND, {225, 197, 240, 233}, 12); 
+    handButtons_.createButton(ButtonType::HAND, {243, 197, 258, 233}, 13); 
+    handButtons_.createButton(ButtonType::HAND, {261, 197, 276, 233}, 14); 
+    handButtons_.createButton(ButtonType::HAND, {279, 197, 294, 233}, 15); 
+    handButtons_.createButton(ButtonType::HAND, {297, 197, 312, 233}, 16); //farthest right (17th card)
+
+    // Field slot buttons
+    fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {84, 127, 103, 155}, 0); // farthest left
+    fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {119, 127, 138, 155}, 1);
+    fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {153, 127, 172, 155}, 2);
+    fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {187, 127, 206, 155}, 3); // farthest right
+    
+    
 
     // shop buttons
     // TODO: ADD SHOP BUTTONS
@@ -51,9 +77,10 @@ GameState Gui::getGameState()
 }
 
 // Calls a function based on where the mouse-clic occurred and what gamestate we are in
-ButtonType Gui::checkForUpdates(int clickX, int clickY) {
+ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     // Initialize the default state to NONE. Only updates to something else if a condition is fulfilled later (no need for a default statement).
-    ButtonType pressed = ButtonType::NONE;
+    // defaults to index of -1 as well
+    ButtonPress pressed = {ButtonType::NONE, -1};
     int tutorialMaxIndex = 4;
 
     // Check current gamestate
@@ -63,7 +90,7 @@ ButtonType Gui::checkForUpdates(int clickX, int clickY) {
         case GameState::MAIN_MENU:
             pressed = mainButtons_.getPressed(clickX, clickY);
             // Check which button was pressed
-            switch (pressed) {
+            switch (pressed.type) {
                 case ButtonType::MATCH: // match pressed
                     startGame();
                     break;
@@ -88,7 +115,7 @@ ButtonType Gui::checkForUpdates(int clickX, int clickY) {
         // Stats gamestate
         case GameState::STATS:
             pressed = statsButtons_.getPressed(clickX, clickY);
-            switch (pressed) {
+            switch (pressed.type) {
                 case ButtonType::MAIN_MENU: // main menu pressed
                     goToMainMenu();
                     break;
@@ -99,13 +126,30 @@ ButtonType Gui::checkForUpdates(int clickX, int clickY) {
 
         // Match gamestate
         case GameState::MATCH:
-            pressed = fieldButtons_.getPressed(clickX, clickY);
-            switch (pressed) {
+            // Check hands first
+            pressed = handButtons_.getPressed(clickX, clickY);
+            // if it's not a hand button that was pressed, check field slots
+            if (pressed.type == NONE){
+                pressed = fieldSlotButtons_.getPressed(clickX, clickY);
+            }
+            // if it's neither of the previous two, then we check to see if it was a gui button.
+            if (pressed.type == NONE) {
+                pressed = fieldGuiButtons_.getPressed(clickX, clickY);
+            }
+            switch (pressed.type) {
                 case ButtonType::END_TURN:
                     goToMainMenu();
                     break;
                 case ButtonType::MAIN_MENU:
                     goToMainMenu();
+                    break;
+                case ButtonType::HAND:
+                    printf("\nHAND:");
+                    printf(std::to_string(pressed.index).c_str());
+                    break;
+                case ButtonType::FIELD_SLOT:
+                    printf("\nFIELD: ");
+                    printf(std::to_string(pressed.index).c_str());
                     break;
                 default:
                     break;
@@ -115,7 +159,7 @@ ButtonType Gui::checkForUpdates(int clickX, int clickY) {
         // Tutorial Gamestate
         case GameState::TUTORIAL:
             pressed = tutorialButtons_.getPressed(clickX, clickY);
-            switch (pressed) {
+            switch (pressed.type) {
                 case ButtonType::MAIN_MENU:
                     goToMainMenu();
                     break;
@@ -132,7 +176,7 @@ ButtonType Gui::checkForUpdates(int clickX, int clickY) {
         // Tutorial Gamestate
         case GameState::CREDITS:
             pressed = tutorialButtons_.getPressed(clickX, clickY);
-            switch (pressed) {
+            switch (pressed.type) {
                 case ButtonType::MAIN_MENU:
                     goToMainMenu();
                     break;
@@ -145,7 +189,7 @@ ButtonType Gui::checkForUpdates(int clickX, int clickY) {
             
         case GameState::SHOP:
             pressed = tutorialButtons_.getPressed(clickX, clickY);
-            switch (pressed) {
+            switch (pressed.type) {
 
                 // TODO: ADD SHOP BUTTON RESPONSES
 

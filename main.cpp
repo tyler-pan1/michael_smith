@@ -30,7 +30,7 @@ int main()
         while(!LCD.Touch(&x_position,&y_position) && !Keyboard.areAnyPressed()) {};
         /* Wait until the touch releases */
         while(LCD.Touch(&x_trash,&y_trash) && !Keyboard.areAnyPressed()) {};
-        ButtonType buttonTypePressed = Gui.checkForUpdates(x_position, y_position);
+        ButtonPress buttonTypePressed = Gui.checkForUpdates(x_position, y_position);
         GameState gameState = Gui.getGameState();
         if (gameState == GameState::QUIT){
             return(0);
@@ -39,7 +39,11 @@ int main()
             Deck Deck;
             Card c = Card(11, Suit::Clubs, Enhancement::Glass);
             Deck.add(c);
-            Match.setHand(Deck.drawHand(4));
+            Deck.add(c);
+            Deck.add(c);
+            Deck.add(c);
+            Deck.add(c);
+            Match.setHand(Deck.drawHand(17));
             Match.render();
         }
         
@@ -57,7 +61,7 @@ int main()
         else if (gameState == GameState::TUTORIAL)
         {
             LCD.WriteLine("TUTORIAL");
-        }
+        }p
         else if (gameState == GameState::MATCH)
         {
             LCD.WriteLine("MATCH");

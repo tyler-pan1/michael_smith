@@ -49,6 +49,7 @@ int Deck::size() const {
 }
 
 std::vector<Card> Deck::drawHand(int n) {
+    // max handsize is 17 cards
     if (cards_.empty()) {
         throw std::logic_error("cannot draw hand from empty deck");
     }
