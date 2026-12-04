@@ -28,9 +28,6 @@ public:
     // called on mouse-click. Returns the type of button that was pressed (or None if none was pressed)
     ButtonPress checkForUpdates(int clickX, int clickY);
 
-    // creates the buttons corresponding to each card/button inside the hand
-    void generateHandButtons(int handSize);
-
 private:
     // new button sets for each state
     Button mainButtons_;
@@ -53,7 +50,7 @@ private:
 
     // functions that are called from button presses
     void startGame();
-    void goToTutorial(int pageNumber);
+    void goToTutorial(int tutorialImageNumber);
     void goToStatistics();
     void goToMainMenu();
     void goToCredits();

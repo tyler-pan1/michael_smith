@@ -28,8 +28,8 @@ Gui::Gui(){
     fieldGuiButtons_.createButton(ButtonType::END_TURN, {229, 153, 310, 173}); // end turn
 
     // Tutorial
-    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {0, 0, 20, 20}); // next tutorial page
-    tutorialButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 19}); // Main Menu
+    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {268, 225, 316, 235}); // next tutorial page
+    tutorialButtons_.createButton(ButtonType::MAIN_MENU, {301, 12, 307, 18}); // Main Menu
     
     // Credits
     creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 19}); // Main menu
@@ -86,7 +86,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
 
     Match match;
     Card selectedCard;
-    int tutorialMaxIndex = 4;
+    int numTutorialImages = 13;
 
     // Check current gamestate
     switch (state_) {
@@ -173,7 +173,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                 case ButtonType::TUTORIAL_NEXT:
                     instructionStepNum_++;
                     // Always loop through the instructions until exited.
-                    goToTutorial(instructionStepNum_%tutorialMaxIndex);
+                    goToTutorial(instructionStepNum_%numTutorialImages);
                     break;
                 default:
                     break;
@@ -230,12 +230,12 @@ void Gui::goToMainMenu()
     background.Close();
 }
 
-void Gui::goToTutorial(int pageNumber)
+void Gui::goToTutorial(int tutorialImageNumber)
 {
     state_ = GameState::TUTORIAL;
     LCD.Clear();
     FEHImage background;
-    std::string fileConcat = "img/menu_tutorial_" + std::to_string((pageNumber)) + ".png";
+    std::string fileConcat = "img/menu_tutorial_" + std::to_string((tutorialImageNumber)) + ".png";
     const char* filePath = fileConcat.c_str();
     background.Open(filePath);
     background.Draw(0, 0);
