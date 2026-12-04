@@ -1,11 +1,14 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include "Deck.h"
 class Player {
 private:
+
+    Deck deck;
     int startingEnergy;
     int energyPerRound;
-    int chips;
+    int coins;
     int matchNumber;
     int handSize;
 public:
@@ -14,13 +17,14 @@ public:
     int getStartingEnergy() const;
     void setEnergyPerRound(int energy);
     int getEnergyPerRound() const;
-    void setChips(int chips);
-    int getChips() const;
-    void addChips(int chips);
+    void setCoins(int coins);
+    int getCoins() const;
+    void addCoins(int coins);
     void setMatchNumber(int number);
     int getMatchNumber() const;
     void setHandSize(int size);
     int getHandSize() const;
+    Deck& getDeck() const;
 };
 
 #endif

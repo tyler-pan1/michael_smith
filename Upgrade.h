@@ -6,7 +6,8 @@
 enum class UpgradeType {
     HealthUp, AttackUp, CostDown,
     RankUp, RankDown, Chaos,
-    MakeStone, MakeGlass, MakeGold, RandomEdition
+    MakeStone, MakeGlass, MakeGold, RandomEdition,
+    Delete
 };
 
 namespace Upgrade {

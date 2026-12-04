@@ -80,6 +80,8 @@ bool Upgrade::canApply(UpgradeType t, const Card& c) {
         return c.getEnhancement() != Enhancement::Gold;
     case UpgradeType::RandomEdition:
         return c.getEdition() == Edition::None;
+    case UpgradeType::Delete:
+        return true;
     default:
         throw std::logic_error("unknown upgrade type");
     }
@@ -118,6 +120,9 @@ void Upgrade::apply(UpgradeType t, Card& c) {
         break;
     case UpgradeType::RandomEdition:
         c.setEdition(static_cast<Edition>(1 + RandomUtil::pickWeightedIndex(EDITION_WEIGHTS)));
+        break;
+    case UpgradeType::Delete:
+        throw std::logic_error("Delete is handled by the shop, not apply");
         break;
     default:
         throw std::logic_error("unknown upgrade type");

@@ -5,7 +5,7 @@ namespace {
 
 const int STARTING_STARTING_ENERGY = 4;
 const int STARTING_ENERGY_PER_ROUND = 2;
-const int STARTING_CHIPS = 0;
+const int STARTING_COINS = 0;
 const int STARTING_MATCH_NUMBER = 1;
 const int STARTING_HAND_SIZE = 4;
 
@@ -13,7 +13,7 @@ const int STARTING_HAND_SIZE = 4;
 } // namespace ends
 
 Player::Player(): startingEnergy(STARTING_STARTING_ENERGY), energyPerRound(STARTING_ENERGY_PER_ROUND) ,
-                chips(STARTING_CHIPS), matchNumber(STARTING_MATCH_NUMBER), handSize(STARTING_HAND_SIZE){}
+                coins(STARTING_COINS), matchNumber(STARTING_MATCH_NUMBER), handSize(STARTING_HAND_SIZE){}
 
 void Player::setStartingEnergy(int energy) {
     if (energy < 0) {
@@ -33,17 +33,17 @@ void Player::setEnergyPerRound(int energy) {
 int Player::getEnergyPerRound() const {
     return energyPerRound;
 }
-void Player::setChips(int chipsIn) {
-    if (chips < 0) {
-        throw std::logic_error("cannot make chips negative");
+void Player::setCoins(int coinsIn) {
+    if (coins < 0) {
+        throw std::logic_error("cannot make coins negative");
     }
-    chips = chipsIn;
+    coins = coinsIn;
 }
-int Player::getChips() const {
-    return chips;
+int Player::getCoins() const {
+    return coins;
 }
-void Player::addChips(int chipsIn) {
-    chips += chipsIn;
+void Player::addCoins(int coinsIn) {
+    coins += coinsIn;
 }
 void Player::setMatchNumber(int number) {
     if (number < 1) {
@@ -62,4 +62,8 @@ void Player::setHandSize(int size) {
 }
 int Player::getHandSize() const {
     return handSize;
+}
+
+Deck& Player::getDeck() {
+    return deck;
 }
