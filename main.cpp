@@ -106,6 +106,7 @@ int main()
             Match.render();
             Field.renderField();
 
+            while (gameState == GameState::MATCH)
             // Set card to null
             selectedCard = Card();
             // check if click occured on a card in hand

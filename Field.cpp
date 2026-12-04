@@ -27,10 +27,10 @@ const int OPPONENT_FIRST_FIELD_COORDINATES[4][2] =
 // Opponent back card positions
 const int OPPONENT_SECOND_FIELD_COORDINATES[4][2] =
 {
-    {120, 21},
-    {152, 21},
-    {184, 21},
-    {216, 21},
+    {86, 21},
+    {121, 21},
+    {155, 21},
+    {189, 21},
 };
 
 void healOne(Card& c) {
