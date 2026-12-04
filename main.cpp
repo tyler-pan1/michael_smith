@@ -83,6 +83,7 @@ int main()
                         if (selectedCard.getCost() <= match.getEnergy() && field.getPlayerFieldCard(buttonIndex).isNull() && (match.getHand().size()) > cardIndex) {
                             // play the card to the field
                             field.setPlayerFieldCard(buttonIndex, match.popCard(cardIndex));
+                            selectedCard.setSelect(false);
                             // subtract the energy 
                             match.setEnergy(match.getEnergy() - selectedCard.getCost());
                         }
@@ -110,6 +111,7 @@ int main()
                     // Check to see if we're selecting a spot that isn't part of the hand
                     if ((match.getHand().size()) > buttonIndex) {
                         selectedCard = match.getHand().at(buttonIndex);
+                        selectedCard.setSelect(true);
                         cardIndex = buttonIndex;
                     }
                 }

@@ -127,6 +127,7 @@ class Card {
 
         int getBudgetCost() const;
 
+        void setSelect(bool selected);
     private:
         bool isNull_;
         int rank_;
@@ -138,6 +139,7 @@ class Card {
         Edition edition_;
         Enhancement enhancement_;
         int costWithEnhancement(Enhancement e) const;
+        bool selected_;
 
 };
 

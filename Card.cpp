@@ -144,17 +144,27 @@ FEHImage& colorNumberImage(char color, int number) {
     }
 }
 
+FEHImage& highlightImage() {
+    static FEHImage highlight;
+    static bool loaded = false;
+    if (!loaded) {
+        highlight.Open("img/back_highlight.png");
+        loaded = true;
+    }
+    return highlight;
+}
+
 } // namespace ends
 
 Card::Card(int rank, Suit suit, Enhancement enhancement, Edition edition)
     : rank_(rank), suit_(suit), health_(0), attackBonus_(0), healthBonus_(0),
-      costBonus_(0), edition_(edition), enhancement_(enhancement) {
+      costBonus_(0), edition_(edition), enhancement_(enhancement), selected_(false) {
     baseStats(rank);
     resetHealth();
     isNull_ = false;
 }
 
-Card::Card() : isNull_(true), rank_(1){}
+Card::Card() : isNull_(true), rank_(1), selected_(false){}
 
 bool Card::isNull() const{
     return isNull_;
@@ -236,6 +246,8 @@ int Card::takeDamage(int damage) {
 
 void Card::draw(int x, int y) const {
     backImage(enhancement_).Draw(x, y);
+    // if (selected_) 
+    highlightImage().Draw(x,y);
     frontImage(suit_, rank_).Draw(x, y);
     if (edition_ != Edition::None) {
         editionImage(edition_).Draw(x, y);
@@ -357,4 +369,8 @@ int Card::getBudgetCost() const{
     if (suit_ == Suit::Diamonds) value += 2;
     if (value < 1) value = 1;
     return value;
+}
+
+void Card::setSelect(bool selected) {
+    selected_ = selected;
 }
