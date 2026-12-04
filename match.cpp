@@ -27,7 +27,7 @@ const int DECK_COUNT_COORDINATES[2] =
     55,
 };
 
-const int FIRST_CARD_IN_HAND_COORDINATES[2] = {9, 203};
+const int FIRST_CARD_IN_HAND_COORDINATES[2] = {8, 203};
 
 // Because I am dumb, I added a 2 pixel separator at the "balanced", I'm just going to hard-code the position values of all "health" rectangles.
 const int HEALTH_COORDINATES[20][2] =
@@ -74,20 +74,6 @@ void Match::renderEnergy() const {
     LCD.SetFontScale(0.5);
     LCD.WriteAt(getEnergy(), ENERGY_COORDINATES[0], ENERGY_COORDINATES[1]);
 }
-
-// TODO: Figure out some way to render the deck... Or at least deck-count. Unsure if that's going to be part of field or Deck
-// void Match::render_deck()
-// {
-    
-//     // get size of deck and deck of total_size
-//     const char* deckstring = (to_string(cards_remaining_in_deck) + "/" + to_string(deck_size)).c_str();
-//     LCD.SetFontColor(0x3C4468);
-//     LCD.WriteAt(deckstring, 282-(strlen(deckstring)*2), 55);
-//     if (cards_remaining_in_deck > 0){
-//            // draw card-back        
-//     }
-// }
-
 
 void Match::renderHealth() const {
     int net_damage = getPlayerDamage() - getOpponentDamage();

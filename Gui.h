@@ -42,6 +42,10 @@ private:
     Button fieldSlotButtons_;
     Button handButtons_;
 
+    // Buttons relating to shop cards
+    Button shopSlotButtons_;
+    Button packSlotButtons_;
+
     // set the game state
     GameState state_;
 
