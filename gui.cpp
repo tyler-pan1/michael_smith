@@ -32,7 +32,7 @@ Gui::Gui(){
     tutorialButtons_.createButton(ButtonType::MAIN_MENU, {301, 12, 307, 18}); // Main Menu
     
     // Credits
-    creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 19}); // Main menu
+    creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 18}); // Main menu
 
     // buttons for each card in hand
     handButtons_.createButton(ButtonType::HAND, {8, 197, 23, 233}, 0); // 0-based indexing; Farthest left
@@ -62,7 +62,15 @@ Gui::Gui(){
     
 
     // shop buttons
+    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {162, 72, 209, 146}, 0); // farthest left
+    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {246, 72, 293, 146}, 1); // farthest right
     // TODO: ADD SHOP BUTTONS
+
+    
+    // pack buttons
+    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {47, 26, 94, 100}, 0); // farthest left
+    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {137, 26, 184, 100}, 1);
+    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {226, 26, 273, 100}, 2); // farthest right
 
 }
 
