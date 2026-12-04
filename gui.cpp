@@ -35,23 +35,23 @@ Gui::Gui(){
     creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 19}); // Main menu
 
     // buttons for each card in hand
-    handButtons_.createButton(ButtonType::HAND, {9, 197, 24, 233}, 0); // 0-based indexing; Farthest left
-    handButtons_.createButton(ButtonType::HAND, {27, 197, 42, 233}, 1); 
-    handButtons_.createButton(ButtonType::HAND, {45, 197, 60, 233}, 2); 
-    handButtons_.createButton(ButtonType::HAND, {63, 197, 78, 233}, 3); 
-    handButtons_.createButton(ButtonType::HAND, {81, 197, 96, 233}, 4); 
-    handButtons_.createButton(ButtonType::HAND, {99, 197, 114, 233}, 5); 
-    handButtons_.createButton(ButtonType::HAND, {117, 197, 132, 233}, 6); 
-    handButtons_.createButton(ButtonType::HAND, {135, 197, 150, 233}, 7); 
-    handButtons_.createButton(ButtonType::HAND, {153, 197, 168, 233}, 8); 
-    handButtons_.createButton(ButtonType::HAND, {171, 197, 186, 233}, 9); 
-    handButtons_.createButton(ButtonType::HAND, {189, 197, 204, 233}, 10); 
-    handButtons_.createButton(ButtonType::HAND, {207, 197, 222, 233}, 11); 
-    handButtons_.createButton(ButtonType::HAND, {225, 197, 240, 233}, 12); 
-    handButtons_.createButton(ButtonType::HAND, {243, 197, 258, 233}, 13); 
-    handButtons_.createButton(ButtonType::HAND, {261, 197, 276, 233}, 14); 
-    handButtons_.createButton(ButtonType::HAND, {279, 197, 294, 233}, 15); 
-    handButtons_.createButton(ButtonType::HAND, {297, 197, 312, 233}, 16); //farthest right (17th card)
+    handButtons_.createButton(ButtonType::HAND, {8, 197, 23, 233}, 0); // 0-based indexing; Farthest left
+    handButtons_.createButton(ButtonType::HAND, {26, 197, 40, 233}, 1); 
+    handButtons_.createButton(ButtonType::HAND, {45, 197, 59, 233}, 2); 
+    handButtons_.createButton(ButtonType::HAND, {62, 197, 77, 233}, 3); 
+    handButtons_.createButton(ButtonType::HAND, {80, 197, 95, 233}, 4); 
+    handButtons_.createButton(ButtonType::HAND, {98, 197, 113, 233}, 5); 
+    handButtons_.createButton(ButtonType::HAND, {116, 197, 131, 233}, 6); 
+    handButtons_.createButton(ButtonType::HAND, {135, 197, 149, 233}, 7); 
+    handButtons_.createButton(ButtonType::HAND, {152, 197, 167, 233}, 8); 
+    handButtons_.createButton(ButtonType::HAND, {170, 197, 185, 233}, 9); 
+    handButtons_.createButton(ButtonType::HAND, {188, 197, 203, 233}, 10); 
+    handButtons_.createButton(ButtonType::HAND, {206, 197, 221, 233}, 11); 
+    handButtons_.createButton(ButtonType::HAND, {224, 197, 239, 233}, 12); 
+    handButtons_.createButton(ButtonType::HAND, {242, 197, 257, 233}, 13); 
+    handButtons_.createButton(ButtonType::HAND, {260, 197, 275, 233}, 14); 
+    handButtons_.createButton(ButtonType::HAND, {278, 197, 293, 233}, 15); 
+    handButtons_.createButton(ButtonType::HAND, {296, 197, 311, 233}, 16); //farthest right (17th card)
 
     // Field slot buttons
     fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {84, 127, 103, 155}, 0); // farthest left

@@ -27,7 +27,7 @@ const int DECK_COUNT_COORDINATES[2] =
     55,
 };
 
-const int FIRST_CARD_IN_HAND_COORDINATES[2] = {9, 203};
+const int FIRST_CARD_IN_HAND_COORDINATES[2] = {8, 203};
 
 // Because I am dumb, I added a 2 pixel separator at the "balanced", I'm just going to hard-code the position values of all "health" rectangles.
 const int HEALTH_COORDINATES[20][2] =
