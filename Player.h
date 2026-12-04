@@ -24,7 +24,7 @@ public:
     int getMatchNumber() const;
     void setHandSize(int size);
     int getHandSize() const;
-    Deck& getDeck() const;
+    Deck& getDeck();
 };
 
 #endif
