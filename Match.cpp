@@ -7,6 +7,7 @@
 #include <string>
 
 namespace {
+const int TOTAL_DAMAGE = 20;
 
 const int ENERGY_COORDINATES[2] = 
 {
@@ -76,17 +77,17 @@ void Match::renderEnergy() const {
 }
 
 void Match::renderHealth() const {
-    int net_damage = getPlayerDamage() - getOpponentDamage();
+    int damageDiff = damageDifference;
     // clip/clamp the damage to [-10, 10]
-    if (abs(net_damage) > 10){
+    if (abs(damageDiff) > 10){
         // get the sign, then mult by 10 (max health)
-        net_damage = (abs(net_damage)/net_damage) * 10;
+        damageDiff = (abs(damageDiff)/damageDiff) * 10;
     }
     
     // 10 is at the halfway point.
     // because 10 is the halfway, we can, for the enemy damage, just iterate from top-down and generate the damage-markers
     // These damage_markers will be red.
-    for (int i=0; i < (10-net_damage); i++)
+    for (int i=0; i < (10-damageDiff); i++)
     {
         // rectangle width: 19
         // rectangle height: 3
@@ -98,7 +99,7 @@ void Match::renderHealth() const {
 
     // Now go from bottom-up with green for YOUR HP
     // Thes'll be green
-    for (int i=20; i > (10-net_damage); i--)
+    for (int i=20; i > (10-damageDiff); i--)
     {
         // rectangle width: 29
         // rectangle height: 4
@@ -116,16 +117,8 @@ void Match::renderHand() const {
 }
 
 // CONSTRUCTOR
-Match::Match()
-{
-    roundNumber = 1;
-
+Match::Match(int energy) : roundNumber(1), energy(energy), damageDifference(0) {
     // set to 10 so that damage meter is full and balanced at the start.
-    playerDamage = 10;
-    opponentDamage = 10;
-
-    energy = 0;
-
     backgroundPath = "img/menu_field.png";
 }
 
@@ -147,30 +140,12 @@ int Match::getRoundNumber() const
 }
 
 // HEALTH
-void Match::setPlayerDamage(int damage)
-{
-    if (damage >= 0)
-    {
-        playerDamage = damage;
-    }
+int Match::getDamageDifference() const{
+    return damageDifference;
 }
 
-void Match::setOpponentDamage(int damage)
-{
-    if (damage >= 0)
-    {
-        opponentDamage = damage;
-    }
-}
-
-int Match::getPlayerDamage() const
-{
-    return playerDamage;
-}
-
-int Match::getOpponentDamage() const
-{
-    return opponentDamage;
+void Match::addDamage(int damage) {
+    damageDifference += damage;
 }
 
 // ENERGY
@@ -221,4 +196,10 @@ Card Match::popCard(int cardIndex) {
     } else {
         throw std::logic_error("index out of bounds: " + std::to_string(cardIndex));
     }
+}
+
+WinLoseState Match::getWinLoseState() const {
+    if (damageDifference >= 10) return WinLoseState::Win;
+    else if (damageDifference <= 10) return WinLoseState::Lose;
+    return WinLoseState::None;
 }

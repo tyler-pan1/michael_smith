@@ -3,13 +3,11 @@
 #include "FEHImages.h"
 #include <string>
 #include "Card.h"
-#include "Match.h"
 
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
     state_ = GameState::MAIN_MENU;
     instructionStepNum_ = 0;
-
 
     // hardcode the button values for each menu/field type in the game
     
@@ -92,7 +90,6 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     // defaults to index of -1 as well
     ButtonPress pressed = {ButtonType::NONE, -1};
 
-    Match match;
     Card selectedCard;
     int numTutorialImages = 13;
 
@@ -151,7 +148,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
             }
             switch (pressed.type) {
                 case ButtonType::END_TURN:
-                    goToMainMenu();
+                    printf("COMBAT BUTTON PRESSED\n");
                     break;
                 case ButtonType::MAIN_MENU:
                     goToMainMenu();

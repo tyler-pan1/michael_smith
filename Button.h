@@ -17,7 +17,7 @@ enum ButtonType {
     QUIT,
     SHOP_PERMANENT,
     SHOP_PACK,
-    PACK_SLOT,
+    PACK_SLOT
 };
 
 // Rectangular button area. (x1, y2) is the top-left corner.

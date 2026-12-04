@@ -27,7 +27,6 @@ public:
 
     // called on mouse-click. Returns the type of button that was pressed (or None if none was pressed)
     ButtonPress checkForUpdates(int clickX, int clickY);
-
 private:
     // new button sets for each state
     Button mainButtons_;

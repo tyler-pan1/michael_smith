@@ -4,6 +4,11 @@
 #include "Card.h"
 #include <string>
 #include <vector>
+enum class WinLoseState {
+    Win,
+    None,
+    Lose
+};
 
 class Match
 {
@@ -12,8 +17,7 @@ private:
     int roundNumber;
 
     // Health
-    int playerDamage;
-    int opponentDamage;
+    int damageDifference;
 
     // Energy
     int energy;
@@ -24,17 +28,15 @@ private:
     std::vector<Card> hand;
 public:
     // CONSTRUCTOR
-    Match();
+    Match(int energy);
 
     // GAME INFORMATION
     void setRoundNumber(int round);
     int getRoundNumber() const;
 
     // HEALTH
-    void setPlayerDamage(int damage);
-    void setOpponentDamage(int damage);
-    int getPlayerDamage() const;
-    int getOpponentDamage() const;
+    void addDamage(int damage);
+    int getDamageDifference() const;
 
     // ENERGY
     void setEnergy(int amount);
@@ -53,6 +55,8 @@ public:
     void setHand(const std::vector<Card>& inCards);
 
     Card popCard(int cardIndex);
+
+    WinLoseState getWinLoseState() const;
 };
 
 #endif
