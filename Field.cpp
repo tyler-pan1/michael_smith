@@ -18,10 +18,10 @@ const int PLAYER_FIELD_COORDINATES[4][2] =
 // Opponent front card positions
 const int OPPONENT_FIRST_FIELD_COORDINATES[4][2] =
 {
-    {120, 63},
-    {152, 63},
-    {184, 63},
-    {216, 63},
+    {86, 63},
+    {121, 63},
+    {155, 63},
+    {189, 63},
 };
 
 // Opponent back card positions
