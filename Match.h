@@ -2,6 +2,7 @@
 #define MATCH_H
 
 #include "Card.h"
+#include "Field.h"
 #include <string>
 #include <vector>
 enum class WinLoseState {
@@ -22,10 +23,14 @@ private:
     // Energy
     int energy;
 
+    // Field
+    Field field;
+
     // Background
     std::string backgroundPath;
 
     std::vector<Card> hand;
+    void animateFrame(const Field& field, bool playerSide, int slot, int target) const;
 public:
     // CONSTRUCTOR
     Match(int energy);
@@ -42,6 +47,9 @@ public:
     void setEnergy(int amount);
     int getEnergy() const;
 
+    // COMBAT
+    void runCombat(Field& field, std::vector<Card>& playerKilled);
+
     // RENDERING
     void renderBackground(std::string file_path) const;
     void renderEnergy() const;
@@ -53,6 +61,9 @@ public:
     void appendHand(const std::vector<Card>& inCards);
     std::vector<Card> getHand() const;
     void setHand(const std::vector<Card>& inCards);
+
+    void highlightCard(int index);
+    void unhighlightHand();
 
     Card popCard(int cardIndex);
 

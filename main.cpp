@@ -72,6 +72,7 @@ int main()
                 field.renderField();
                 waitForButtonPress(gui);
                 if (!(gameState == GameState::MATCH)) break;
+                match.unhighlightHand();
                 // Check to see if a field-slot was selected
                 if (buttonType == ButtonType::FIELD_SLOT) {
                     // We know that a field slot was selected so we
@@ -83,7 +84,6 @@ int main()
                         if (selectedCard.getCost() <= match.getEnergy() && field.getPlayerFieldCard(buttonIndex).isNull() && (match.getHand().size()) > cardIndex) {
                             // play the card to the field
                             field.setPlayerFieldCard(buttonIndex, match.popCard(cardIndex));
-                            selectedCard.setSelect(false);
                             // subtract the energy 
                             match.setEnergy(match.getEnergy() - selectedCard.getCost());
                         }
@@ -95,10 +95,9 @@ int main()
                 }
                 else if (buttonType == ButtonType::END_TURN) {
                     vector<Card> playerKilled;
-                    int totDamage = field.runCombat(playerKilled);
+                    match.runCombat(field, playerKilled);
                     enemy.placeQueueCards(field);
                     match.setEnergy(match.getEnergy() + player.getEnergyPerRound());
-                    match.addDamage(totDamage);
                     if (match.getWinLoseState() != WinLoseState::None) {
                         printf("you won or lost");
                     }
@@ -111,7 +110,7 @@ int main()
                     // Check to see if we're selecting a spot that isn't part of the hand
                     if ((match.getHand().size()) > buttonIndex) {
                         selectedCard = match.getHand().at(buttonIndex);
-                        selectedCard.setSelect(true);
+                        match.highlightCard(buttonIndex);
                         cardIndex = buttonIndex;
                     }
                 }
