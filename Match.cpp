@@ -1,6 +1,7 @@
 #include "Match.h"
 #include "Card.h"
 #include "Deck.h"
+#include "gui.h"
 
 #include "FEHLCD.h"
 #include "FEHUtility.h" 
@@ -16,8 +17,8 @@ const float SPADES_TIME_BETWEEN_ATTACKS = 0.1f;
 
 const int ENERGY_COORDINATES[2] = 
 {
-    60,
-    180,
+    64,
+    182,
 };
 
 
@@ -76,9 +77,12 @@ void Match::renderBackground(std::string file_path) const{
 
 void Match::renderEnergy() const {
     // hard-code the hex color and scale of the rich-blue of energy
-    LCD.SetFontColor(0x009AFA);
-    LCD.SetFontScale(0.5);
-    LCD.WriteAt(getEnergy(), ENERGY_COORDINATES[0], ENERGY_COORDINATES[1]);
+    Gui gui;
+    gui.writeNumber(getEnergy(), "energy_", ENERGY_COORDINATES, 6, 1, 0);
+
+    // LCD.SetFontColor(0x009AFA);
+    // LCD.SetFontScale(0.5);
+    // LCD.WriteAt(getEnergy(), ENERGY_COORDINATES[0], ENERGY_COORDINATES[1]);
 }
 
 void Match::renderHealth() const {

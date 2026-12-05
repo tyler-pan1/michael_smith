@@ -56,7 +56,7 @@ int main()
         if (gameState == GameState::QUIT){
             return(0);
         }
-        if (gameState == GameState::MAIN_MENU) {
+        if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS) {
             waitForButtonPress(gui);
         }
         if (gameState == GameState::MATCH) {

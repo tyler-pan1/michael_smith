@@ -121,13 +121,13 @@ FEHImage& colorNumberImage(char color, int number) {
     if (!loaded) {
         std::string filePath;
         for (int i = 0; i < 10; i++) {
-            filePath =  std::string("img/r") + std::to_string(i).c_str()
+            filePath =  std::string("img/fonts/r") + std::to_string(i).c_str()
                         + std::string(".png");
             r[i].Open(filePath.c_str());
-            filePath =  std::string("img/g") + std::to_string(i).c_str()
+            filePath =  std::string("img/fonts/g") + std::to_string(i).c_str()
                         + std::string(".png");
             g[i].Open(filePath.c_str());
-            filePath =  std::string("img/b") + std::to_string(i).c_str()
+            filePath =  std::string("img/fonts/b") + std::to_string(i).c_str()
                         + std::string(".png");
             b[i].Open(filePath.c_str());
         }
