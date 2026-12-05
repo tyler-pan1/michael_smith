@@ -5,6 +5,17 @@
 #include "Card.h"
 #include "math.h"
 
+
+const int statsWinCoords[2] = {125, 54};
+const int statsLoseCoords[2] = {281, 54};
+const int statsDmgDealtCoords[2] = {299, 121};
+const int statsDmgTakenCoords[2] = {299, 136};
+const int statsEnergyUsedCoords[2] = {299, 151};
+const int statsCardsPlayedCoords[2] = {299, 166};
+const int statsCardsSacrificedCoords[2] = {299, 181};
+
+
+
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
     state_ = GameState::MAIN_MENU;
@@ -215,7 +226,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     return pressed;
 }
 
-void Gui::writeNumber(int number, std::string font_type, int coordinates[2], int width, int space, int justificaion){
+void Gui::writeNumber(int number, std::string font_type, const int coordinates[2], int width, int space, int justificaion){
     static FEHImage path[10];
     std::string filePath;
     // open the images
@@ -238,11 +249,11 @@ void Gui::writeNumber(int number, std::string font_type, int coordinates[2], int
             path[writeNum].Draw(coordinates[0]+((j-1)*(width+space)), coordinates[1]);
         }
     } else {
-        for (int j = numDigits; 0 < j; j--){
+        for (int j = 0; j < numDigits; j++){
             int writeNum = number%10;
             number = (number-writeNum)/10;
 
-            path[writeNum].Draw(coordinates[0]-((j-1)*(width+space))-width, coordinates[1]);
+            path[writeNum].Draw(coordinates[0]-((j)*(width+space))-width+1, coordinates[1]);
         }
     }
 
@@ -294,6 +305,13 @@ void Gui::goToStatistics()
     background.Open("img/menu_statistics.png");
     background.Draw(0, 0);
     background.Close();
+    writeNumber(123456789, "win_", statsWinCoords, 12, 1, 1);
+    writeNumber(123456789, "lose_", statsLoseCoords, 12, 1, 1);
+    writeNumber(123456789, "gui_", statsDmgDealtCoords, 5, 1, 1);
+    writeNumber(123456789, "gui_", statsDmgTakenCoords, 5, 1, 1);
+    writeNumber(123456789, "gui_", statsEnergyUsedCoords, 5, 1, 1);
+    writeNumber(123456789, "gui_", statsCardsPlayedCoords, 5, 1, 1);
+    writeNumber(123456789, "gui_", statsCardsSacrificedCoords, 5, 1, 1);
 }
 
 void Gui::goToCredits()
