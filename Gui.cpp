@@ -3,6 +3,7 @@
 #include "FEHImages.h"
 #include <string>
 #include "Card.h"
+#include "math.h"
 
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
@@ -212,6 +213,44 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     }
 
     return pressed;
+}
+
+void Gui::writeNumber(int number, std::string font_type, int coordinates[2], int width, int space, int justificaion){
+    static FEHImage path[10];
+    std::string filePath;
+    // open the images
+    for (int i = 0; i < 10; i++) {
+        filePath =  std::string("img/fonts/") + font_type.c_str() + std::to_string(i).c_str()
+                    + std::string(".png");
+        path[i].Open(filePath.c_str());
+    }
+
+    int numDigits = 1;
+    // because we're using log, we need to make sure it's not 0. If it's 0 or lower, we just default number of digits to 1;
+    if (number > 0) {
+        numDigits = static_cast<int>(std::floor(std::log10(number))+1);
+    }
+
+    if (justificaion == 0){
+        for (int j = numDigits; 0 < j; j--){
+            int writeNum = number%10;
+            number = (number-writeNum)/10;
+            path[writeNum].Draw(coordinates[0]+((j-1)*(width+space)), coordinates[1]);
+        }
+    } else {
+        for (int j = numDigits; 0 < j; j--){
+            int writeNum = number%10;
+            number = (number-writeNum)/10;
+
+            path[writeNum].Draw(coordinates[0]-((j-1)*(width+space))-width, coordinates[1]);
+        }
+    }
+
+
+    // close the images
+    for (int i = 0; i < 10; i++) {
+        path[i].Close();
+    }
 }
 
 // placeholder functions that will be called based on the button that was pressed.
