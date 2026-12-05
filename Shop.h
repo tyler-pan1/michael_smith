@@ -31,8 +31,8 @@ class Shop {
         bool applyToCard(int i);
 
         void renderShop() const;
-        void renderCardPack() const;
-        void renderUpgradePack() const;
+        void drawCardPack(int x, int y, int design) const;
+        void drawUpgradePack(int x, int y, int design) const;
     private:
         int getPrice(ShopItemType s) const;
         void restockPacks();

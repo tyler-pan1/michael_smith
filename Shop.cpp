@@ -1,7 +1,8 @@
 #include "Shop.h"
 #include "RandomUtil.h"
 #include <stdexcept>
-
+#include "FEHimages.h"
+#include "Gui.h"
 namespace {
 
 const float MODIFIER_FACTOR_PER_MATCH = 0.20f;
@@ -21,6 +22,16 @@ const int BASE_BUDGET = 16;
 const int BUDGET_PER_MATCH = 2;
 
 const int SHOP_SLOTS = 3;
+
+const int packImgCoords[2][2] = {
+    {154, 60},
+    {238, 60},
+};
+
+const int packPriceCoords[2][2] = {
+    {204, 176},
+    {288, 176},
+};
 
 const std::vector<int> UPGRADE_WEIGHTS = {
     12, // HealthUp
@@ -58,6 +69,38 @@ void Shop::restockPacks() {
         ShopItemType s = static_cast<ShopItemType>(roll);
         items_.at(i) = {s, getPrice(s), false};
     }
+}
+
+void Shop::renderPacks() const
+{
+    ShopItem item;
+    Gui gui;
+    // iterate through all pack slots (all shop items EXCLUDING the first)
+    for (int i = 1; i < SHOP_SLOTS; i++) {
+        // get the item
+        item = items_.at(i);
+
+        // check its type
+        if (item.type == ShopItemType::CardPack){
+            // if it's a card pack, pick a random design and generate it at the i-th (minus 1) index
+            int designType = RandomUtil::randIntRange(0, 2);
+            drawCardPack(packImgCoords[i-1][0], packImgCoords[i-1][1], designType);
+            // Also write the cost
+            gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
+        } else if (item.type == ShopItemType::UpgradePack) {
+            // If it's an upgrade pack, do the same (just change the design)
+            int designType = RandomUtil::randIntRange(0, 2);
+            drawUpgradePack(packImgCoords[i-1][0], packImgCoords[i-1][1], designType);
+            // write price
+            gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
+
+        }
+    }
+}
+
+void Shop::renderCardSelection() const
+{
+    
 }
 
 int Shop::getRerollCost() const {
@@ -202,4 +245,29 @@ bool Shop::applyToCard(int i) {
     else {
         return false;
     }
+}
+
+void Shop::renderShop() const
+{
+
+}
+
+void Shop::drawCardPack(int x, int y, int design) const
+{
+    static FEHImage packImage;
+    std::string filePath = std::string("pack_card_") + std::to_string(design).c_str()
+                    + std::string(".png");
+    packImage.Open(filePath.c_str());
+    packImage.Draw(x, y);
+    packImage.Close();
+}
+
+void Shop::drawUpgradePack(int x, int y, int design) const
+{
+    static FEHImage packImage;
+    std::string filePath = std::string("pack_upgrade_") + std::to_string(design).c_str()
+                    + std::string(".png");
+    packImage.Open(filePath.c_str());
+    packImage.Draw(x, y);
+    packImage.Close();
 }
