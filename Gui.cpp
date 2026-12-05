@@ -82,6 +82,8 @@ Gui::Gui(){
     shopSlotButtons_.createButton(ButtonType::SHOP_PERMANENT, {38, 50, 101, 149}, 0); // Upgrade image
     shopSlotButtons_.createButton(ButtonType::SHOP_PERMANENT, {48, 166, 91, 178}, 0); // upgrade text
     
+    shopButtons_.createButton(ButtonType::RE_ROLL, {159, 202, 294, 227}); // upgrade text
+    shopButtons_.createButton(ButtonType::SHOP_DONE, {8, 206, 61, 229}); // upgrade text
 
     
     // pack buttons
@@ -219,11 +221,24 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
 
             
         case GameState::SHOP:
-            pressed = tutorialButtons_.getPressed(clickX, clickY);
+            // check to see if any regular shop-buttons are pressed
+            pressed = shopButtons_.getPressed(clickX, clickY);
+            // if not, then check to see if it's a pack/upgrade
+            if (pressed.type == NONE) {
+                pressed = shopSlotButtons_.getPressed(clickX, clickY);
+            }
             switch (pressed.type) {
+                case ButtonType::RE_ROLL:
+                    printf("reroll");
+                    break;
+                case ButtonType::SHOP_DONE:
+                    printf("LEAVE SHOP");
+                    break;
                 case ButtonType::SHOP_PACK:
+                    printf("OPEN PACK!");
                     break;
                 case ButtonType::SHOP_PERMANENT:
+                    printf("GET PERMANENT");
                     break;
 
                 // TODO: ADD SHOP BUTTON RESPONSES
