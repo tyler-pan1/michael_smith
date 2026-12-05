@@ -1,9 +1,8 @@
 #include "Field.h"
 #include "Card.h"
-#include "Match.h"
+#include <algorithm>
 #include <stdexcept>
 #include <string>
-#include <algorithm>
 
 namespace{
     // Player card positions
@@ -45,27 +44,31 @@ Field::Field() {
     // slots start empty (Card() is a null card)
 }
 
-void Field::renderField() const
-{
-    // Render the cards in the 4 slots for each player
-    for (int i = 0; i < 4; i++)
-    {
-        // Draw player's cards
-        if (!playerFieldCards[i].isNull()){
-            playerFieldCards[i].draw(PLAYER_FIELD_COORDINATES[i][0], PLAYER_FIELD_COORDINATES[i][1]);
-        }
+// Field.cpp
+void Field::renderField(bool playerSide, int slot, int target) const {
+    for (int i = 0; i < 4; i++) {
+        const int moveDist = 6;
+        int t = (target == -1) ? slot : target;       // no target: straight ahead
+        int playerDy = (playerSide && i == slot) ? -moveDist : 0;   // move up toward enemy
+        int enemyDy  = (!playerSide && i == slot) ? moveDist : 0;   // move down toward player
+        int playerDx = (playerSide && i == slot) ? (t-slot) * moveDist : 0; // move sideways
+        int enemyDx = (!playerSide && i == slot) ? (t-slot) * moveDist : 0; // move sideways
 
-        // Draw opponent's frontline cards
-        if (!opponentFieldCards[0][i].isNull()){
-            opponentFieldCards[0][i].draw(OPPONENT_FIRST_FIELD_COORDINATES[i][0], OPPONENT_FIRST_FIELD_COORDINATES[i][1]);
+        if (!playerFieldCards[i].isNull()) {
+            playerFieldCards[i].draw(PLAYER_FIELD_COORDINATES[i][0] + playerDx,
+                                    PLAYER_FIELD_COORDINATES[i][1] + playerDy);
         }
-        
-        // Draw opponent's backline cards
-        if (!opponentFieldCards[1][i].isNull()){
-            opponentFieldCards[1][i].draw(OPPONENT_SECOND_FIELD_COORDINATES[i][0], OPPONENT_SECOND_FIELD_COORDINATES[i][1]);
+        if (!opponentFieldCards[0][i].isNull()) {
+            opponentFieldCards[0][i].draw(OPPONENT_FIRST_FIELD_COORDINATES[i][0] + enemyDx,
+                                        OPPONENT_FIRST_FIELD_COORDINATES[i][1] + enemyDy);
+        }
+        if (!opponentFieldCards[1][i].isNull()) {
+            opponentFieldCards[1][i].draw(OPPONENT_SECOND_FIELD_COORDINATES[i][0],
+                                        OPPONENT_SECOND_FIELD_COORDINATES[i][1]);
         }
     }
 }
+
 void Field::setPlayerFieldCard(int position, Card card)
 {
     if (position >= 0 && position < 4) {
@@ -111,63 +114,37 @@ Card Field::getOpponentFieldCard(int row, int position) const
     }
 }
 
-// Returns the damage that went onto the scale. Overkill hits the card
-// behind the defender (if there is one)
-// Dead cards are copied into killed and their slot is emptied
-int Field::attackRow(Card attackers[], Card defenders[], Card behind[],
-                     std::vector<Card>& killed) {
-    int scaleDamage = 0;
-    for (int i = 0; i < 4; i++) {
-        if (attackers[i].isNull()) continue;
-        int attack = attackers[i].getAttack();
-        if (attack == 0) continue;
+int Field::hitTarget(Card attackers[], Card defenders[], Card behind[], std::vector<Card>& killed, int slot, int t) {
+    if (attackers[slot].isNull()) return 0;
+    int attack = attackers[slot].getAttack();
+    if (attack == 0) return 0;
 
-        // Spades hits i - 1 to i + 1, clipped at the edges
-        int first = i, last = i;
-        if (attackers[i].getSuit() == Suit::Spades) {
-            first = std::max(0, i - 1);
-            last = std::min(3, i + 1);
-        }
-
-        for (int t = first; t <= last; t++) {
-            if (defenders[t].isNull()) {
-                scaleDamage += attack;
-                continue;
-            }
-
-            int overkill = defenders[t].takeDamage(attack);
-            if (defenders[t].getHealth() == 0) {
-                killed.push_back(defenders[t]);
-                defenders[t] = Card();
-            }
-
-            // overkill goes to the card behind; lost if there isn't one
-            if (overkill > 0 && behind != nullptr && !behind[t].isNull()) {
-                behind[t].takeDamage(overkill);
-                if (behind[t].getHealth() == 0) {
-                    killed.push_back(behind[t]);
-                    behind[t] = Card();
-                }
-            }
+    if (defenders[t].isNull()) return attack;     // empty slot go onto the scale
+        
+    int overkill = defenders[t].takeDamage(attack);
+    if (defenders[t].getHealth() == 0) {
+        killed.push_back(defenders[t]);
+        defenders[t] = Card();
+    }
+    if (overkill > 0 && behind != nullptr && !behind[t].isNull()) {
+        behind[t].takeDamage(overkill);
+        if (behind[t].getHealth() == 0) {
+            killed.push_back(behind[t]);
+            behind[t] = Card();
         }
     }
-    return scaleDamage;
+    return 0;
 }
 
-
-int Field::runCombat(std::vector<Card>& playerKilled) {
-    std::vector<Card> enemyKilled; 
-    int scale = attackRow(playerFieldCards, opponentFieldCards[0], opponentFieldCards[1], enemyKilled);
-
+void Field::advanceQueue() {
     for (int i = 0; i < 4; i++) {
         if (!opponentFieldCards[1][i].isNull() && opponentFieldCards[0][i].isNull()) {
             opponentFieldCards[0][i] = opponentFieldCards[1][i];
             opponentFieldCards[1][i] = Card();
         }
     }
-
-    scale -= attackRow(opponentFieldCards[0], playerFieldCards, nullptr, playerKilled);
-
+}
+void Field::applyMender() {
     for (int i = 0; i < 4; i++) {
         if (playerFieldCards[i].isNull() || playerFieldCards[i].getSuit() != Suit::Hearts) continue;
         if (i > 0) healOne(playerFieldCards[i - 1]);
@@ -179,8 +156,49 @@ int Field::runCombat(std::vector<Card>& playerKilled) {
         if (i > 0) healOne(opponentFieldCards[0][i - 1]);
         if (i < 3) healOne(opponentFieldCards[0][i + 1]);
     }
+}
+
+std::vector<int> Field::targets(bool playerSide, int slot) const {
+    const Card& c = playerSide ? playerFieldCards[slot] : opponentFieldCards[0][slot];
+    std::vector<int> result;
+    if (c.isNull() || c.getAttack() == 0) return result;   // no hits
+
+    if (c.getSuit() == Suit::Spades) {
+        for (int t = std::max(0, slot - 1); t <= std::min(3, slot + 1); t++) {
+            result.push_back(t);
+        }
+    } else {
+        result.push_back(slot);
+    }
+    return result;
+}
+
+int Field::playerHit(int slot, int target) {
+    std::vector<Card> enemyKilled;
+    return hitTarget(playerFieldCards, opponentFieldCards[0], opponentFieldCards[1],
+                     enemyKilled, slot, target);
+}
+
+int Field::enemyHit(int slot, int target, std::vector<Card>& playerKilled) {
+    return hitTarget(opponentFieldCards[0], playerFieldCards, nullptr,
+                     playerKilled, slot, target);
+}
+
+int Field::runCombat(std::vector<Card>& playerKilled) {
+    int scale = 0;
+    for (int i = 0; i < 4; i++) {
+        for (int t : targets(true, i)) 
+            scale += playerHit(i, t);
+    }
+    advanceQueue();
+    for (int i = 0; i < 4; i++) {
+        for (int t : targets(false, i)) 
+            scale -= enemyHit(i, t, playerKilled);
+    }
+    applyMender();
     return scale;
 }
+
 
 std::vector<Card> Field::clear() {
     std::vector<Card> playerCards;

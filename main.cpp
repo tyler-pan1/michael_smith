@@ -95,10 +95,9 @@ int main()
                 }
                 else if (buttonType == ButtonType::END_TURN) {
                     vector<Card> playerKilled;
-                    int totDamage = field.runCombat(playerKilled);
+                    match.runCombat(field, playerKilled);
                     enemy.placeQueueCards(field);
                     match.setEnergy(match.getEnergy() + player.getEnergyPerRound());
-                    match.addDamage(totDamage);
                     if (match.getWinLoseState() != WinLoseState::None) {
                         printf("you won or lost");
                     }

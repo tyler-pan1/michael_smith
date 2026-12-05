@@ -3,11 +3,16 @@
 #include "Deck.h"
 
 #include "FEHLCD.h"
+#include "FEHUtility.h" 
 #include <FEHImages.h>
+
 #include <string>
 
 namespace {
 const int TOTAL_DAMAGE = 20;
+const float ATTACK_PAUSE = 0.4f;
+const float SPADES_ATTACK_PAUSE = 0.2f;
+const float SPADES_TIME_BETWEEN_ATTACKS = 0.1f;
 
 const int ENERGY_COORDINATES[2] = 
 {
@@ -116,6 +121,24 @@ void Match::renderHand() const {
     }
 }
 
+void Match::animateFrame(const Field& field, bool playerSide, int slot, int target) const {
+    render();
+    field.renderField(playerSide, slot, target);   // field on top of background
+    Card c;
+    if (slot != -1) c = playerSide ? field.getPlayerFieldCard(slot) : field.getOpponentFieldCard(0, slot);
+    LCD.Update();
+    if (!c.isNull() && c.getSuit() == Suit::Spades) {
+        Sleep(SPADES_ATTACK_PAUSE);
+        render();
+        field.renderField();
+        LCD.Update();
+        Sleep(SPADES_TIME_BETWEEN_ATTACKS);
+    }
+    else {
+        Sleep(ATTACK_PAUSE);
+    }
+}
+
 // CONSTRUCTOR
 Match::Match(int energy) : roundNumber(1), energy(energy), damageDifference(0) {
     // set to 10 so that damage meter is full and balanced at the start.
@@ -123,19 +146,15 @@ Match::Match(int energy) : roundNumber(1), energy(energy), damageDifference(0) {
 }
 
 // GAME INFORMATION
-void Match::setRoundNumber(int round)
-{
-    if (round >= 1)
-    {
-        roundNumber = round;
-    }
+void Match::setRoundNumber(int round) {
+    if (round >= 1) roundNumber = round;
+
     else {
         throw std::logic_error("invalid round number: " + std::to_string(round));
     }
 }
 
-int Match::getRoundNumber() const
-{
+int Match::getRoundNumber() const {
     return roundNumber;
 }
 
@@ -149,19 +168,36 @@ void Match::addDamage(int damage) {
 }
 
 // ENERGY
-void Match::setEnergy(int amount)
-{
-    if (amount >= 0)
-    {
-        energy = amount;
-    }
+void Match::setEnergy(int amount) {
+    if (amount >= 0) energy = amount;
 }
 
-int Match::getEnergy() const
-{
+int Match::getEnergy() const {
     return energy;
 }
 
+// Combat
+void Match::runCombat(Field& field, std::vector<Card>& playerKilled) {
+    for (int i = 0; i < 4; i++) {
+        std::vector<int> hits = field.targets(true, i);
+        for (int t : hits) {
+            addDamage(field.playerHit(i, t));
+            animateFrame(field, true, i, t);
+        }
+    }
+    field.advanceQueue();
+    animateFrame(field, true, -1, -1);
+
+    for (int i = 0; i < 4; i++) {
+        std::vector<int> hits = field.targets(false, i);
+        for (int t : hits) {
+            addDamage(-field.enemyHit(i, t, playerKilled));
+            animateFrame(field, false, i, t);
+        }
+    }
+    field.applyMender();
+    animateFrame(field, true, -1, -1);
+}
 
 void Match::render() const {
     // Render background.
