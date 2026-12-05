@@ -51,20 +51,17 @@ void Field::renderField() const
     for (int i = 0; i < 4; i++)
     {
         // Draw player's cards
-        if (!playerFieldCards[i].isNull())
-        {
+        if (!playerFieldCards[i].isNull()){
             playerFieldCards[i].draw(PLAYER_FIELD_COORDINATES[i][0], PLAYER_FIELD_COORDINATES[i][1]);
         }
 
         // Draw opponent's frontline cards
-        if (!opponentFieldCards[0][i].isNull())
-        {
+        if (!opponentFieldCards[0][i].isNull()){
             opponentFieldCards[0][i].draw(OPPONENT_FIRST_FIELD_COORDINATES[i][0], OPPONENT_FIRST_FIELD_COORDINATES[i][1]);
         }
         
         // Draw opponent's backline cards
-        if (!opponentFieldCards[1][i].isNull())
-        {
+        if (!opponentFieldCards[1][i].isNull()){
             opponentFieldCards[1][i].draw(OPPONENT_SECOND_FIELD_COORDINATES[i][0], OPPONENT_SECOND_FIELD_COORDINATES[i][1]);
         }
     }
@@ -72,6 +69,7 @@ void Field::renderField() const
 void Field::setPlayerFieldCard(int position, Card card)
 {
     if (position >= 0 && position < 4) {
+        card.setSelect(false);
         playerFieldCards[position] = card;
     }
     else {

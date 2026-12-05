@@ -188,6 +188,16 @@ void Match::setHand(const std::vector<Card>& inCards) {
     hand = inCards;
 }
 
+void Match::highlightCard(int index) {
+    hand.at(index).setSelect(true);
+}
+
+void Match::unhighlightHand() {
+    for (int i = 0; i < static_cast<int>(hand.size()); i++) {
+        hand.at(i).setSelect(false);
+    }
+}
+
 Card Match::popCard(int cardIndex) {
     if (hand.size() > cardIndex){
         Card cardAtIndex = hand.at(cardIndex);

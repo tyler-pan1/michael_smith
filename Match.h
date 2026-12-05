@@ -54,6 +54,9 @@ public:
     std::vector<Card> getHand() const;
     void setHand(const std::vector<Card>& inCards);
 
+    void highlightCard(int index);
+    void unhighlightHand();
+
     Card popCard(int cardIndex);
 
     WinLoseState getWinLoseState() const;

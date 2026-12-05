@@ -246,8 +246,7 @@ int Card::takeDamage(int damage) {
 
 void Card::draw(int x, int y) const {
     backImage(enhancement_).Draw(x, y);
-    // if (selected_) 
-    highlightImage().Draw(x,y);
+    if (selected_) highlightImage().Draw(x,y);
     frontImage(suit_, rank_).Draw(x, y);
     if (edition_ != Edition::None) {
         editionImage(edition_).Draw(x, y);
