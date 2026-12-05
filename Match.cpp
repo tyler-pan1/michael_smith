@@ -10,17 +10,24 @@
 #include <string>
 
 namespace {
+// animation constants
 const int TOTAL_DAMAGE = 20;
 const float ATTACK_PAUSE = 0.4f;
 const float SPADES_ATTACK_PAUSE = 0.2f;
 const float SPADES_TIME_BETWEEN_ATTACKS = 0.1f;
 
+// reward constants
+const int BASE_REWARD = 5;
+const int CHALLENGE_REWARD = 2;
+const int HOARDER_MAX_CARDS = 5;
+const int SPEEDRUN_MAX_ROUNDS = 5;
+
+// coordinates
 const int ENERGY_COORDINATES[2] = 
 {
     64,
     182,
 };
-
 
 const int DECK_COORDINATES[2] = 
 {
@@ -144,7 +151,7 @@ void Match::animateFrame(const Field& field, bool playerSide, int slot, int targ
 }
 
 // CONSTRUCTOR
-Match::Match(int energy) : roundNumber(1), energy(energy), damageDifference(0) {
+Match::Match(int energy) : roundNumber(1), damageDifference(0), energy(energy), cardsPlayed(0), sacrifices(0), cardsLost(0) {
     // set to 10 so that damage meter is full and balanced at the start.
     backgroundPath = "img/menu_field.png";
 }
@@ -250,6 +257,20 @@ Card Match::popCard(int cardIndex) {
 
 WinLoseState Match::getWinLoseState() const {
     if (damageDifference >= 10) return WinLoseState::Win;
-    else if (damageDifference <= 10) return WinLoseState::Lose;
+    else if (damageDifference <= -10) return WinLoseState::Lose;
     return WinLoseState::None;
 }
+
+int Match::calculateReward() const {
+    int amount = BASE_REWARD;
+    amount += damageDifference - 10;
+    if (cardsPlayed <= HOARDER_MAX_CARDS) amount += CHALLENGE_REWARD;
+    if (roundNumber <= SPEEDRUN_MAX_ROUNDS) amount += CHALLENGE_REWARD;
+    if (sacrifices == 0) amount += CHALLENGE_REWARD;
+    if (cardsLost == 0) amount += CHALLENGE_REWARD;
+    return amount;
+}
+
+void Match::incrementCardsPlayed() {cardsPlayed++;}
+void Match::incrementSacrifice() {sacrifices++;}
+void Match::setCardsLost(int count) {cardsLost=count;}

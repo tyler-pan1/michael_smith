@@ -16,20 +16,21 @@ class Match
 private:
     // Game Information
     int roundNumber;
-
     // Health
     int damageDifference;
-
     // Energy
     int energy;
-
     // Field
     Field field;
-
     // Background
     std::string backgroundPath;
-
+    // Challenge helpers
+    int cardsPlayed;   // += 1 when a card is played from hand (Hoarder)
+    int sacrifices;    // += 1 on each sacrifice (Pacifist)
+    int cardsLost;     // += playerKilled.size() after each combat (Perfectionist)
+    // player's hand
     std::vector<Card> hand;
+    // helper animate
     void animateFrame(const Field& field, bool playerSide, int slot, int target) const;
 public:
     // CONSTRUCTOR
@@ -58,6 +59,7 @@ public:
 
     void render() const;
 
+    // hand management
     void appendHand(const std::vector<Card>& inCards);
     std::vector<Card> getHand() const;
     void setHand(const std::vector<Card>& inCards);
@@ -68,6 +70,11 @@ public:
     Card popCard(int cardIndex);
 
     WinLoseState getWinLoseState() const;
+    // reward functions
+    int calculateReward() const;
+    void incrementCardsPlayed();
+    void incrementSacrifice();
+    void setCardsLost(int count);
 };
 
 #endif

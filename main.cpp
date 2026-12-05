@@ -88,6 +88,7 @@ int main()
                         if (selectedCard.getCost() <= match.getEnergy() && field.getPlayerFieldCard(buttonIndex).isNull() && (match.getHand().size()) > cardIndex) {
                             // play the card to the field
                             field.setPlayerFieldCard(buttonIndex, match.popCard(cardIndex));
+                            match.incrementCardsPlayed();
                             // subtract the energy 
                             match.setEnergy(match.getEnergy() - selectedCard.getCost());
                         }
@@ -95,6 +96,7 @@ int main()
                     else if (!field.getPlayerFieldCard(buttonIndex).isNull()) {
                         // if a card exists in the current slot, sacrifice and gain energy for sacrificing
                         match.setEnergy(match.getEnergy() + field.sacrifice(buttonIndex).getCost());
+                        match.incrementSacrifice();
                     }
                 }
                 else if (buttonType == ButtonType::END_TURN) {
@@ -102,8 +104,10 @@ int main()
                     match.runCombat(field, playerKilled);
                     enemy.placeQueueCards(field);
                     match.setEnergy(match.getEnergy() + player.getEnergyPerRound());
+                    match.setCardsLost(static_cast<int>(playerKilled.size()));
                     if (match.getWinLoseState() != WinLoseState::None) {
                         printf("you won or lost");
+                        player.addCoins(match.calculateReward());
                     }
                 }
 
