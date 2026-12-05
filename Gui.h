@@ -4,12 +4,13 @@
 #include "Button.h"
 #include <string>
 
-// All possible game states. Rename or add entries to match your game.
+// All possible game states
 enum class GameState {
     MAIN_MENU,
     STATS,
     TUTORIAL,
     MATCH,
+    WIN_SCREEN,
     SHOP,
     CREDITS,
     QUIT,

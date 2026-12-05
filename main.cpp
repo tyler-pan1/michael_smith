@@ -32,6 +32,7 @@ int main()
 {
     FEHImage mainMenuImage;
 
+    PayoutBreakdown payoutSave;
     Gui gui;
     Card selectedCard;
     Player player;
@@ -57,15 +58,15 @@ int main()
             return(0);
         }
 
-        // -------------- MAIN MENU ------------------
-        if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS) {
+        // -------------- MAIN MENU/TUTORIAL/STATS ------------------
+        if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS || gameState == GameState::CREDITS) {
             waitForButtonPress(gui);
         }
         
         // -------------- MATCH ------------------
         if (gameState == GameState::MATCH) {
             Match match = Match(player.getStartingEnergy());
-            match.setHand(player.getDeck().drawHand(player.getHandSize() + 6));
+            match.setHand(player.getDeck().drawHand(player.getHandSize()));
             Field field;
             Enemy enemy(player.getMatchNumber());
             enemy.placeStartingCards(field);
@@ -108,6 +109,7 @@ int main()
                     if (match.getWinLoseState() != WinLoseState::None) {
                         printf("you won or lost");
                         player.addCoins(match.calculateReward());
+                        payoutSave = match.getPayoutBreakdown();
                     }
                 }
 
@@ -125,23 +127,15 @@ int main()
             }
         }
 
-        // -------------- STATS ------------------
-        if (gameState == GameState::STATS) {
-            // TODO
-        }
-
-        // -------------- TUTORIAL ------------------
-        if (gameState == GameState::TUTORIAL) {
-            // TODO
+        // -------------- WIN SCREEN ------------------
+        if (gameState == GameState::WIN_SCREEN) {
+            // TODO:
+            // use new win screen class?
+            // to get stats, use the struct named payoutSave
         }
 
         // -------------- SHOP ------------------
         if (gameState == GameState::SHOP) {
-            // TODO
-        }
-
-        // -------------- CREDITS ------------------
-        if (gameState == GameState::CREDITS) {
             // TODO
         }
     }

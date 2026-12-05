@@ -261,16 +261,22 @@ WinLoseState Match::getWinLoseState() const {
     return WinLoseState::None;
 }
 
-int Match::calculateReward() const {
+int Match::calculateReward()  {
+    pob = {0,0,0,0,0,0,0};
     int amount = BASE_REWARD;
+    pob.base = BASE_REWARD;
     amount += damageDifference - 10;
-    if (cardsPlayed <= HOARDER_MAX_CARDS) amount += CHALLENGE_REWARD;
-    if (roundNumber <= SPEEDRUN_MAX_ROUNDS) amount += CHALLENGE_REWARD;
-    if (sacrifices == 0) amount += CHALLENGE_REWARD;
-    if (cardsLost == 0) amount += CHALLENGE_REWARD;
+    pob.overkill = damageDifference - 10;
+    if (cardsPlayed <= HOARDER_MAX_CARDS) {amount += CHALLENGE_REWARD; pob.hoarder = CHALLENGE_REWARD;}
+    if (roundNumber <= SPEEDRUN_MAX_ROUNDS) {amount += CHALLENGE_REWARD; pob.speedrunner = CHALLENGE_REWARD;}
+    if (sacrifices == 0) {amount += CHALLENGE_REWARD; pob.pacifist = CHALLENGE_REWARD;}
+    if (cardsLost == 0) {amount += CHALLENGE_REWARD; pob.perfectionist = CHALLENGE_REWARD;}
+    pob.total = amount;
     return amount;
 }
 
 void Match::incrementCardsPlayed() {cardsPlayed++;}
 void Match::incrementSacrifice() {sacrifices++;}
 void Match::setCardsLost(int count) {cardsLost=count;}
+
+PayoutBreakdown Match::getPayoutBreakdown() const{return pob;}

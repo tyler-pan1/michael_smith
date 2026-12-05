@@ -11,6 +11,16 @@ enum class WinLoseState {
     Lose
 };
 
+struct PayoutBreakdown {
+    int base;
+    int overkill;
+    int speedrunner;
+    int pacifist;
+    int hoarder;
+    int perfectionist;
+    int total;
+};
+
 class Match
 {
 private:
@@ -30,6 +40,8 @@ private:
     int cardsLost;     // += playerKilled.size() after each combat (Perfectionist)
     // player's hand
     std::vector<Card> hand;
+    //payout breakdown
+    PayoutBreakdown pob;
     // helper animate
     void animateFrame(const Field& field, bool playerSide, int slot, int target) const;
 public:
@@ -71,10 +83,12 @@ public:
 
     WinLoseState getWinLoseState() const;
     // reward functions
-    int calculateReward() const;
+    int calculateReward();
     void incrementCardsPlayed();
     void incrementSacrifice();
     void setCardsLost(int count);
+
+    PayoutBreakdown getPayoutBreakdown() const;
 };
 
 #endif
