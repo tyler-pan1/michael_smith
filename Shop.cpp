@@ -40,6 +40,8 @@ const int permanentPriceCoords[2] = {88, 169};
 
 const int playerMoneyCoords[2] = {302, 12};
 
+const int rerollCostCoords[2] = {285, 210};
+
 const std::vector<int> UPGRADE_WEIGHTS = {
     12, // HealthUp
     5,  // AttackUp
@@ -286,7 +288,10 @@ void Shop::renderShop(const Player& player) const
     Gui gui;
     // render money
     gui.writeNumber(player.getCoins(), "gui_", playerMoneyCoords, 5, 1, 1);
-
+    
+    // render reroll cost
+    gui.writeNumber(rerollCost_, "gui_", rerollCostCoords, 5, 1, 1);
+    
     // render packs
     renderPacks();
 
