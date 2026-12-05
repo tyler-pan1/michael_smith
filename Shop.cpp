@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include "FEHimages.h"
 #include "Gui.h"
+#include <string>
 namespace {
 
 const float MODIFIER_FACTOR_PER_MATCH = 0.20f;
@@ -32,6 +33,12 @@ const int packPriceCoords[2][2] = {
     {204, 176},
     {288, 176},
 };
+
+const int permanentImgCoords[2] = {38, 50};
+
+const int permanentPriceCoords[2] = {88, 169};
+
+const int playerMoneyCoords[2] = {302, 12};
 
 const std::vector<int> UPGRADE_WEIGHTS = {
     12, // HealthUp
@@ -95,6 +102,33 @@ void Shop::renderPacks() const
             gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
 
         }
+    }
+}
+
+
+void Shop::renderpermanentUpgrade() const
+{
+    ShopItem item;
+    Gui gui;
+    // assume it's the first item in the shop
+    item = items_.at(0);
+
+    // check its type
+    if (item.type == ShopItemType::BaseEnergyUp){
+        // draw base-energy increase upgrade
+        drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "base_energy");
+        // Also write the cost
+        gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
+    } else if (item.type == ShopItemType::HandSize) {
+        // If it's an upgrade pack, do the same (just change the design)
+        drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "hand_size");
+        // write price
+        gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
+    } else if (item.type == ShopItemType::EnergyPerRoundUp) {
+        // If it's an upgrade pack, do the same (just change the design)
+        drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "round_energy");
+        // write price
+        gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
     }
 }
 
@@ -249,7 +283,16 @@ bool Shop::applyToCard(int i) {
 
 void Shop::renderShop() const
 {
+    Gui gui;
+    Player player;
+    // render money
+    gui.writeNumber(player.getCoins(), "gui_", playerMoneyCoords, 5, 1, 1);
 
+    // render packs
+    renderPacks();
+
+    // render perm-upgrade
+    renderpermanentUpgrade();
 }
 
 void Shop::drawCardPack(int x, int y, int design) const
@@ -266,6 +309,16 @@ void Shop::drawUpgradePack(int x, int y, int design) const
 {
     static FEHImage packImage;
     std::string filePath = std::string("pack_upgrade_") + std::to_string(design).c_str()
+                    + std::string(".png");
+    packImage.Open(filePath.c_str());
+    packImage.Draw(x, y);
+    packImage.Close();
+}
+
+void Shop::drawUpgradePermanent(int x, int y, std::string design) const
+{
+    static FEHImage packImage;
+    std::string filePath = std::string("permanent_upgrade_") + design.c_str()
                     + std::string(".png");
     packImage.Open(filePath.c_str());
     packImage.Draw(x, y);

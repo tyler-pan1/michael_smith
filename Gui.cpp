@@ -103,7 +103,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     ButtonPress pressed = {ButtonType::NONE, -1};
 
     Card selectedCard;
-    int numTutorialImages = 13;
+    int numTutorialImages = 14;
 
     // Check current gamestate
     switch (state_) {
