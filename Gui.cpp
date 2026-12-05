@@ -3,6 +3,7 @@
 #include "FEHImages.h"
 #include <string>
 #include "Card.h"
+#include "Shop.h"
 #include "math.h"
 
 
@@ -72,9 +73,15 @@ Gui::Gui(){
     
 
     // shop buttons
-    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {162, 72, 209, 146}, 0); // farthest left
-    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {246, 72, 293, 146}, 1); // farthest right
-    // TODO: ADD SHOP BUTTONS
+    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {154, 60, 217, 159}, 0); // farthest left pack image
+    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {167, 174, 207, 186}, 0); // farthest left price
+
+    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {238, 60, 301, 159}, 1); // farthest right
+    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {248, 174, 291, 186}, 1); // farthest right
+    
+    shopSlotButtons_.createButton(ButtonType::SHOP_PERMANENT, {38, 50, 101, 149}, 0); // Upgrade image
+    shopSlotButtons_.createButton(ButtonType::SHOP_PERMANENT, {48, 166, 91, 178}, 0); // upgrade text
+    
 
     
     // pack buttons
@@ -214,6 +221,10 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
         case GameState::SHOP:
             pressed = tutorialButtons_.getPressed(clickX, clickY);
             switch (pressed.type) {
+                case ButtonType::SHOP_PACK:
+                    break;
+                case ButtonType::SHOP_PERMANENT:
+                    break;
 
                 // TODO: ADD SHOP BUTTON RESPONSES
 
