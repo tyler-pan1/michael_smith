@@ -1,7 +1,7 @@
 #include "Shop.h"
 #include "RandomUtil.h"
 #include <stdexcept>
-#include "FEHimages.h"
+#include "FEHImages.h"
 #include "Gui.h"
 #include <string>
 namespace {
@@ -62,7 +62,7 @@ rerollCost_(BASE_REROLL_COST), selectedUpgrade_(-1) {
 
     int roll = COUNT_PACK_TYPES + RandomUtil::randIntRange(0, COUNT_PLAYER_UPGRADES - 1);
     ShopItemType s = static_cast<ShopItemType>(roll); // order of the enum matters, put the player upgrades after packs
-    items_.at(0) = {s, getPrice(s), false};
+    items_.at(0) = {s, getPrice(s), false, -1};
     restockPacks();
 }
 
@@ -74,7 +74,8 @@ void Shop::restockPacks() {
     for (int i = 1; i < SHOP_SLOTS; i++) {
         int roll = RandomUtil::randIntRange(0, COUNT_PACK_TYPES - 1);
         ShopItemType s = static_cast<ShopItemType>(roll);
-        items_.at(i) = {s, getPrice(s), false};
+        int design = RandomUtil::randIntRange(0, 2);
+        items_.at(i) = {s, getPrice(s), false, design};
     }
 }
 
@@ -89,15 +90,12 @@ void Shop::renderPacks() const
 
         // check its type
         if (item.type == ShopItemType::CardPack){
-            // if it's a card pack, pick a random design and generate it at the i-th (minus 1) index
-            int designType = RandomUtil::randIntRange(0, 2);
-            drawCardPack(packImgCoords[i-1][0], packImgCoords[i-1][1], designType);
+            drawCardPack(packImgCoords[i-1][0], packImgCoords[i-1][1], item.design);
             // Also write the cost
             gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
-        } else if (item.type == ShopItemType::UpgradePack) {
-            // If it's an upgrade pack, do the same (just change the design)
-            int designType = RandomUtil::randIntRange(0, 2);
-            drawUpgradePack(packImgCoords[i-1][0], packImgCoords[i-1][1], designType);
+        } 
+        else if (item.type == ShopItemType::UpgradePack) {
+            drawUpgradePack(packImgCoords[i-1][0], packImgCoords[i-1][1], item.design);
             // write price
             gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
 
@@ -106,7 +104,7 @@ void Shop::renderPacks() const
 }
 
 
-void Shop::renderpermanentUpgrade() const
+void Shop::renderPermanentUpgrade() const
 {
     ShopItem item;
     Gui gui;
@@ -114,22 +112,25 @@ void Shop::renderpermanentUpgrade() const
     item = items_.at(0);
 
     // check its type
-    if (item.type == ShopItemType::BaseEnergyUp){
+    switch (item.type)
+    {
+    case ShopItemType::BaseEnergyUp:
         // draw base-energy increase upgrade
         drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "base_energy");
-        // Also write the cost
-        gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
-    } else if (item.type == ShopItemType::HandSize) {
+        break;
+    case ShopItemType::HandSize:
         // If it's an upgrade pack, do the same (just change the design)
         drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "hand_size");
-        // write price
-        gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
-    } else if (item.type == ShopItemType::EnergyPerRoundUp) {
+        break;
+    case ShopItemType::EnergyPerRoundUp:
         // If it's an upgrade pack, do the same (just change the design)
         drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "round_energy");
-        // write price
-        gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
+        break;
+    default:
+        break;
     }
+    // write price    
+    gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
 }
 
 void Shop::renderCardSelection() const
@@ -177,7 +178,7 @@ int Shop::getPrice(ShopItemType s) const {
 }
 
 bool Shop::canBuy(int index, const Player& player) const {
-    return index < 3 && index >= 0 && player.getCoins() >= items_.at(index).price && !items_.at(index).sold;
+    return index < SHOP_SLOTS && index >= 0 && player.getCoins() >= items_.at(index).price && !items_.at(index).sold;
 }
 
 bool Shop::buy(int index, Player& player) {
@@ -220,6 +221,7 @@ std::vector<Card> Shop::openCardPack() {
     }
     return packCards_;
 }
+
 std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
     packUpgrades_.clear();
     selectedUpgrade_ = -1;
@@ -234,9 +236,7 @@ std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
 }
 
 void Shop::closePack(Player& player) {
-    for (const Card& c : hand_) {
-        player.getDeck().add(c);
-    }
+    player.getDeck().append(hand_);
     hand_.clear();
     packCards_.clear();
     packUpgrades_.clear();
@@ -281,10 +281,9 @@ bool Shop::applyToCard(int i) {
     }
 }
 
-void Shop::renderShop() const
+void Shop::renderShop(const Player& player) const
 {
     Gui gui;
-    Player player;
     // render money
     gui.writeNumber(player.getCoins(), "gui_", playerMoneyCoords, 5, 1, 1);
 
@@ -292,13 +291,13 @@ void Shop::renderShop() const
     renderPacks();
 
     // render perm-upgrade
-    renderpermanentUpgrade();
+    renderPermanentUpgrade();
 }
 
 void Shop::drawCardPack(int x, int y, int design) const
 {
     static FEHImage packImage;
-    std::string filePath = std::string("pack_card_") + std::to_string(design).c_str()
+    std::string filePath = std::string("img/pack_card_") + std::to_string(design)
                     + std::string(".png");
     packImage.Open(filePath.c_str());
     packImage.Draw(x, y);
@@ -308,7 +307,7 @@ void Shop::drawCardPack(int x, int y, int design) const
 void Shop::drawUpgradePack(int x, int y, int design) const
 {
     static FEHImage packImage;
-    std::string filePath = std::string("pack_upgrade_") + std::to_string(design).c_str()
+    std::string filePath = std::string("img/pack_upgrade_") + std::to_string(design)
                     + std::string(".png");
     packImage.Open(filePath.c_str());
     packImage.Draw(x, y);
@@ -318,7 +317,7 @@ void Shop::drawUpgradePack(int x, int y, int design) const
 void Shop::drawUpgradePermanent(int x, int y, std::string design) const
 {
     static FEHImage packImage;
-    std::string filePath = std::string("permanent_upgrade_") + design.c_str()
+    std::string filePath = std::string("img/permanent_upgrade_") + design
                     + std::string(".png");
     packImage.Open(filePath.c_str());
     packImage.Draw(x, y);

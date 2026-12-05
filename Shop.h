@@ -5,6 +5,7 @@
 #include "Card.h"
 #include "Player.h"
 #include "Upgrade.h"
+#include <string>
 
 enum class ShopItemType {CardPack, UpgradePack, BaseEnergyUp, EnergyPerRoundUp, HandSize};
 
@@ -12,6 +13,7 @@ struct ShopItem {
     ShopItemType type;
     int price;
     bool sold;
+    int design; // -1 for no design
 };
 
 class Shop {
@@ -30,7 +32,7 @@ class Shop {
         bool selectUpgrade(int i);
         bool applyToCard(int i);
 
-        void renderShop() const;
+        void renderShop(const Player& player) const;
         void drawCardPack(int x, int y, int design) const;
         void drawUpgradePack(int x, int y, int design) const;
         void drawUpgradePermanent(int x, int y, std::string design) const;
@@ -51,7 +53,7 @@ class Shop {
         int rerollCost_;
 
         void renderPacks() const;
-        void renderpermanentUpgrade() const;
+        void renderPermanentUpgrade() const;
         void renderCardSelection() const;
 };
 
