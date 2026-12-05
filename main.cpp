@@ -52,13 +52,17 @@ int main()
     
     // while (!Keyboard.areAnyPressed()) {
     while (true) {
-        
+        // -------------- QUIT ------------------
         if (gameState == GameState::QUIT){
             return(0);
         }
+
+        // -------------- MAIN MENU ------------------
         if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS) {
             waitForButtonPress(gui);
         }
+        
+        // -------------- MATCH ------------------
         if (gameState == GameState::MATCH) {
             Match match = Match(player.getStartingEnergy());
             match.setHand(player.getDeck().drawHand(player.getHandSize() + 6));
@@ -116,37 +120,25 @@ int main()
                 }
             }
         }
-        
-        // Debugging code
-        /*
-        if (gameState == GameState::MAIN_MENU)
-        {
-            LCD.WriteLine("MAIN MENU");
+
+        // -------------- STATS ------------------
+        if (gameState == GameState::STATS) {
+            // TODO
         }
-        else if (gameState == GameState::STATS)
-        {
-            LCD.WriteLine("STATS");
+
+        // -------------- TUTORIAL ------------------
+        if (gameState == GameState::TUTORIAL) {
+            // TODO
         }
-        else if (gameState == GameState::TUTORIAL)
-        {
-            LCD.WriteLine("TUTORIAL");
-        }p
-        else if (gameState == GameState::MATCH)
-        {
-            LCD.WriteLine("MATCH");
+
+        // -------------- SHOP ------------------
+        if (gameState == GameState::SHOP) {
+            // TODO
         }
-        else if (gameState == GameState::SHOP)
-        {
-            LCD.WriteLine("SHOP");
+
+        // -------------- CREDITS ------------------
+        if (gameState == GameState::CREDITS) {
+            // TODO
         }
-        else if (gameState == GameState::QUIT)
-        {
-            LCD.WriteLine("QUIT");
-        }
-        else 
-        {
-            LCD.WriteLine("OTHER");
-        }
-        */
     }
 }
