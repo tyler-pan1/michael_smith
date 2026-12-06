@@ -36,7 +36,7 @@ const int packPriceCoords[2][2] = {
 
 const int permanentImgCoords[2] = {38, 50};
 
-const int permanentPriceCoords[2] = {88, 169};
+const int permanentPriceCoords[2] = {88, 168};
 
 const int playerMoneyCoords[2] = {302, 12};
 
@@ -89,7 +89,6 @@ void Shop::renderPacks() const
     for (int i = 1; i < SHOP_SLOTS; i++) {
         // get the item
         item = items_.at(i);
-
         // check its type
         if (item.type == ShopItemType::CardPack){
             drawCardPack(packImgCoords[i-1][0], packImgCoords[i-1][1], item.design);
@@ -101,6 +100,12 @@ void Shop::renderPacks() const
             // write price
             gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
 
+        }
+        if (item.sold == true){
+            FEHImage soldStamp;
+            soldStamp.Open("img/sold.png");
+            soldStamp.Draw(packImgCoords[i-1][0], packImgCoords[i-1][1]);
+            soldStamp.Close();
         }
     }
 }
@@ -119,14 +124,32 @@ void Shop::renderPermanentUpgrade() const
     case ShopItemType::BaseEnergyUp:
         // draw base-energy increase upgrade
         drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "base_energy");
+        if (item.sold == true){
+            FEHImage soldStamp;
+            soldStamp.Open("img/sold.png");
+            soldStamp.Draw(permanentImgCoords[0], permanentImgCoords[1]);
+            soldStamp.Close();
+        }
         break;
     case ShopItemType::HandSize:
         // If it's an upgrade pack, do the same (just change the design)
         drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "hand_size");
+        if (item.sold == true){
+            FEHImage soldStamp;
+            soldStamp.Open("img/sold.png");
+            soldStamp.Draw(permanentImgCoords[0], permanentImgCoords[1]);
+            soldStamp.Close();
+        }
         break;
     case ShopItemType::EnergyPerRoundUp:
         // If it's an upgrade pack, do the same (just change the design)
         drawUpgradePermanent(permanentImgCoords[0], permanentImgCoords[1], "round_energy");
+        if (item.sold == true){
+            FEHImage soldStamp;
+            soldStamp.Open("img/sold.png");
+            soldStamp.Draw(permanentImgCoords[0], permanentImgCoords[1]);
+            soldStamp.Close();
+        }
         break;
     default:
         break;
@@ -137,7 +160,10 @@ void Shop::renderPermanentUpgrade() const
 
 void Shop::renderCardSelection() const
 {
-    
+    FEHImage overlay;
+    overlay.Open("img/menu_packs.png");
+    overlay.Draw(0, 0);
+    overlay.Close();
 }
 
 int Shop::getRerollCost() const {
@@ -185,24 +211,30 @@ bool Shop::canBuy(int index, const Player& player) const {
 
 bool Shop::buy(int index, Player& player) {
     if (canBuy(index, player)) {
+        printf("BUY SUCCESS!\n");
         ShopItem& s = items_.at(index);
         s.sold = true;
-        player.addCoins(-s.price);
+        player.addCoins(-1*(s.price));
         switch (s.type)
         {
         case ShopItemType::BaseEnergyUp:
+            printf("basenergyup\n");
             player.setStartingEnergy(player.getStartingEnergy() + 1);
             break;
         case ShopItemType::EnergyPerRoundUp:
+            printf("roundup\n");
             player.setEnergyPerRound(player.getEnergyPerRound() + 1);
             break;
         case ShopItemType::HandSize:
+            printf("handsize\n");
             player.setHandSize(player.getHandSize() + 1);
             break;
         case ShopItemType::CardPack:
+            printf("cardpack\n");
             openCardPack();
             break;
         case ShopItemType::UpgradePack:
+            printf("upgradepack\n");
             openUpgradePack(player);
             break;
         default:
@@ -211,11 +243,14 @@ bool Shop::buy(int index, Player& player) {
         return true;
     }
     else {
+        printf("BUY FAIL!\n");
         return false;
     }
 }
 
 std::vector<Card> Shop::openCardPack() {
+    printf("open cardpack\n");
+
     packCards_.clear();
     int max = BASE_BUDGET + (matchNumber_ - 1) * BUDGET_PER_MATCH;
     for (int i = 0; i < 3; i ++) {
@@ -225,6 +260,8 @@ std::vector<Card> Shop::openCardPack() {
 }
 
 std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
+    
+    printf("open upgrade pack\n");
     packUpgrades_.clear();
     selectedUpgrade_ = -1;
     std::vector<int> w = UPGRADE_WEIGHTS;
@@ -283,9 +320,15 @@ bool Shop::applyToCard(int i) {
     }
 }
 
-void Shop::renderShop(const Player& player) const
+void Shop::renderShop(const Player& player, GameState gameState) const
 {
     Gui gui;
+    LCD.Clear();
+    FEHImage background;
+    background.Open("img/menu_shop.png");
+    background.Draw(0, 0);
+    background.Close();
+
     // render money
     gui.writeNumber(player.getCoins(), "gui_", playerMoneyCoords, 5, 1, 1);
     
@@ -297,6 +340,10 @@ void Shop::renderShop(const Player& player) const
 
     // render perm-upgrade
     renderPermanentUpgrade();
+
+    if (gameState == GameState::PACK){
+        renderCardSelection();
+    }
 }
 
 void Shop::drawCardPack(int x, int y, int design) const

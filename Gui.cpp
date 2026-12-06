@@ -5,6 +5,8 @@
 #include "Card.h"
 #include "Shop.h"
 #include "math.h"
+#include "Player.h"
+#include "Match.h"
 
 
 const int statsWinCoords[2] = {125, 54};
@@ -71,24 +73,32 @@ Gui::Gui(){
     
 
     // shop buttons
-    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {154, 60, 217, 159}, 0); // farthest left pack image
-    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {167, 174, 207, 186}, 0); // farthest left price
+    // permanent upgrade
+    shopSlotButtons_.createButton(ButtonType::SHOP_SLOT, {38, 50, 101, 149}, 0); // Upgrade image
+    shopSlotButtons_.createButton(ButtonType::SHOP_SLOT, {48, 166, 91, 178}, 0); // upgrade text
 
-    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {238, 60, 301, 159}, 1); // farthest right
-    shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {248, 174, 291, 186}, 1); // farthest right
-    
-    shopSlotButtons_.createButton(ButtonType::SHOP_PERMANENT, {38, 50, 101, 149}, 0); // Upgrade image
-    shopSlotButtons_.createButton(ButtonType::SHOP_PERMANENT, {48, 166, 91, 178}, 0); // upgrade text
+    // packs
+    shopSlotButtons_.createButton(ButtonType::SHOP_SLOT, {154, 60, 217, 159}, 1); // farthest left pack image
+    shopSlotButtons_.createButton(ButtonType::SHOP_SLOT, {167, 174, 207, 186}, 1); // farthest left price
+
+    shopSlotButtons_.createButton(ButtonType::SHOP_SLOT, {238, 60, 301, 159}, 2); // farthest right
+    shopSlotButtons_.createButton(ButtonType::SHOP_SLOT, {248, 174, 291, 186}, 2); // farthest right
     
     shopButtons_.createButton(ButtonType::RE_ROLL, {159, 202, 294, 227}); // upgrade text
-    shopButtons_.createButton(ButtonType::SHOP_DONE, {8, 206, 61, 229}); // upgrade text
+    shopButtons_.createButton(ButtonType::LEAVE_SHOP, {8, 206, 61, 229}); // upgrade text
 
     
     // pack buttons
     packSlotButtons_.createButton(ButtonType::PACK_SLOT, {47, 26, 94, 100}, 0); // farthest left
     packSlotButtons_.createButton(ButtonType::PACK_SLOT, {137, 26, 184, 100}, 1);
     packSlotButtons_.createButton(ButtonType::PACK_SLOT, {226, 26, 273, 100}, 2); // farthest right
+    // skip
+    packSlotButtons_.createButton(ButtonType::ENTER_SHOP, {9, 164, 56, 192}); // farthest right
 
+
+    // win-screen butotn
+    winScreenButtons_.createButton(ButtonType::ENTER_SHOP, {0, 0, 20, 20}); // go to shop
+    winScreenButtons_.createButton(ButtonType::MAIN_MENU, {0, 200, 20, 240}); // quit to menu
 }
 
 // read the name
@@ -110,6 +120,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     ButtonPress pressed = {ButtonType::NONE, -1};
 
     Card selectedCard;
+    Player player;
     int numTutorialImages = 14;
 
     // Check current gamestate
@@ -229,18 +240,56 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                 case ButtonType::RE_ROLL:
                     printf("reroll");
                     break;
-                case ButtonType::SHOP_DONE:
+                case ButtonType::LEAVE_SHOP:
                     printf("LEAVE SHOP");
+                    player.setMatchNumber(player.getMatchNumber() + 1);
+                    startGame();
                     break;
-                case ButtonType::SHOP_PACK:
-                    printf("OPEN PACK!");
-                    break;
-                case ButtonType::SHOP_PERMANENT:
-                    printf("GET PERMANENT");
+                case ButtonType::SHOP_SLOT:
+                    printf("SHOP SLOT!: ");
+                    printf(std::to_string(pressed.index).c_str());
+                    if (pressed.index >= 1){
+                        goToPack();
+                    }
                     break;
 
                 // TODO: ADD SHOP BUTTON RESPONSES
 
+                default:
+                    break;
+            }
+            break;
+
+            
+        case GameState::PACK:
+            // check to see if any regular shop-buttons are pressed
+            pressed = packSlotButtons_.getPressed(clickX, clickY);
+            switch (pressed.type) {
+                case ButtonType::ENTER_SHOP:
+                    printf("returntotshop\n");
+                    returnToShop();
+                    break;
+                case ButtonType::PACK_SLOT:
+                    printf("bought");
+                    break;
+
+                default:
+                    printf("NONE!!");
+                    break;
+            }
+            break;
+
+        case GameState::WIN_SCREEN:
+            pressed = winScreenButtons_.getPressed(clickX, clickY);
+            switch (pressed.type) {
+                case ButtonType::MAIN_MENU:
+                    printf("WIN - MAIN MENU");
+                    goToMainMenu();
+                    break;
+                case ButtonType::ENTER_SHOP:
+                    printf("WIN  - GO TO SHOP");
+                    goToShop();
+                    break;
                 default:
                     break;
             }
@@ -347,6 +396,27 @@ void Gui::goToCredits()
     background.Open("img/menu_credits.png");
     background.Draw(0, 0);
     background.Close();
+}
+
+
+void Gui::goToShop()
+{
+    state_ = GameState::SHOP;
+    LCD.Clear();
+    FEHImage background;
+    background.Open("img/menu_shop.png");
+    background.Draw(0, 0);
+    background.Close();
+}
+
+void Gui::returnToShop()
+{
+    state_ = GameState::SHOP;
+}
+
+void Gui::goToPack()
+{
+    state_ = GameState::PACK;
 }
 
 

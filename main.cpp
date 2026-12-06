@@ -8,6 +8,7 @@
 #include "Field.h"
 #include "Player.h"
 #include "Enemy.h"
+#include "Shop.h"
 
 using namespace std;
 
@@ -179,18 +180,47 @@ int main()
 
         // -------------- WIN SCREEN ------------------
         if (gameState == GameState::WIN_SCREEN) {
+
+            printf("win");
             // TODO:
             // use new win screen class?
             // to get stats, use the struct named payoutSave
-            printf("win");
-            return 0;
+            while (gameState == GameState::WIN_SCREEN)
+            {
+                waitForButtonPress(gui);
+                if (!(gameState == GameState::WIN_SCREEN)) break;
+            }
         }
 
         // -------------- SHOP ------------------
-        if (gameState == GameState::SHOP) {
-            // TODO
-            printf("shop");
-            return 0;
+        if (gameState == GameState::SHOP || gameState == GameState::PACK) {
+            printf("shop\n");
+            Shop shop(player.getMatchNumber());
+            while (gameState == GameState::SHOP || gameState == GameState::PACK)
+            {
+                if (gameState == GameState::SHOP) {printf("===SHOPP==\n");}
+                else if(gameState == GameState::PACK) {printf("===PACKK==\n");}
+                else {printf("SOMETHING IS WRONG!!\n");}
+
+                shop.renderShop(player, gui.getGameState());
+                waitForButtonPress(gui);
+                if (!(gameState == GameState::SHOP || gameState == GameState::PACK)) break;
+                
+                if (buttonType == ButtonType::SHOP_SLOT) {
+                    printf("buy\n");
+                    if (shop.buy(buttonIndex, player) && (shop.getItems().at(buttonIndex).type == ShopItemType::CardPack ||shop.getItems().at(buttonIndex).type == ShopItemType::UpgradePack))
+                    {
+                        gui.setGameState(GameState::PACK);
+                        printf("packstate\n");
+                    } else {
+                        gui.setGameState(GameState::SHOP);
+                        printf("shopstate\n");
+                    }
+                } else if (buttonType == ButtonType::RE_ROLL) {
+                    printf("reroll\n");
+                    shop.reroll(player);
+                }
+            }
         }
     }
 }

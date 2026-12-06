@@ -12,6 +12,7 @@ enum class GameState {
     MATCH,
     WIN_SCREEN,
     SHOP,
+    PACK,
     CREDITS,
     QUIT,
 };
@@ -55,7 +56,11 @@ public:
     void goToStatistics();
     void goToMainMenu();
     void goToCredits();
+    void goToShop();
+    void returnToShop();
+    void goToPack();
     void quitGame();
+
 private:
     // new button sets for each state
     Button mainButtons_;
@@ -73,6 +78,10 @@ private:
     // Buttons relating to shop cards
     Button shopSlotButtons_;
     Button packSlotButtons_;
+
+    // Buttons on the win/lose screens
+    Button winScreenButtons_;
+    Button loseScreenButtons_;
 
     // set the game state
     GameState state_;

@@ -15,11 +15,11 @@ enum ButtonType {
     HAND,
     FIELD_SLOT,
     QUIT,
-    SHOP_PERMANENT,
-    SHOP_PACK,
+    ENTER_SHOP,
+    SHOP_SLOT,
     PACK_SLOT,
     RE_ROLL,
-    SHOP_DONE
+    LEAVE_SHOP
 };
 
 // Rectangular button area. (x1, y2) is the top-left corner.
