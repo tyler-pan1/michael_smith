@@ -19,7 +19,7 @@ Card Deck::drawCard() {
     if (cards_.empty()) {
         throw std::logic_error("cannot draw from empty deck");
     }
-    int r = RandomUtil::randIntRange(0, size() - 1);
+    int r = RandomUtil::randIntRange(0, cards_.size() - 1);
 
     Card drawn = cards_.at(r);
     cards_.at(r) = cards_.back();
@@ -45,7 +45,7 @@ int Deck::size() const {
 
 std::vector<Card> Deck::drawHand(int n) {
     // max handsize is 17 cards
-    std::vector<Card> hand;
+    std::vector<Card> hand = {};
     for(int i = 0; i < n && !cards_.empty(); i++) {
         hand.push_back(drawCard());
     }

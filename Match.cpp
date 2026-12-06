@@ -224,7 +224,7 @@ void Match::render() const {
 }
 
 void Match::appendHand(const std::vector<Card>& inCards) {
-    hand.insert(inCards.end(), inCards.begin(), inCards.end());
+    hand.insert(hand.end(), inCards.begin(), inCards.end());
 }
 
 std::vector<Card> Match::getHand() const {

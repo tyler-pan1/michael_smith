@@ -55,6 +55,7 @@ int main()
     while (true) {
         // -------------- QUIT ------------------
         if (gameState == GameState::QUIT){
+            printf("quit");
             return(0);
         }
 
@@ -74,6 +75,7 @@ int main()
             enemy.placeQueueCards(field);
             while (gameState == GameState::MATCH)
             {
+                printf(std::to_string(player.getDeck().size()).c_str());
                 match.render();
                 field.renderField();
                 waitForButtonPress(gui);
@@ -123,6 +125,7 @@ int main()
                             r.resetHealth();
                             player.getDeck().add(r);
                         }
+                        
                         if (result == WinLoseState::Win) {
                             player.addCoins(match.calculateReward());
                             payoutSave = match.getPayoutBreakdown();
@@ -133,9 +136,12 @@ int main()
                             gui.setGameState(GameState::MAIN_MENU);
                             gameState = GameState::MAIN_MENU;
                         }
+                        
                         break;
                     }
-                    if (!player.getDeck().isEmpty()) match.appendHand({player.getDeck().drawCard()});
+                    if (!(player.getDeck().isEmpty())){
+                        match.appendHand({player.getDeck().drawHand(1)});
+                    }
                 }
 
                 // Set card to null
@@ -157,12 +163,14 @@ int main()
             // TODO:
             // use new win screen class?
             // to get stats, use the struct named payoutSave
+            printf("win");
             return 0;
         }
 
         // -------------- SHOP ------------------
         if (gameState == GameState::SHOP) {
             // TODO
+            printf("shop");
             return 0;
         }
     }
