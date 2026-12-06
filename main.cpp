@@ -68,6 +68,7 @@ int main()
             Match match = Match(player.getStartingEnergy());
             match.setHand(player.getDeck().drawHand(player.getHandSize()));
             Field field;
+            vector<Card> discard;
             Enemy enemy(player.getMatchNumber());
             enemy.placeStartingCards(field);
             enemy.placeQueueCards(field);
@@ -96,21 +97,45 @@ int main()
                     }
                     else if (!field.getPlayerFieldCard(buttonIndex).isNull()) {
                         // if a card exists in the current slot, sacrifice and gain energy for sacrificing
-                        match.setEnergy(match.getEnergy() + field.sacrifice(buttonIndex).getCost());
+                        Card s = field.sacrifice(buttonIndex);
+                        match.setEnergy(match.getEnergy() + s.getCost());
+                        discard.push_back(s);
                         match.incrementSacrifice();
                     }
                 }
                 else if (buttonType == ButtonType::END_TURN) {
                     vector<Card> playerKilled;
                     match.runCombat(field, playerKilled);
-                    enemy.placeQueueCards(field);
-                    match.setEnergy(match.getEnergy() + player.getEnergyPerRound());
-                    match.setCardsLost(static_cast<int>(playerKilled.size()));
-                    if (match.getWinLoseState() != WinLoseState::None) {
-                        printf("you won or lost");
-                        player.addCoins(match.calculateReward());
-                        payoutSave = match.getPayoutBreakdown();
+                    for (const Card& k : playerKilled) {
+                        if (k.getEnhancement() != Enhancement::Glass) discard.push_back(k);
                     }
+                    enemy.placeQueueCards(field);
+                    match.setEnergy(match.getEnergy() + player.getEnergyPerRound() + field.diamondCount());
+                    match.addCardsLost(static_cast<int>(playerKilled.size()));
+                    WinLoseState result = match.getWinLoseState();
+                    if (result != WinLoseState::None) {
+                        // return cards to the deck
+                        vector<Card> returning = field.clear();
+                        vector<Card> hand = match.getHand();
+                        returning.insert(returning.end(), hand.begin(), hand.end());
+                        returning.insert(returning.end(), discard.begin(), discard.end());
+                        for (Card& r : returning) {
+                            r.resetHealth();
+                            player.getDeck().add(r);
+                        }
+                        if (result == WinLoseState::Win) {
+                            player.addCoins(match.calculateReward());
+                            payoutSave = match.getPayoutBreakdown();
+                            gui.setGameState(GameState::WIN_SCREEN);
+                            gameState = GameState::WIN_SCREEN;
+                        } else {
+                            player = Player();   // new run
+                            gui.setGameState(GameState::MAIN_MENU);
+                            gameState = GameState::MAIN_MENU;
+                        }
+                        break;
+                    }
+                    if (!player.getDeck().isEmpty()) match.appendHand({player.getDeck().drawCard()});
                 }
 
                 // Set card to null
@@ -132,11 +157,13 @@ int main()
             // TODO:
             // use new win screen class?
             // to get stats, use the struct named payoutSave
+            return 0;
         }
 
         // -------------- SHOP ------------------
         if (gameState == GameState::SHOP) {
             // TODO
+            return 0;
         }
     }
 }

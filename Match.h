@@ -86,7 +86,7 @@ public:
     int calculateReward();
     void incrementCardsPlayed();
     void incrementSacrifice();
-    void setCardsLost(int count);
+    void addCardsLost(int count);
 
     PayoutBreakdown getPayoutBreakdown() const;
 };

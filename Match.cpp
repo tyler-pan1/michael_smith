@@ -277,6 +277,6 @@ int Match::calculateReward()  {
 
 void Match::incrementCardsPlayed() {cardsPlayed++;}
 void Match::incrementSacrifice() {sacrifices++;}
-void Match::setCardsLost(int count) {cardsLost=count;}
+void Match::addCardsLost(int count) {cardsLost+=count;}
 
 PayoutBreakdown Match::getPayoutBreakdown() const{return pob;}
