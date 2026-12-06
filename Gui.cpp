@@ -15,8 +15,6 @@ const int statsEnergyUsedCoords[2] = {299, 151};
 const int statsCardsPlayedCoords[2] = {299, 166};
 const int statsCardsSacrificedCoords[2] = {299, 181};
 
-
-
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
     state_ = GameState::MAIN_MENU;
@@ -331,13 +329,14 @@ void Gui::goToStatistics()
     background.Open("img/menu_statistics.png");
     background.Draw(0, 0);
     background.Close();
-    writeNumber(123456789, "win_", statsWinCoords, 12, 1, 1);
-    writeNumber(123456789, "lose_", statsLoseCoords, 12, 1, 1);
-    writeNumber(123456789, "gui_", statsDmgDealtCoords, 5, 1, 1);
-    writeNumber(123456789, "gui_", statsDmgTakenCoords, 5, 1, 1);
-    writeNumber(123456789, "gui_", statsEnergyUsedCoords, 5, 1, 1);
-    writeNumber(123456789, "gui_", statsCardsPlayedCoords, 5, 1, 1);
-    writeNumber(123456789, "gui_", statsCardsSacrificedCoords, 5, 1, 1);
+    FileData f;
+    writeNumber(data.wins, "win_", statsWinCoords, 12, 1, 1);
+    writeNumber(data.losses, "lose_", statsLoseCoords, 12, 1, 1);
+    writeNumber(data.damDealt, "gui_", statsDmgDealtCoords, 5, 1, 1);
+    writeNumber(data.damTaken, "gui_", statsDmgTakenCoords, 5, 1, 1);
+    writeNumber(data.energyUsed, "gui_", statsEnergyUsedCoords, 5, 1, 1);
+    writeNumber(data.cardsPlayed, "gui_", statsCardsPlayedCoords, 5, 1, 1);
+    writeNumber(data.cardsSacrificed, "gui_", statsCardsSacrificedCoords, 5, 1, 1);
 }
 
 void Gui::goToCredits()
@@ -354,4 +353,8 @@ void Gui::goToCredits()
 void Gui::quitGame()
 {
     state_ = GameState::QUIT;
+}
+
+void Gui::loadDataIntoGui(const FileData& d) {
+    data = d;
 }

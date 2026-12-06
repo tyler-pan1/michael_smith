@@ -151,7 +151,7 @@ void Match::animateFrame(const Field& field, bool playerSide, int slot, int targ
 }
 
 // CONSTRUCTOR
-Match::Match(int energy) : roundNumber(1), damageDifference(0), energy(energy), cardsPlayed(0), sacrifices(0), cardsLost(0) {
+Match::Match(int energy) : roundNumber(1), damageDifference(0), energy(energy), cardsPlayed(0), sacrifices(0), cardsLost(0), damDealt(0), damTaken(0) {
     // set to 10 so that damage meter is full and balanced at the start.
     backgroundPath = "img/menu_field.png";
 }
@@ -192,7 +192,9 @@ void Match::runCombat(Field& field, std::vector<Card>& playerKilled) {
     for (int i = 0; i < 4; i++) {
         std::vector<int> hits = field.targets(true, i);
         for (int t : hits) {
-            addDamage(field.playerHit(i, t));
+            int damage = field.playerHit(i, t);
+            addDamage(damage);
+            damDealt += damage;
             animateFrame(field, true, i, t);
         }
     }
@@ -202,7 +204,9 @@ void Match::runCombat(Field& field, std::vector<Card>& playerKilled) {
     for (int i = 0; i < 4; i++) {
         std::vector<int> hits = field.targets(false, i);
         for (int t : hits) {
-            addDamage(-field.enemyHit(i, t, playerKilled));
+            int damage = field.enemyHit(i, t, playerKilled);
+            addDamage(-damage);
+            damTaken += damage;
             animateFrame(field, false, i, t);
         }
     }
@@ -278,5 +282,10 @@ int Match::calculateReward()  {
 void Match::incrementCardsPlayed() {cardsPlayed++;}
 void Match::incrementSacrifice() {sacrifices++;}
 void Match::addCardsLost(int count) {cardsLost+=count;}
+
+int Match::getCardsPlayed() const {return cardsPlayed;}
+int Match::getSacrifices() const {return sacrifices;}
+int Match::getDamDealt() const {return damDealt;}
+int Match::getDamTaken() const {return damTaken;}
 
 PayoutBreakdown Match::getPayoutBreakdown() const{return pob;}

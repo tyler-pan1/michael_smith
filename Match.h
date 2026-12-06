@@ -38,6 +38,9 @@ private:
     int cardsPlayed;   // += 1 when a card is played from hand (Hoarder)
     int sacrifices;    // += 1 on each sacrifice (Pacifist)
     int cardsLost;     // += playerKilled.size() after each combat (Perfectionist)
+    // Stats variables
+    int damDealt;
+    int damTaken;
     // player's hand
     std::vector<Card> hand;
     //payout breakdown
@@ -87,6 +90,12 @@ public:
     void incrementCardsPlayed();
     void incrementSacrifice();
     void addCardsLost(int count);
+
+    //getters for stats
+    int getCardsPlayed() const;
+    int getSacrifices() const;
+    int getDamDealt() const;
+    int getDamTaken() const;
 
     PayoutBreakdown getPayoutBreakdown() const;
 };

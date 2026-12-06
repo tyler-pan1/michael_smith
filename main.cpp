@@ -1,5 +1,6 @@
 #include "FEHLCD.h"
 #include <FEHImages.h>
+#include <fstream>
 #include <GUI.h>
 #include <Button.h>
 #include "Card.h"
@@ -9,6 +10,8 @@
 #include "Enemy.h"
 
 using namespace std;
+
+const std::string STATS_FILE_PATH = "stats.txt";
 
 GameState gameState;
 int buttonIndex;
@@ -28,12 +31,19 @@ void waitForButtonPress(Gui& gui) {
     gameState = gui.getGameState();
 }
 
+
+FileData loadStats(const std::string& path = STATS_FILE_PATH);
+void saveStats(const FileData& d, const std::string& path = STATS_FILE_PATH);
+
 int main()
 {
     FEHImage mainMenuImage;
 
+    FileData stats = loadStats();
+
     PayoutBreakdown payoutSave;
     Gui gui;
+    gui.loadDataIntoGui(stats);
     Card selectedCard;
     Player player;
 
@@ -93,8 +103,10 @@ int main()
                             // play the card to the field
                             field.setPlayerFieldCard(buttonIndex, match.popCard(cardIndex));
                             match.incrementCardsPlayed();
-                            // subtract the energy 
-                            match.setEnergy(match.getEnergy() - selectedCard.getCost());
+                            // subtract the energy
+                            int cost = selectedCard.getCost();
+                            stats.energyUsed += cost;
+                            match.setEnergy(match.getEnergy() - cost);
                         }
                     }
                     else if (!field.getPlayerFieldCard(buttonIndex).isNull()) {
@@ -125,18 +137,25 @@ int main()
                             r.resetHealth();
                             player.getDeck().add(r);
                         }
-                        
+                        // change stats
+                        stats.cardsPlayed += match.getCardsPlayed();
+                        stats.cardsSacrificed += match.getSacrifices();
+                        stats.damDealt += match.getDamDealt();
+                        stats.damTaken += match.getDamTaken();
+
                         if (result == WinLoseState::Win) {
+                            stats.wins++;
                             player.addCoins(match.calculateReward());
                             payoutSave = match.getPayoutBreakdown();
                             gui.setGameState(GameState::WIN_SCREEN);
                             gameState = GameState::WIN_SCREEN;
                         } else {
+                            stats.losses++;
                             player = Player();   // new run
-                            gui.setGameState(GameState::MAIN_MENU);
+                            gui.goToMainMenu();
                             gameState = GameState::MAIN_MENU;
                         }
-                        
+                        saveStats(stats);
                         break;
                     }
                     if (!(player.getDeck().isEmpty())){
@@ -174,4 +193,36 @@ int main()
             return 0;
         }
     }
+}
+
+
+// FILE SAVING / LOADING
+FileData loadStats(const std::string& path) {
+    FileData d = {0, 0, 0, 0, 0, 0, 0};
+    std::ifstream in(path);
+    if (!in) return d; // return default if no file yet
+
+    std::string name;
+    int value;
+    while (in >> name >> value) {
+        if (name == "wins") d.wins = value;
+        else if (name == "losses") d.losses = value;
+        else if (name == "damDealt") d.damDealt = value;
+        else if (name == "damTaken") d.damTaken = value;
+        else if (name == "energyUsed") d.energyUsed = value;
+        else if (name == "cardsPlayed") d.cardsPlayed = value;
+        else if (name == "cardsSacrificed") d.cardsSacrificed = value;
+    }
+    return d;
+}
+
+void saveStats(const FileData& d, const std::string& path) {
+    std::ofstream out(path);   // overwrites the old file
+    out << "wins " << d.wins << "\n"
+        << "losses " << d.losses << "\n"
+        << "damDealt " << d.damDealt << "\n"
+        << "damTaken " << d.damTaken << "\n"
+        << "energyUsed " << d.energyUsed << "\n"
+        << "cardsPlayed " << d.cardsPlayed << "\n"
+        << "cardsSacrificed " << d.cardsSacrificed << "\n";
 }

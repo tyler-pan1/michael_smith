@@ -16,6 +16,16 @@ enum class GameState {
     QUIT,
 };
 
+struct FileData {
+    int wins;
+    int losses;
+    int damDealt;
+    int damTaken;
+    int energyUsed;
+    int cardsPlayed;
+    int cardsSacrificed;
+};
+
 class Gui {
 public:
     // No parameters
@@ -35,6 +45,17 @@ public:
     //. e.g. "win_", which will reference "win_0", "win_1"...
     // justificaiton: 0=left; 1=right
     void writeNumber(int number, std::string font_type, const int coordinates[2], int width, int space, int justification = 0);
+
+    //load stats from file into gui
+    void loadDataIntoGui(const FileData& d);
+
+    // functions that are called from button presses
+    void startGame();
+    void goToTutorial(int tutorialImageNumber);
+    void goToStatistics();
+    void goToMainMenu();
+    void goToCredits();
+    void quitGame();
 private:
     // new button sets for each state
     Button mainButtons_;
@@ -59,13 +80,8 @@ private:
     // Used for the multiple tutorial pages
     int instructionStepNum_;
 
-    // functions that are called from button presses
-    void startGame();
-    void goToTutorial(int tutorialImageNumber);
-    void goToStatistics();
-    void goToMainMenu();
-    void goToCredits();
-    void quitGame();
+    // stats container
+    FileData data;
 };
 
 #endif
