@@ -90,6 +90,7 @@ int main()
 
         // -------------- MAIN MENU/TUTORIAL/STATS ------------------
         if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS || gameState == GameState::CREDITS) {
+            player = Player();
             waitForButtonPress(gui);
         }
         

@@ -57,6 +57,7 @@ public:
     void goToStatistics();
     void goToMainMenu();
     void goToCredits();
+    void goToShop();
     void returnToShop();
     void goToPack();
     void quitGame();
