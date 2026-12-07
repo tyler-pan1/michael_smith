@@ -5,7 +5,7 @@ namespace {
 
 const int STARTING_STARTING_ENERGY = 200;
 const int STARTING_ENERGY_PER_ROUND = 2;
-const int STARTING_COINS = 20;
+const int STARTING_COINS = 2000;
 const int STARTING_MATCH_NUMBER = 1;
 const int STARTING_HAND_SIZE = 10;
 

@@ -89,9 +89,9 @@ Gui::Gui(){
 
     
     // pack buttons
-    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {47, 26, 94, 100}, 0); // farthest left
-    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {137, 26, 184, 100}, 1);
-    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {226, 26, 273, 100}, 2); // farthest right
+    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {47, 26, 94, 150}, 0); // farthest left
+    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {137, 26, 184, 150}, 1);
+    packSlotButtons_.createButton(ButtonType::PACK_SLOT, {226, 26, 273, 150}, 2); // farthest right
     // skip
     packSlotButtons_.createButton(ButtonType::ENTER_SHOP, {9, 164, 56, 192}); // farthest right
 

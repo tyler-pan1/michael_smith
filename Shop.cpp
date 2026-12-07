@@ -34,6 +34,12 @@ const int packPriceCoords[2][2] = {
     {288, 176},
 };
 
+const int PACK_SLOT_COORDS[3][2] = {
+    {47, 26}, // farthest left
+    {137, 26},
+    {226, 26}, // farthest right
+};
+
 const int permanentImgCoords[2] = {38, 50};
 
 const int permanentPriceCoords[2] = {88, 168};
@@ -158,12 +164,120 @@ void Shop::renderPermanentUpgrade() const
     gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
 }
 
-void Shop::renderCardSelection() const
+void Shop::renderCardSelection(ShopItemType itemType) const
 {
+    printf("renderingBackground\n");
     FEHImage overlay;
     overlay.Open("img/menu_packs.png");
     overlay.Draw(0, 0);
     overlay.Close();
+    
+    if (itemType == ShopItemType::CardPack){
+        for (int i = 0; i<packCards_.size(); i++){
+            printf("packcard: ");
+            printf(std::to_string(i).c_str());
+            printf("\n");
+        }
+    } else if (itemType == ShopItemType::UpgradePack){
+        for (int i = 0; i<packUpgrades_.size(); i++){
+            UpgradeType upType = packUpgrades_.at(i);
+            FEHImage upgradeCard, upgradeText;
+            switch (upType){
+                case UpgradeType::HealthUp:
+                    upgradeCard.Open("img/upgrade_temp_health.png");
+                    upgradeText.Open("img/upgrade_temp_health_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                
+                    break;
+                case UpgradeType::AttackUp:
+                    upgradeCard.Open("img/upgrade_temp_damage.png");
+                    upgradeText.Open("img/upgrade_temp_damage_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::CostDown:
+                    upgradeCard.Open("img/upgrade_temp_energy.png");
+                    upgradeText.Open("img/upgrade_temp_energy_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::RankUp:
+                    upgradeCard.Open("img/upgrade_temp_rankup.png");
+                    upgradeText.Open("img/upgrade_temp_rankup_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::RankDown:
+                    upgradeCard.Open("img/upgrade_temp_rankdown.png");
+                    upgradeText.Open("img/upgrade_temp_rankdown_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::Chaos:
+                    upgradeCard.Open("img/upgrade_temp_chaos.png");
+                    upgradeText.Open("img/upgrade_temp_chaos_text");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::MakeStone:
+                    upgradeCard.Open("img/upgrade_temp_enhance_stone.png");
+                    upgradeText.Open("img/upgrade_temp_enhance_stone_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::MakeGlass:
+                    upgradeCard.Open("img/upgrade_temp_enhance_glass.png");
+                    upgradeText.Open("img/upgrade_temp_enhance_glass_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::MakeGold:
+                    upgradeCard.Open("img/upgrade_temp_enhance_gold.png");
+                    upgradeText.Open("img/upgrade_temp_enhance_gold_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::RandomEdition:
+                    upgradeCard.Open("img/upgrade_temp_seal.png");
+                    upgradeText.Open("img/upgrade_temp_seal_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+                case UpgradeType::Delete:
+                    upgradeCard.Open("img/upgrade_temp_delete.png");
+                    upgradeText.Open("img/upgrade_temp_delete_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    }
 }
 
 int Shop::getRerollCost() const {
@@ -320,7 +434,7 @@ bool Shop::applyToCard(int i) {
     }
 }
 
-void Shop::renderShop(const Player& player, GameState gameState) const
+void Shop::renderShop(const Player& player, GameState gameState, ShopItemType itemType) const
 {
     Gui gui;
     LCD.Clear();
@@ -342,7 +456,7 @@ void Shop::renderShop(const Player& player, GameState gameState) const
     renderPermanentUpgrade();
 
     if (gameState == GameState::PACK){
-        renderCardSelection();
+        renderCardSelection(itemType);
     }
 }
 

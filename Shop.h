@@ -33,7 +33,7 @@ class Shop {
         bool selectUpgrade(int i);
         bool applyToCard(int i);
 
-        void renderShop(const Player& player, GameState gameState) const;
+        void renderShop(const Player& player, GameState gameState, ShopItemType itemType) const;
         void drawCardPack(int x, int y, int design) const;
         void drawUpgradePack(int x, int y, int design) const;
         void drawUpgradePermanent(int x, int y, std::string design) const;
@@ -55,7 +55,7 @@ class Shop {
 
         void renderPacks() const;
         void renderPermanentUpgrade() const;
-        void renderCardSelection() const;
+        void renderCardSelection(ShopItemType itemType) const;
 };
 
 #endif

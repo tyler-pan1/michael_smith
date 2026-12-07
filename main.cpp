@@ -196,13 +196,14 @@ int main()
         if (gameState == GameState::SHOP || gameState == GameState::PACK) {
             printf("shop\n");
             Shop shop(player.getMatchNumber());
+            ShopItemType itemType;
             while (gameState == GameState::SHOP || gameState == GameState::PACK)
             {
                 if (gameState == GameState::SHOP) {printf("===SHOPP==\n");}
                 else if(gameState == GameState::PACK) {printf("===PACKK==\n");}
                 else {printf("SOMETHING IS WRONG!!\n");}
 
-                shop.renderShop(player, gui.getGameState());
+                shop.renderShop(player, gui.getGameState(), itemType);
                 waitForButtonPress(gui);
                 if (!(gameState == GameState::SHOP || gameState == GameState::PACK)) break;
                 
@@ -216,6 +217,7 @@ int main()
                         gui.setGameState(GameState::SHOP);
                         printf("shopstate\n");
                     }
+                    itemType = shop.getItems().at(buttonIndex).type;
                 } else if (buttonType == ButtonType::RE_ROLL) {
                     printf("reroll\n");
                     shop.reroll(player);
