@@ -44,6 +44,9 @@ const int DECK_COUNT_COORDINATES[2] =
 
 const int FIRST_CARD_IN_HAND_COORDINATES[2] = {8, 203};
 
+const int ROUND_NUMBER_TEXT_START_COORDS[2] {249, 126};
+const int ROUND_NUMBER_TEXT_END_COORDS[2] {290, 126};
+
 // Because I am dumb, I added a 2 pixel separator at the "balanced", I'm just going to hard-code the position values of all "health" rectangles.
 const int HEALTH_COORDINATES[20][2] =
 {
@@ -86,7 +89,7 @@ void Match::renderBackground(std::string file_path) const{
 void Match::renderEnergy() const {
     // hard-code the hex color and scale of the rich-blue of energy
     Gui gui;
-    gui.writeNumber(getEnergy(), "energy_", ENERGY_COORDINATES, 6, 1, 0);
+    gui.writeNumber(getEnergy(), "energy_", ENERGY_COORDINATES, ENERGY_COORDINATES, 6, 1, 0);
 
     // LCD.SetFontColor(0x009AFA);
     // LCD.SetFontScale(0.5);
@@ -131,6 +134,11 @@ void Match::renderHand() const {
     for (int i = 0; i < hand.size(); i++) {
         hand.at(i).draw(FIRST_CARD_IN_HAND_COORDINATES[0] + 18*i, FIRST_CARD_IN_HAND_COORDINATES[1]);
     }
+}
+
+void Match::renderRoundNumber() const {
+    Gui gui;
+    gui.writeNumber(Match::getRoundNumber(), "gui_", ROUND_NUMBER_TEXT_START_COORDS, ROUND_NUMBER_TEXT_END_COORDS, 5, 1, 2);
 }
 
 void Match::animateFrame(const Field& field, bool playerSide, int slot, int target) const {
@@ -226,6 +234,9 @@ void Match::render() const {
     renderHealth();
 
     renderHand();
+
+    // render roundnumber
+    renderRoundNumber();
 }
 
 void Match::appendHand(const std::vector<Card>& inCards) {

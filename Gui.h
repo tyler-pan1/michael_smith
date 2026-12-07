@@ -12,6 +12,7 @@ enum class GameState {
     TUTORIAL,
     MATCH,
     WIN_SCREEN,
+    LOSE_SCREEN,
     SHOP,
     PACK,
     CREDITS,
@@ -46,7 +47,7 @@ public:
     // font type is just the root-name of the number image (it also automatically assumes that it exists in the /img/font folder)
     //. e.g. "win_", which will reference "win_0", "win_1"...
     // justificaiton: 0=left; 1=right
-    void writeNumber(int number, std::string font_type, const int coordinates[2], int width, int space, int justification = 0);
+    void writeNumber(int number, std::string font_type, const int startCoordinates[2], const int endCoordinates[2], int width, int space, int justification = 0);
 
     //load stats from file into gui
     void loadDataIntoGui(const FileData& d);
@@ -62,6 +63,7 @@ public:
     void goToPack();
     void quitGame();
     void goToWinScreen(const PayoutBreakdown& payout, const int roundNum);
+    void goToLoseScreen(FileData stats);
 
 private:
     // new button sets for each state
@@ -72,19 +74,18 @@ private:
     Button shopButtons_;
     Button upgradesButtons_;
     Button fieldGuiButtons_;
-    Button winButtons_;
     
     // Buttons relating to cards
     Button fieldSlotButtons_;
     Button handButtons_;
-
+    
     // Buttons relating to shop cards
     Button shopSlotButtons_;
     Button packSlotButtons_;
-
+    
     // Buttons on the win/lose screens
-    Button winScreenButtons_;
-    Button loseScreenButtons_;
+    Button winButtons_;
+    Button loseButtons_;
 
     // set the game state
     GameState state_;

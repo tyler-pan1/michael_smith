@@ -72,6 +72,7 @@ public:
     void renderEnergy() const;
     void renderHealth() const;
     void renderHand() const;
+    void renderRoundNumber() const;
 
     void render() const;
 
