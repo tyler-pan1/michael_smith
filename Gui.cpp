@@ -418,11 +418,6 @@ void Gui::goToWinScreen(const PayoutBreakdown& payout, const int roundNum) {
     writeNumber(payout.total, "gui_", winTotalCoords, 5, 1, 0);
 }
 
-void Gui::goToShop() {
-    // TODO: PLACEHOLDER
-    printf("shop was went to");
-}
-
 void Gui::goToShop()
 {
     state_ = GameState::SHOP;

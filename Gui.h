@@ -62,7 +62,6 @@ public:
     void goToPack();
     void quitGame();
     void goToWinScreen(const PayoutBreakdown& payout, const int roundNum);
-    void goToShop();
 
 private:
     // new button sets for each state
