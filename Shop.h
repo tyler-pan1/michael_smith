@@ -37,7 +37,6 @@ class Shop {
         void drawCardPack(int x, int y, int design) const;
         void drawUpgradePack(int x, int y, int design) const;
         void drawUpgradePermanent(int x, int y, std::string design) const;
-
     private:
         int getPrice(ShopItemType s) const;
         void restockPacks();
@@ -56,6 +55,9 @@ class Shop {
         void renderPacks() const;
         void renderPermanentUpgrade() const;
         void renderCardSelection(ShopItemType itemType) const;
+
+        void greyoutCards();
+        void resetGreyoutCards();
 };
 
 #endif

@@ -180,11 +180,26 @@ FEHImage& highlightImage() {
     return highlight;
 }
 
+/*
+returns reference to FEHImage object that is loaded with the disabled cover
+written to improve efficiency, loads image objects once and recalls everytime
+they are needed
+*/
+FEHImage& greyOutImage() {
+    static FEHImage greyout;
+    static bool loaded = false;
+    if (!loaded) {
+        greyout.Open("img/disabled.png");
+        loaded = true;
+    }
+    return greyout;
+}
+
 } // namespace ends
 
 Card::Card(int rank, Suit suit, Enhancement enhancement, Edition edition)
     : rank_(rank), suit_(suit), health_(0), attackBonus_(0), healthBonus_(0),
-      costBonus_(0), edition_(edition), enhancement_(enhancement), selected_(false) {
+      costBonus_(0), edition_(edition), enhancement_(enhancement), selected_(false), greyout_(false) {
     baseStats(rank);
     resetHealth();
     isNull_ = false;
@@ -301,6 +316,7 @@ void Card::draw(int x, int y) const {
         colorNumberImage('b', cost / 10).Draw(x + 9,y - 6); // cost: top left
         colorNumberImage('b', cost % 10).Draw(x + 13,y - 6); // cost: top left
     }
+    if (greyout_) greyOutImage().Draw(x,y);
 }
 
 int Card::getHealth() const {
@@ -398,4 +414,8 @@ int Card::getBudgetCost() const{
 
 void Card::setSelect(bool selected) {
     selected_ = selected;
+}
+
+void Card::setGreyout(bool greyout) {
+    greyout_ = greyout;
 }

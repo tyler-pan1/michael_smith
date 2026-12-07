@@ -21,7 +21,15 @@ int buttonType;
 Player player;
 FileData statsRun;
 
-// MAKE SURE TO RENDER THE CURRENT SCREEN BEFORE CALLING THIS FUNCTION
+/*
+Author: Josh
+
+MAKE SURE TO RENDER THE CURRENT SCREEN BEFORE CALLING THIS FUNCTION
+Parameter: gui: the Gui object being used
+Waits for the user to click and release before continuing.
+Checks gui for updates using click location and updates buttonIndex,
+buttonType, and gameState appropriately
+*/
 void waitForButtonPress(Gui& gui) {
     float x_position, y_position;
     float x_trash, y_trash;
@@ -35,6 +43,12 @@ void waitForButtonPress(Gui& gui) {
     gameState = gui.getGameState();
 }
 
+/*
+Author: Josh
+
+sets player to new Player, essentially reseting all deck, coins, and match progress
+resets the stats for the current run as well
+*/
 void resetGame(){
     player = Player();
     statsRun = {0,0,0,0,0,0,0};
@@ -52,7 +66,28 @@ void resetGame(){
     // }
 }
 
+/*
+Author: Tyler
+
+Parameter: path: the file path to the stats file being read
+Loads in all members of struct FileData using the format:
+Name value
+from the data file at relative path path, if there is no file
+then initalizes all FileData members to 0
+*/
 FileData loadStats(const std::string& path = STATS_FILE_PATH);
+
+/*
+Author: Tyler
+
+Parameters:
+    d: read-only pointer to FileData struct being saved
+    path: relative file path to save data from d
+Loads all members from d into a text file with the format
+Name value
+Replaces file contents if not empty,
+Creates new file if no file with relative path path exists
+*/
 void saveStats(const FileData& d, const std::string& path = STATS_FILE_PATH);
 
 int main()
@@ -75,8 +110,6 @@ int main()
     mainMenuImage.Draw(0, 0);
     resetGame();
 
-    
-    // while (!Keyboard.areAnyPressed()) {
     while (true) {
         // -------------- QUIT ------------------
         if (gameState == GameState::QUIT){
@@ -84,9 +117,15 @@ int main()
             return(0);
         }
 
-        // -------------- MAIN MENU/TUTORIAL/STATS ------------------
-        if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS || gameState == GameState::CREDITS) {
+        // -------------- MAIN MENU/TUTORIAL/CREDITS ------------------
+        if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::CREDITS) {
             resetGame();
+            waitForButtonPress(gui);
+        }
+
+        // -------------- STATS ------------------
+        if (gameState == GameState::STATS) {
+            gui.loadDataIntoGui(stats);
             waitForButtonPress(gui);
         }
         

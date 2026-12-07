@@ -148,6 +148,8 @@ public:
     int getBudgetCost() const;
     // ensures selected_ = selected
     void setSelect(bool selected);
+    // ensures greyout_ = greyout
+    void setGreyout(bool greyout);
 private:
     // bool indicating if a card is a null card
     bool isNull_;
@@ -171,6 +173,8 @@ private:
     int costWithEnhancement(Enhancement e) const;
     // used in draw(x, y) to indicate if a highlight border should be drawn around this card
     bool selected_;
+    // used in draw(x, y) to indicate if a greyout cover should be drawn on this card
+    bool greyout_;
 };
 
 #endif

@@ -178,6 +178,7 @@ void Shop::renderCardSelection(ShopItemType itemType) const
         }
     } else if (itemType == ShopItemType::UpgradePack){
         Match match(0);
+        std::vector<Card> greyoutHand = hand_;
         match.setHand(hand_);
         match.renderHand();
         for (int i = 0; i<packUpgrades_.size(); i++){
@@ -421,6 +422,7 @@ bool Shop::chooseCard(int i, Player& player) {
 bool Shop::selectUpgrade(int i) {
     if (i >= 0 && i < static_cast<int>(packUpgrades_.size())) {
         selectedUpgrade_ = i;
+        greyoutCards();
         return true;
     }
     else {
@@ -439,6 +441,7 @@ bool Shop::applyToCard(int i) {
         }
         packUpgrades_.clear();
         selectedUpgrade_ = -1;
+        resetGreyoutCards();
         return true;
     }
     else {
@@ -500,4 +503,16 @@ void Shop::drawUpgradePermanent(int x, int y, std::string design) const
     packImage.Open(filePath.c_str());
     packImage.Draw(x, y);
     packImage.Close();
+}
+
+void Shop::greyoutCards() {
+    for (int i = 0; i < static_cast<int>(hand_.size()); i++) {
+        hand_.at(i).setGreyout(!Upgrade::canApply(packUpgrades_.at(selectedUpgrade_), hand_.at(i)));
+    }
+}
+
+void Shop::resetGreyoutCards() {
+    for (int i = 0; i < static_cast<int>(hand_.size()); i++) {
+        hand_.at(i).setGreyout(false);
+    }
 }
