@@ -83,13 +83,16 @@ int main()
         
         // -------------- MATCH ------------------
         if (gameState == GameState::MATCH) {
+            // Match setup phase
             Match match = Match(player.getStartingEnergy());
-            match.setHand(player.getDeck().drawHand(player.getHandSize() + 4));
+            match.setHand(player.getDeck().drawHand(player.getHandSize()));
             Field field;
             vector<Card> discard;
             Enemy enemy(player.getMatchNumber());
             enemy.placeStartingCards(field);
             enemy.placeQueueCards(field);
+            
+            // Match loop
             while (gameState == GameState::MATCH)
             {
                 match.render();

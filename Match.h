@@ -5,12 +5,27 @@
 #include "Field.h"
 #include <string>
 #include <vector>
+/*
+WinLoseState (enum class)
+Author: Tyler
+
+Each constant represents either: 
+Win (damageDifference >= 10)
+None (-10 < damage < 10)
+Lose (damageDifference <= -10)
+*/
 enum class WinLoseState {
     Win,
     None,
     Lose
 };
 
+/*
+PayoutBreakdown (struct)
+Author: Tyler
+
+Holds coin payout data for display on the win screen
+*/
 struct PayoutBreakdown {
     int base;
     int overkill;
@@ -22,8 +37,20 @@ struct PayoutBreakdown {
     int total;
 };
 
-class Match
-{
+/*
+Match (class)
+Author: Tyler
+
+
+
+Sources:
+    https://www.w3schools.com/cpp/cpp_vectors.asp
+    https://cplusplus.com/reference/string/string/
+    https://u.osu.edu/fehproteus/programming-syntax/lcd/
+    https://u.osu.edu/fehproteus/programming-syntax/image/
+    https://u.osu.edu/fehproteus/programming-syntax/utility/
+*/
+class Match {
 private:
     // Game Information
     int roundNumber;
