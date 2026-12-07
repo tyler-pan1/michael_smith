@@ -45,7 +45,7 @@ Card RandCardGen::generateCard(int min, int max) const {
     Suit s = Suit::Clubs;
     Enhancement en = Enhancement::None;
     Edition ed = Edition::None;
-    // reroll modifiers, try again, max 2 times
+    // reroll modifiers, try again, max 2 times (runs 3 times total)
     for (int i = 0; i < 3  && acceptableList.empty(); i++) {
         int index = RandomUtil::pickWeightedIndex(suitWeights_);
         s = static_cast<Suit>(index);
@@ -66,6 +66,7 @@ Card RandCardGen::generateCard(int min, int max) const {
     if (acceptableList.empty()) {
         acceptableList = fittingRanks(s, en, ed, 1, max);
     }
+    // if still empty, give up, return null card
     if (acceptableList.empty()) {
         return Card();
     }

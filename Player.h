@@ -16,12 +16,18 @@ Sources:
 */
 class Player {
 private:
-    Deck deck; // player's deck
-    int startingEnergy; // player's energy at start of match
-    int energyPerRound; // player's energy gain per round
-    int coins; // player's coins for shop use
-    int matchNumber; // match number that is currently on
-    int handSize; // amount of cards drawn to hand when starting and in upgrade packs
+    // player's deck
+    Deck deck;
+    // player's energy at start of match
+    int startingEnergy; 
+    // player's energy gain per round
+    int energyPerRound; 
+    // player's coins for shop use
+    int coins; 
+    // match number that is currently on
+    int matchNumber; 
+    // amount of cards drawn to hand when starting and in upgrade packs
+    int handSize;
 public:
     /*
     Instantiates a player object and initializes all members to default values, all listed const ints
