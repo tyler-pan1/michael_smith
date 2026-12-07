@@ -9,7 +9,7 @@ enum class Enhancement {None, Stone, Glass, Gold};
 enum class Edition {None, Foil, Holographic, Polychrome};
 
 /*
-Card
+Card (class)
 Author: Tyler
 
 Playing card class. Stores rank, suit, enhancement, edition, permanent

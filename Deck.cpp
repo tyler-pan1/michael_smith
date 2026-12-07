@@ -4,11 +4,6 @@
 #include <stdexcept>
 #include <vector>
 
-namespace {
-
-
-} // namespace ends
-
 Deck::Deck() {
     for (int i = 1; i <= 13; i++) {
         cards_.push_back(Card(i));

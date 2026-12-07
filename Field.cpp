@@ -184,22 +184,6 @@ int Field::enemyHit(int slot, int target, std::vector<Card>& playerKilled) {
                      playerKilled, slot, target);
 }
 
-int Field::runCombat(std::vector<Card>& playerKilled) {
-    int scale = 0;
-    for (int i = 0; i < 4; i++) {
-        for (int t : targets(true, i)) 
-            scale += playerHit(i, t);
-    }
-    advanceQueue();
-    for (int i = 0; i < 4; i++) {
-        for (int t : targets(false, i)) 
-            scale -= enemyHit(i, t, playerKilled);
-    }
-    applyMender();
-    return scale;
-}
-
-
 std::vector<Card> Field::clear() {
     std::vector<Card> playerCards;
     for (int i = 0; i < 4; i++) {

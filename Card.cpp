@@ -5,13 +5,14 @@
 
 namespace {
 
+// struct containing card stats/ stats changes
 struct Stats {
     int cost;
     int attack;
     int health;
 };
 
-// index = rank - 1, format: {cost, attack, health}
+// index = rank - 1, format: {cost, attack, health}, base stats for each rank
 const Stats BASE_STATS[13] = {
     {8, 9,  8},  // A - 1
     {1, 1,  3},  // 2
@@ -67,6 +68,11 @@ int applyPercent(int value, int percent) {
     return value * percent / 100;
 }
 
+/*
+returns reference to FEHImage object that is loaded with the back for e
+written to improve efficiency, loads image objects once and recalls everytime
+they are needed
+*/
 FEHImage& backImage(Enhancement e) {
     static FEHImage backs[4];
     static bool loaded = false;
@@ -80,6 +86,11 @@ FEHImage& backImage(Enhancement e) {
     return backs[static_cast<int>(e)];
 }
 
+/*
+returns reference to FEHImage object that is loaded with the suit and rank
+written to improve efficiency, loads image objects once and recalls everytime
+they are needed
+*/
 FEHImage& frontImage(Suit suit, int rank) {
     static FEHImage fronts[4][13];
     static bool loaded = false;
@@ -98,6 +109,11 @@ FEHImage& frontImage(Suit suit, int rank) {
     return fronts[static_cast<int>(suit)][rank - 1];
 }
 
+/*
+returns reference to FEHImage object that is loaded with the seal for e
+written to improve efficiency, loads image objects once and recalls everytime
+they are needed
+*/
 FEHImage& editionImage(Edition e) {
     static FEHImage editions[3];
     static bool loaded = false;
@@ -110,6 +126,11 @@ FEHImage& editionImage(Edition e) {
     return editions[static_cast<int>(e) - 1];
 }
 
+/*
+returns reference to FEHImage object that is loaded with the requested color and number
+written to improve efficiency, loads image objects once and recalls everytime
+they are needed
+*/
 FEHImage& colorNumberImage(char color, int number) {
     if ((color != 'r' && color != 'g' && color != 'b') || number >= 10 || number < 0) {
         throw std::logic_error(std::string("inaccessible color or number attempted to be accessed: ") + std::to_string(number));
@@ -144,6 +165,11 @@ FEHImage& colorNumberImage(char color, int number) {
     }
 }
 
+/*
+returns reference to FEHImage object that is loaded with the highlight
+written to improve efficiency, loads image objects once and recalls everytime
+they are needed
+*/
 FEHImage& highlightImage() {
     static FEHImage highlight;
     static bool loaded = false;
