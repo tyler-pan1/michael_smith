@@ -223,9 +223,9 @@ int main()
                 waitForButtonPress(gui);
                 if (!(gameState == GameState::SHOP || gameState == GameState::PACK)) break;
                 
-                // was in shop but no longer
-                if (wasInPack && buttonType == ButtonType::SHOP_SLOT) {
-                    shop.closePack(player);
+                // was in pack but no longer
+                if (wasInPack && gameState == GameState::SHOP) {
+                    shop.closePack();
 
                 // still in pack
                 } else if (wasInPack) {
@@ -250,7 +250,7 @@ int main()
                     }
                     // if successful selecteion, close the pack
                     if (packDone) {
-                        shop.closePack(player);
+                        shop.closePack();
                         gui.returnToShop();
                         gameState = gui.getGameState();
                     }

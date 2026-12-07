@@ -28,7 +28,7 @@ class Shop {
 
         std::vector<Card> openCardPack();
         std::vector<UpgradeType> openUpgradePack(Player& player);
-        void closePack(Player& player);           
+        void closePack();           
         bool chooseCard(int i, Player& player); 
         bool selectUpgrade(int i);
         bool applyToCard(int i);

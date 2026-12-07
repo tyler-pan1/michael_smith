@@ -174,9 +174,7 @@ void Shop::renderCardSelection(ShopItemType itemType) const
     
     if (itemType == ShopItemType::CardPack){
         for (int i = 0; i<packCards_.size(); i++){
-            printf("packcard: ");
-            printf(std::to_string(i).c_str());
-            printf("\n");
+            packCards_[i].draw(PACK_SLOT_COORDS[i][0]+(48/2), PACK_SLOT_COORDS[i][1]+(75/2));
         }
     } else if (itemType == ShopItemType::UpgradePack){
         Match match(0);
@@ -395,7 +393,7 @@ std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
     return packUpgrades_;
 }
 
-void Shop::closePack(Player& player) {
+void Shop::closePack() {
     player.getDeck().append(hand_);
     hand_.clear();
     packCards_.clear();

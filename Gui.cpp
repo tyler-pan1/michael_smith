@@ -19,15 +19,15 @@ const int statsCardsSacrificedCoords[2] = {299, 181};
 
 // win screen number coordinate constants
 const int winXCoord = 242;
-const int winRoundNumCoords[2] = {winXCoord, 79};
-const int winBaseCoords[2] = {winXCoord, 88};
-const int winOverkillCoords[2] = {winXCoord, 97};
-const int winGoldCoords[2] = {winXCoord, 106};
-const int winSpeedrunnerCoords[2] = {winXCoord, 126};
-const int winHoarderCoords[2] = {winXCoord, 135};
-const int winPacifistCoords[2] = {winXCoord, 144};
-const int winPerfectionistCoords[2] = {winXCoord, 153};
-const int winTotalCoords[2] = {winXCoord, 165};
+const int winRoundNumCoords[2] = {winXCoord, 62};
+const int winBaseCoords[2] = {winXCoord, 73};
+const int winOverkillCoords[2] = {winXCoord, 85};
+const int winGoldCoords[2] = {winXCoord, 97};
+const int winSpeedrunnerCoords[2] = {winXCoord, 122};
+const int winHoarderCoords[2] = {winXCoord, 134};
+const int winPacifistCoords[2] = {winXCoord, 147};
+const int winPerfectionistCoords[2] = {winXCoord, 158};
+const int winTotalCoords[2] = {winXCoord, 170};
 
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
