@@ -1,7 +1,16 @@
+<<<<<<< HEAD
 wins 14
 losses 0
 damDealt 237
 damTaken 48
 energyUsed 151
 cardsPlayed 51
+=======
+wins 20
+losses 0
+damDealt 367
+damTaken 51
+energyUsed 278
+cardsPlayed 74
+>>>>>>> cceacc8b6a9ea81b7775a801ff383dc018d9b740
 cardsSacrificed 0
