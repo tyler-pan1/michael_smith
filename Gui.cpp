@@ -357,7 +357,7 @@ void Gui::writeNumber(int number, std::string font_type, const int startCoordina
     } else {
         // round down
         int startingX = startCoordinates[0] + ((endCoordinates[0] - startCoordinates[0]) - numDigits*(width + space))/2;
-        int startingY = startCoordinates[1] + ((endCoordinates[1] - startCoordinates[1]) - numDigits*(width + space))/2;
+        int startingY = startCoordinates[1] + (endCoordinates[1] - startCoordinates[1]);
         for (int j = numDigits; 0 < j; j--){
             int writeNum = number%10;
             number = (number-writeNum)/10;
