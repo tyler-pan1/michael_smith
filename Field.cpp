@@ -37,8 +37,8 @@ const int OPPONENT_SECOND_FIELD_COORDINATES[4][2] =
 };
 
 const int DECK_FIELD_COORDS[2] {262, 75};
-const int DECK_SIZE_TEXT_START_COORDS[2] {254, 58};
-const int DECK_SIZE_TEXT_END_COORDS[2] {285, 58};
+const int DECK_SIZE_TEXT_START_COORDS[2] {254, 55};
+const int DECK_SIZE_TEXT_END_COORDS[2] {285, 55};
 
 void healOne(Card& c) {
     if (!c.isNull() && c.getHealth() < c.getStartingHealth()) {
