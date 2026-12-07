@@ -99,12 +99,12 @@ void Shop::renderPacks() const
         if (item.type == ShopItemType::CardPack){
             drawCardPack(packImgCoords[i-1][0], packImgCoords[i-1][1], item.design);
             // Also write the cost
-            gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
+            gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], packPriceCoords[i-1], 5, 1, 1);
         } 
         else if (item.type == ShopItemType::UpgradePack) {
             drawUpgradePack(packImgCoords[i-1][0], packImgCoords[i-1][1], item.design);
             // write price
-            gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], 5, 1, 1);
+            gui.writeNumber(item.price, "gui_", packPriceCoords[i-1], packPriceCoords[i-1], 5, 1, 1);
 
         }
         if (item.sold == true){
@@ -161,7 +161,7 @@ void Shop::renderPermanentUpgrade() const
         break;
     }
     // write price    
-    gui.writeNumber(item.price, "gui_", permanentPriceCoords, 5, 1, 1);
+    gui.writeNumber(item.price, "gui_", permanentPriceCoords, permanentPriceCoords, 5, 1, 1);
 }
 
 void Shop::renderCardSelection(ShopItemType itemType) const
@@ -450,10 +450,10 @@ void Shop::renderShop(const Player& player, GameState gameState, ShopItemType it
     background.Close();
 
     // render money
-    gui.writeNumber(player.getCoins(), "gui_", playerMoneyCoords, 5, 1, 1);
+    gui.writeNumber(player.getCoins(), "gui_", playerMoneyCoords, playerMoneyCoords, 5, 1, 1);
     
     // render reroll cost
-    gui.writeNumber(rerollCost_, "gui_", rerollCostCoords, 5, 1, 1);
+    gui.writeNumber(rerollCost_, "gui_", rerollCostCoords, rerollCostCoords, 5, 1, 1);
     
     // render packs
     renderPacks();

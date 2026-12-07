@@ -1,5 +1,9 @@
 #include "Field.h"
 #include "Card.h"
+#include "Player.h"
+#include "Gui.h"
+
+#include "FEHImages.h"
 #include <algorithm>
 #include <stdexcept>
 #include <string>
@@ -31,6 +35,10 @@ const int OPPONENT_SECOND_FIELD_COORDINATES[4][2] =
     {155, 21},
     {189, 21},
 };
+
+const int DECK_FIELD_COORDS[2] {262, 75};
+const int DECK_SIZE_TEXT_START_COORDS[2] {254, 58};
+const int DECK_SIZE_TEXT_END_COORDS[2] {285, 58};
 
 void healOne(Card& c) {
     if (!c.isNull() && c.getHealth() < c.getStartingHealth()) {
@@ -66,6 +74,16 @@ void Field::renderField(bool playerSide, int slot, int target) const {
             opponentFieldCards[1][i].draw(OPPONENT_SECOND_FIELD_COORDINATES[i][0],
                                         OPPONENT_SECOND_FIELD_COORDINATES[i][1]);
         }
+    }
+    Gui gui;
+    printf(std::to_string(player.getDeck().size()).c_str());;
+    gui.writeNumber(player.getDeck().size(), "gui_", DECK_SIZE_TEXT_START_COORDS, DECK_SIZE_TEXT_END_COORDS, 5, 1, 2);
+    if (player.getDeck().size() > 0){
+        // printf("drawDeck\n");
+        FEHImage deckImg;
+        deckImg.Open("img/card_back.png");
+        deckImg.Draw(DECK_FIELD_COORDS[0], DECK_FIELD_COORDS[1]);
+        // printf("drawDeck2\n");
     }
 }
 

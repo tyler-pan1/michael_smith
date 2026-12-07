@@ -29,6 +29,14 @@ const int winPacifistCoords[2] = {winXCoord, 147};
 const int winPerfectionistCoords[2] = {winXCoord, 158};
 const int winTotalCoords[2] = {winXCoord, 170};
 
+// defeat screen number coordinate constants
+const int defeatXCoord = 263;
+const int defeatDamTakenCoords[2] = {defeatXCoord, 97};
+const int defeatDamDealtCoords[2] = {defeatXCoord, 110};
+const int defeatEnergyUsedCoords[2] = {defeatXCoord, 123};
+const int defeatCardsPlayed[2] = {defeatXCoord, 136};
+const int defeatCardsSacrificed[2] = {defeatXCoord, 149};
+
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
     state_ = GameState::MAIN_MENU;
@@ -106,7 +114,10 @@ Gui::Gui(){
 
     // win screen buttons
     winButtons_.createButton(ButtonType::WIN_CONTINUE, {172, 182, 243, 199}); // shop buton
-    winButtons_.createButton(ButtonType::QUIT, {76, 182, 147, 199}); // quit button
+    winButtons_.createButton(ButtonType::MAIN_MENU, {76, 182, 147, 199}); // gotomain menu button
+
+    // lose screen buttons
+    loseButtons_.createButton(ButtonType::MAIN_MENU, {100, 168, 219, 191}); // quit button
 }
 
 // read the name
@@ -259,8 +270,6 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                     }
                     break;
 
-                // TODO: ADD SHOP BUTTON RESPONSES
-
                 default:
                     break;
             }
@@ -272,7 +281,14 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
             if (pressed.type == ButtonType::WIN_CONTINUE) {
                 goToShop();
             }
-            else if (pressed.type == ButtonType::QUIT) {
+            else if (pressed.type == ButtonType::MAIN_MENU) {
+                goToMainMenu();
+            }
+            break;
+
+        case GameState::LOSE_SCREEN:
+            pressed = loseButtons_.getPressed(clickX, clickY);
+            if (pressed.type == ButtonType::MAIN_MENU) {
                 goToMainMenu();
             }
             break;
@@ -306,7 +322,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     return pressed;
 }
 
-void Gui::writeNumber(int number, std::string font_type, const int coordinates[2], int width, int space, int justificaion){
+void Gui::writeNumber(int number, std::string font_type, const int startCoordinates[2], const int endCoordinates[2], int width, int space, int justificaion){
     static FEHImage path[10];
     std::string filePath;
     // open the images
@@ -322,18 +338,31 @@ void Gui::writeNumber(int number, std::string font_type, const int coordinates[2
         numDigits = static_cast<int>(std::floor(std::log10(number))+1);
     }
 
+    // left justified
     if (justificaion == 0){
         for (int j = numDigits; 0 < j; j--){
             int writeNum = number%10;
             number = (number-writeNum)/10;
-            path[writeNum].Draw(coordinates[0]+((j-1)*(width+space)), coordinates[1]);
+            path[writeNum].Draw(startCoordinates[0]+((j-1)*(width+space)), startCoordinates[1]);
         }
-    } else {
+    // right justified
+    } else if (justificaion == 1) {
         for (int j = 0; j < numDigits; j++){
             int writeNum = number%10;
             number = (number-writeNum)/10;
 
-            path[writeNum].Draw(coordinates[0]-((j)*(width+space))-width+1, coordinates[1]);
+            path[writeNum].Draw(startCoordinates[0]-((j)*(width+space))-width+1, startCoordinates[1]);
+        }
+    // center justified
+    } else {
+        // round down
+        int startingX = startCoordinates[0] + ((endCoordinates[0] - startCoordinates[0]) - numDigits*(width + space))/2;
+        int startingY = startCoordinates[1] + ((endCoordinates[1] - startCoordinates[1]) - numDigits*(width + space))/2;
+        for (int j = numDigits; 0 < j; j--){
+            int writeNum = number%10;
+            number = (number-writeNum)/10;
+
+            path[writeNum].Draw(startingX+((j-1)*(width+space)), startingY);
         }
     }
 
@@ -386,13 +415,13 @@ void Gui::goToStatistics()
     background.Draw(0, 0);
     background.Close();
     FileData f;
-    writeNumber(data.wins, "win_", statsWinCoords, 12, 1, 1);
-    writeNumber(data.losses, "lose_", statsLoseCoords, 12, 1, 1);
-    writeNumber(data.damDealt, "gui_", statsDmgDealtCoords, 5, 1, 1);
-    writeNumber(data.damTaken, "gui_", statsDmgTakenCoords, 5, 1, 1);
-    writeNumber(data.energyUsed, "gui_", statsEnergyUsedCoords, 5, 1, 1);
-    writeNumber(data.cardsPlayed, "gui_", statsCardsPlayedCoords, 5, 1, 1);
-    writeNumber(data.cardsSacrificed, "gui_", statsCardsSacrificedCoords, 5, 1, 1);
+    writeNumber(data.wins, "win_", statsWinCoords, statsWinCoords, 12, 1, 1);
+    writeNumber(data.losses, "lose_", statsLoseCoords, statsLoseCoords, 12, 1, 1);
+    writeNumber(data.damDealt, "gui_", statsDmgDealtCoords, statsDmgDealtCoords, 5, 1, 1);
+    writeNumber(data.damTaken, "gui_", statsDmgTakenCoords, statsDmgTakenCoords, 5, 1, 1);
+    writeNumber(data.energyUsed, "gui_", statsEnergyUsedCoords, statsEnergyUsedCoords, 5, 1, 1);
+    writeNumber(data.cardsPlayed, "gui_", statsCardsPlayedCoords, statsCardsPlayedCoords, 5, 1, 1);
+    writeNumber(data.cardsSacrificed, "gui_", statsCardsSacrificedCoords, statsCardsSacrificedCoords, 5, 1, 1);
 }
 
 void Gui::goToCredits()
@@ -412,15 +441,28 @@ void Gui::goToWinScreen(const PayoutBreakdown& payout, const int roundNum) {
     background.Draw(0, 0);
     background.Close();
     
-    writeNumber(roundNum, "gui_", winRoundNumCoords, 5, 1, 0);
-    writeNumber(payout.base, "gui_", winBaseCoords, 5, 1, 0);
-    writeNumber(payout.overkill, "gui_", winOverkillCoords, 5, 1, 0);
-    writeNumber(payout.gold, "gui_", winGoldCoords, 5, 1, 0);
-    writeNumber(payout.speedrunner, "gui_", winSpeedrunnerCoords, 5, 1, 0);
-    writeNumber(payout.hoarder, "gui_", winHoarderCoords, 5, 1, 0);
-    writeNumber(payout.pacifist, "gui_", winPacifistCoords, 5, 1, 0);
-    writeNumber(payout.perfectionist, "gui_", winPerfectionistCoords, 5, 1, 0);
-    writeNumber(payout.total, "gui_", winTotalCoords, 5, 1, 0);
+    writeNumber(roundNum, "gui_", winRoundNumCoords, winRoundNumCoords, 5, 1, 0);
+    writeNumber(payout.base, "gui_", winBaseCoords, winBaseCoords, 5, 1, 0);
+    writeNumber(payout.overkill, "gui_", winOverkillCoords, winOverkillCoords, 5, 1, 0);
+    writeNumber(payout.gold, "gui_", winGoldCoords, winGoldCoords, 5, 1, 0);
+    writeNumber(payout.speedrunner, "gui_", winSpeedrunnerCoords, winSpeedrunnerCoords, 5, 1, 0);
+    writeNumber(payout.hoarder, "gui_", winHoarderCoords, winHoarderCoords, 5, 1, 0);
+    writeNumber(payout.pacifist, "gui_", winPacifistCoords, winPacifistCoords, 5, 1, 0);
+    writeNumber(payout.perfectionist, "gui_", winPerfectionistCoords, winPerfectionistCoords, 5, 1, 0);
+    writeNumber(payout.total, "gui_", winTotalCoords, winTotalCoords, 5, 1, 0);
+}
+
+void Gui::goToLoseScreen(FileData stats) {
+    state_ = GameState::LOSE_SCREEN;
+    FEHImage background;
+    background.Open("img/menu_match_defeat.png");
+    background.Draw(0, 0);
+    background.Close();
+    writeNumber(stats.damDealt, "gui_", defeatDamTakenCoords, defeatDamTakenCoords, 5, 1, 1);
+    writeNumber(stats.damTaken, "gui_", defeatDamDealtCoords, defeatDamDealtCoords, 5, 1, 1);
+    writeNumber(stats.energyUsed, "gui_", defeatEnergyUsedCoords, defeatEnergyUsedCoords, 5, 1, 1);
+    writeNumber(stats.cardsPlayed, "gui_", defeatCardsPlayed, defeatCardsPlayed, 5, 1, 1);
+    writeNumber(stats.cardsSacrificed, "gui_", defeatCardsSacrificed, defeatCardsSacrificed, 5, 1, 1);
 }
 
 void Gui::goToShop()

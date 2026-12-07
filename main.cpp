@@ -18,6 +18,7 @@ GameState gameState;
 int buttonIndex;
 int buttonType;
 Player player;
+FileData statsRun;
 
 // MAKE SURE TO RENDER THE CURRENT SCREEN BEFORE CALLING THIS FUNCTION
 void waitForButtonPress(Gui& gui) {
@@ -35,6 +36,11 @@ void waitForButtonPress(Gui& gui) {
 
 void resetGame(){
     player = Player();
+    Card c = Card(1, Suit::Diamonds, Enhancement::None);
+    statsRun = {0,0,0,0,0,0,0};
+    for (int i = 0; i<10; i++){
+        player.getDeck().add(c);
+    }
 }
 
 FileData loadStats(const std::string& path = STATS_FILE_PATH);
@@ -109,6 +115,7 @@ int main()
                             // subtract the energy
                             int cost = selectedCard.getCost();
                             stats.energyUsed += cost;
+                            statsRun.energyUsed += cost;
                             match.setEnergy(match.getEnergy() - cost);
                         }
                     }
@@ -144,21 +151,34 @@ int main()
                         }
                         // change stats
                         stats.cardsPlayed += match.getCardsPlayed();
+                        statsRun.cardsPlayed += match.getCardsPlayed();
                         stats.cardsSacrificed += match.getSacrifices();
+                        statsRun.cardsSacrificed += match.getSacrifices();
                         stats.damDealt += match.getDamDealt();
+                        statsRun.damDealt += match.getDamDealt();
                         stats.damTaken += match.getDamTaken();
+                        statsRun.damTaken += match.getDamTaken();
 
                         if (result == WinLoseState::Win) {
                             stats.wins++;
+                            statsRun.wins++;
                             player.addCoins(match.calculateReward(numGold));
                             payoutSave = match.getPayoutBreakdown();
                             gui.goToWinScreen(payoutSave, player.getMatchNumber());
-                            gameState = GameState::WIN_SCREEN;
+                            // FEHImage background;
+                            // background.Open("img/menu_match_win.png");
+                            // background.Draw(0, 0);
+                            // background.Close();
+                            gameState = gui.getGameState();
                         } else {
                             stats.losses++;
-                            player = Player();   // new run
-                            gui.goToMainMenu();
-                            gameState = GameState::MAIN_MENU;
+                            statsRun.losses++;
+                            gui.goToLoseScreen(statsRun);
+                            // FEHImage background;
+                            // background.Open("img/menu_match_defeat.png");
+                            // background.Draw(0, 0);
+                            // background.Close();
+                            gameState = gui.getGameState();
                         }
                         saveStats(stats);
                         break;
@@ -166,6 +186,7 @@ int main()
                     if (!(player.getDeck().isEmpty())){
                         match.appendHand({player.getDeck().drawHand(1)});
                     }
+                    match.setRoundNumber(match.getRoundNumber()+1);
                 }
 
                 // Set card to null
@@ -184,6 +205,10 @@ int main()
 
         // -------------- WIN SCREEN ------------------
         if (gameState == GameState::WIN_SCREEN) {
+            LCD.Update();
+            waitForButtonPress(gui);
+        }
+        if (gameState == GameState::LOSE_SCREEN) {
             LCD.Update();
             waitForButtonPress(gui);
         }
