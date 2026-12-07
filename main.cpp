@@ -37,11 +37,19 @@ void waitForButtonPress(Gui& gui) {
 
 void resetGame(){
     player = Player();
-    Card c = Card(1, Suit::Diamonds, Enhancement::None);
     statsRun = {0,0,0,0,0,0,0};
-    for (int i = 0; i<10; i++){
-        player.getDeck().add(c);
-    }
+    // Card c = Card(1, Suit::Diamonds, Enhancement::Glass);
+    // for (int i = 0; i<2; i++){
+    //     player.getDeck().add(c);
+    // }
+    //     c = Card(3, Suit::Hearts, Enhancement::Stone);
+    // for (int i = 0; i<2; i++){
+    //     player.getDeck().add(c);
+    // }
+    //     c = Card(6, Suit::Spades, Enhancement::Glass);
+    // for (int i = 0; i<2; i++){
+    //     player.getDeck().add(c);
+    // }
 }
 
 FileData loadStats(const std::string& path = STATS_FILE_PATH);
