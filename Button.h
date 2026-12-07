@@ -19,7 +19,8 @@ enum ButtonType {
     SHOP_PACK,
     PACK_SLOT,
     RE_ROLL,
-    SHOP_DONE
+    SHOP_DONE,
+    WIN_CONTINUE
 };
 
 // Rectangular button area. (x1, y2) is the top-left corner.

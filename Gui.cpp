@@ -6,7 +6,7 @@
 #include "Shop.h"
 #include "math.h"
 
-
+// stats number coordinate constants
 const int statsWinCoords[2] = {125, 54};
 const int statsLoseCoords[2] = {281, 54};
 const int statsDmgDealtCoords[2] = {299, 121};
@@ -14,6 +14,18 @@ const int statsDmgTakenCoords[2] = {299, 136};
 const int statsEnergyUsedCoords[2] = {299, 151};
 const int statsCardsPlayedCoords[2] = {299, 166};
 const int statsCardsSacrificedCoords[2] = {299, 181};
+
+// win screen number coordinate constants
+const int winXCoord = 242;
+const int winRoundNumCoords[2] = {winXCoord, 79};
+const int winBaseCoords[2] = {winXCoord, 88};
+const int winOverkillCoords[2] = {winXCoord, 97};
+const int winGoldCoords[2] = {winXCoord, 106};
+const int winSpeedrunnerCoords[2] = {winXCoord, 126};
+const int winHoarderCoords[2] = {winXCoord, 135};
+const int winPacifistCoords[2] = {winXCoord, 144};
+const int winPerfectionistCoords[2] = {winXCoord, 153};
+const int winTotalCoords[2] = {winXCoord, 165};
 
 Gui::Gui(){
     // initialize the default state. Opens to menu and sets tutorial steps to 0
@@ -67,8 +79,6 @@ Gui::Gui(){
     fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {119, 127, 138, 155}, 1);
     fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {153, 127, 172, 155}, 2);
     fieldSlotButtons_.createButton(ButtonType::FIELD_SLOT, {187, 127, 206, 155}, 3); // farthest right
-    
-    
 
     // shop buttons
     shopSlotButtons_.createButton(ButtonType::SHOP_PACK, {154, 60, 217, 159}, 0); // farthest left pack image
@@ -83,11 +93,14 @@ Gui::Gui(){
     shopButtons_.createButton(ButtonType::RE_ROLL, {159, 202, 294, 227}); // upgrade text
     shopButtons_.createButton(ButtonType::SHOP_DONE, {8, 206, 61, 229}); // upgrade text
 
-    
     // pack buttons
     packSlotButtons_.createButton(ButtonType::PACK_SLOT, {47, 26, 94, 100}, 0); // farthest left
     packSlotButtons_.createButton(ButtonType::PACK_SLOT, {137, 26, 184, 100}, 1);
     packSlotButtons_.createButton(ButtonType::PACK_SLOT, {226, 26, 273, 100}, 2); // farthest right
+
+    // win screen buttons
+    winButtons_.createButton(ButtonType::WIN_CONTINUE, {172, 182, 243, 199}); // shop buton
+    winButtons_.createButton(ButtonType::QUIT, {76, 182, 147, 199}); // quit button
 
 }
 
@@ -167,19 +180,19 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
             }
             switch (pressed.type) {
                 case ButtonType::END_TURN:
-                    printf("COMBAT BUTTON PRESSED\n");
+                    // printf("COMBAT BUTTON PRESSED\n");
                     break;
                 case ButtonType::MAIN_MENU:
                     goToMainMenu();
                     break;
                 case ButtonType::HAND:
-                    printf("HAND:");
-                    printf(std::to_string(pressed.index).c_str());
+                    // printf("HAND:");
+                    // printf(std::to_string(pressed.index).c_str());
                     printf("\n");
                     break;
                 case ButtonType::FIELD_SLOT:
-                    printf("FIELD: ");
-                    printf(std::to_string(pressed.index).c_str());
+                    // printf("FIELD: ");
+                    // printf(std::to_string(pressed.index).c_str());
                     printf("\n");
                     break;
                 default:
@@ -216,8 +229,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
             }
             break;
 
-
-            
+        // shop gamestate
         case GameState::SHOP:
             // check to see if any regular shop-buttons are pressed
             pressed = shopButtons_.getPressed(clickX, clickY);
@@ -243,6 +255,17 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
 
                 default:
                     break;
+            }
+            break;
+        
+        // win screen game state
+        case GameState::WIN_SCREEN:
+            pressed = winButtons_.getPressed(clickX, clickY);
+            if (pressed.type == ButtonType::WIN_CONTINUE) {
+                goToShop();
+            }
+            else if (pressed.type == ButtonType::QUIT) {
+                quitGame();
             }
             break;
     }
@@ -349,6 +372,28 @@ void Gui::goToCredits()
     background.Close();
 }
 
+void Gui::goToWinScreen(const PayoutBreakdown& payout, const int roundNum) {
+    state_ = GameState::WIN_SCREEN;
+    FEHImage background;
+    background.Open("img/menu_match_win.png");
+    background.Draw(0, 0);
+    background.Close();
+    
+    writeNumber(roundNum, "gui_", winRoundNumCoords, 5, 1, 0);
+    writeNumber(payout.base, "gui_", winBaseCoords, 5, 1, 0);
+    writeNumber(payout.overkill, "gui_", winOverkillCoords, 5, 1, 0);
+    writeNumber(payout.gold, "gui_", winGoldCoords, 5, 1, 0);
+    writeNumber(payout.speedrunner, "gui_", winSpeedrunnerCoords, 5, 1, 0);
+    writeNumber(payout.hoarder, "gui_", winHoarderCoords, 5, 1, 0);
+    writeNumber(payout.pacifist, "gui_", winPacifistCoords, 5, 1, 0);
+    writeNumber(payout.perfectionist, "gui_", winPerfectionistCoords, 5, 1, 0);
+    writeNumber(payout.total, "gui_", winTotalCoords, 5, 1, 0);
+}
+
+void Gui::goToShop() {
+    // TODO: PLACEHOLDER
+    printf("shop was went to");
+}
 
 void Gui::quitGame()
 {

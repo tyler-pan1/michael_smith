@@ -55,7 +55,9 @@ int main()
     LCD.Clear();
     mainMenuImage.Draw(0, 0);
     // Sleep(2.0);
-    Card c = Card(9, Suit::Diamonds, Enhancement::Stone);
+    Card c = Card(4, Suit::Diamonds, Enhancement::Gold);
+    player.getDeck().add(c);
+    player.getDeck().add(c);
     player.getDeck().add(c);
     c = Card(11, Suit::Spades, Enhancement::Gold);
     player.getDeck().add(c);
@@ -77,7 +79,7 @@ int main()
         // -------------- MATCH ------------------
         if (gameState == GameState::MATCH) {
             Match match = Match(player.getStartingEnergy());
-            match.setHand(player.getDeck().drawHand(player.getHandSize()));
+            match.setHand(player.getDeck().drawHand(player.getHandSize() + 4));
             Field field;
             vector<Card> discard;
             Enemy enemy(player.getMatchNumber());
@@ -85,7 +87,6 @@ int main()
             enemy.placeQueueCards(field);
             while (gameState == GameState::MATCH)
             {
-                printf(std::to_string(player.getDeck().size()).c_str());
                 match.render();
                 field.renderField();
                 waitForButtonPress(gui);
@@ -128,6 +129,8 @@ int main()
                     match.addCardsLost(static_cast<int>(playerKilled.size()));
                     WinLoseState result = match.getWinLoseState();
                     if (result != WinLoseState::None) {
+                        // get gold count
+                        int numGold = field.goldCount();
                         // return cards to the deck
                         vector<Card> returning = field.clear();
                         vector<Card> hand = match.getHand();
@@ -145,9 +148,9 @@ int main()
 
                         if (result == WinLoseState::Win) {
                             stats.wins++;
-                            player.addCoins(match.calculateReward());
+                            player.addCoins(match.calculateReward(numGold));
                             payoutSave = match.getPayoutBreakdown();
-                            gui.setGameState(GameState::WIN_SCREEN);
+                            gui.goToWinScreen(payoutSave, player.getMatchNumber());
                             gameState = GameState::WIN_SCREEN;
                         } else {
                             stats.losses++;
@@ -179,11 +182,8 @@ int main()
 
         // -------------- WIN SCREEN ------------------
         if (gameState == GameState::WIN_SCREEN) {
-            // TODO:
-            // use new win screen class?
-            // to get stats, use the struct named payoutSave
-            printf("win");
-            return 0;
+            LCD.Update();
+            waitForButtonPress(gui);
         }
 
         // -------------- SHOP ------------------

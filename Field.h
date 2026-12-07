@@ -23,6 +23,8 @@ class Field {
         int diamondCount() const;
         Card sacrifice(int pos);
 
+        int goldCount() const;
+
         // Step by step for animation
         void advanceQueue();
         void applyMender();

@@ -221,6 +221,14 @@ int Field::diamondCount() const{
     return count;
 }
 
+int Field::goldCount() const {
+    int count = 0;
+    for (int i = 0; i < 4; i++) {
+        if (!playerFieldCards[i].isNull() && playerFieldCards[i].getEnhancement() == Enhancement::Gold) count++;
+    }
+    return count;
+}
+
 Card Field::sacrifice(int pos) {
     if (pos < 0 || pos >= 4 || playerFieldCards[pos].isNull()) {
         throw std::logic_error("cannot sacrifice from position: " + std::to_string(pos));

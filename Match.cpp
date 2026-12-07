@@ -21,6 +21,7 @@ const int BASE_REWARD = 5;
 const int CHALLENGE_REWARD = 2;
 const int HOARDER_MAX_CARDS = 5;
 const int SPEEDRUN_MAX_ROUNDS = 5;
+const int COINS_PER_GOLD = 1;
 
 // coordinates
 const int ENERGY_COORDINATES[2] = 
@@ -265,12 +266,14 @@ WinLoseState Match::getWinLoseState() const {
     return WinLoseState::None;
 }
 
-int Match::calculateReward()  {
-    pob = {0,0,0,0,0,0,0};
+int Match::calculateReward(int goldCount)  {
+    pob = {0,0,0,0,0,0,0,0};
     int amount = BASE_REWARD;
     pob.base = BASE_REWARD;
     amount += damageDifference - 10;
     pob.overkill = damageDifference - 10;
+    amount += goldCount * COINS_PER_GOLD;
+    pob.gold = goldCount * COINS_PER_GOLD;
     if (cardsPlayed <= HOARDER_MAX_CARDS) {amount += CHALLENGE_REWARD; pob.hoarder = CHALLENGE_REWARD;}
     if (roundNumber <= SPEEDRUN_MAX_ROUNDS) {amount += CHALLENGE_REWARD; pob.speedrunner = CHALLENGE_REWARD;}
     if (sacrifices == 0) {amount += CHALLENGE_REWARD; pob.pacifist = CHALLENGE_REWARD;}

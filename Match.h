@@ -14,6 +14,7 @@ enum class WinLoseState {
 struct PayoutBreakdown {
     int base;
     int overkill;
+    int gold;
     int speedrunner;
     int pacifist;
     int hoarder;
@@ -86,7 +87,7 @@ public:
 
     WinLoseState getWinLoseState() const;
     // reward functions
-    int calculateReward();
+    int calculateReward(int goldCount);
     void incrementCardsPlayed();
     void incrementSacrifice();
     void addCardsLost(int count);

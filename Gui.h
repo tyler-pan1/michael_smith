@@ -2,6 +2,7 @@
 #define GUI_H
 
 #include "Button.h"
+#include "Match.h" // needed for payoutbreakdown
 #include <string>
 
 // All possible game states
@@ -56,6 +57,8 @@ public:
     void goToMainMenu();
     void goToCredits();
     void quitGame();
+    void goToWinScreen(const PayoutBreakdown& payout, const int roundNum);
+    void goToShop();
 private:
     // new button sets for each state
     Button mainButtons_;
@@ -65,6 +68,7 @@ private:
     Button shopButtons_;
     Button upgradesButtons_;
     Button fieldGuiButtons_;
+    Button winButtons_;
     
     // Buttons relating to cards
     Button fieldSlotButtons_;
