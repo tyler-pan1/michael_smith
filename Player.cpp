@@ -3,11 +3,12 @@
 
 namespace {
 
-const int STARTING_STARTING_ENERGY = 50; // 4
+// Starting value constants
+const int STARTING_STARTING_ENERGY = 4; // 4
 const int STARTING_ENERGY_PER_ROUND = 2;
-const int STARTING_COINS = 1000; // 0
+const int STARTING_COINS = 0; // 0
 const int STARTING_MATCH_NUMBER = 1;
-const int STARTING_HAND_SIZE = 10; // 4
+const int STARTING_HAND_SIZE = 4; // 4
 
 
 } // namespace ends
