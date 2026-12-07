@@ -3,6 +3,7 @@
 #include <fstream>
 #include <GUI.h>
 #include <Button.h>
+#include "FEHUtility.h" 
 #include "Card.h"
 #include "Match.h"
 #include "Field.h"
@@ -252,6 +253,8 @@ int main()
                         } else if (buttonType == ButtonType::HAND) {
                             // if a card was selected, apply the upgrade to the card
                             packDone = shop.applyToCard(buttonIndex);
+                            shop.renderShop(player, gui.getGameState(), itemType);
+                            Sleep(1.0);
                         }
                     }
                     // if successful selecteion, close the pack

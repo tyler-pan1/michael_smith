@@ -76,7 +76,7 @@ void Field::renderField(bool playerSide, int slot, int target) const {
         }
     }
     Gui gui;
-    printf(std::to_string(player.getDeck().size()).c_str());;
+    // printf(std::to_string(player.getDeck().size()).c_str());;
     gui.writeNumber(player.getDeck().size(), "gui_", DECK_SIZE_TEXT_START_COORDS, DECK_SIZE_TEXT_END_COORDS, 5, 1, 2);
     if (player.getDeck().size() > 0){
         // printf("drawDeck\n");

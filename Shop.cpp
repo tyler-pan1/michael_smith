@@ -277,6 +277,12 @@ void Shop::renderCardSelection(ShopItemType itemType) const
                 default:
                     break;
             }
+            if (selectedUpgrade_ == i) {
+                FEHImage highlight;
+                highlight.Open("img/upgrade_highlight.png");
+                highlight.Draw(PACK_SLOT_COORDS[i][0]-2, PACK_SLOT_COORDS[i][1]-2);
+                highlight.Close();
+            }
         }
     }
 }
