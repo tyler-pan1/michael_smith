@@ -33,29 +33,8 @@ void waitForButtonPress(Gui& gui) {
     gameState = gui.getGameState();
 }
 
-
-FileData loadStats(const std::string& path = STATS_FILE_PATH);
-void saveStats(const FileData& d, const std::string& path = STATS_FILE_PATH);
-
-int main()
-{
-    FEHImage mainMenuImage;
-
-    FileData stats = loadStats();
-
-    PayoutBreakdown payoutSave;
-    Gui gui;
-    gui.loadDataIntoGui(stats);
-    Card selectedCard;
-
-    int cardIndex;
-    mainMenuImage.Open("img/menu_main.png");
-    // initialize on main menu.
-    gui.setGameState(GameState::MAIN_MENU);
-    
-    LCD.Clear();
-    mainMenuImage.Draw(0, 0);
-    // Sleep(2.0);
+void resetGame(){
+    player = Player();
     Card c = Card(1, Suit::Diamonds, Enhancement::None);
     player.getDeck().add(c);
     player.getDeck().add(c);
@@ -78,6 +57,30 @@ int main()
     // player.getDeck().add(c);
     // player.getDeck().add(c);
     // player.getDeck().add(c);
+}
+
+FileData loadStats(const std::string& path = STATS_FILE_PATH);
+void saveStats(const FileData& d, const std::string& path = STATS_FILE_PATH);
+
+int main()
+{
+    FEHImage mainMenuImage;
+
+    FileData stats = loadStats();
+
+    PayoutBreakdown payoutSave;
+    Gui gui;
+    gui.loadDataIntoGui(stats);
+    Card selectedCard;
+
+    int cardIndex;
+    mainMenuImage.Open("img/menu_main.png");
+    // initialize on main menu.
+    gui.setGameState(GameState::MAIN_MENU);
+    
+    LCD.Clear();
+    mainMenuImage.Draw(0, 0);
+    resetGame();
 
     
     // while (!Keyboard.areAnyPressed()) {
@@ -90,7 +93,7 @@ int main()
 
         // -------------- MAIN MENU/TUTORIAL/STATS ------------------
         if (gameState == GameState::MAIN_MENU || gameState == GameState::TUTORIAL || gameState == GameState::STATS || gameState == GameState::CREDITS) {
-            player = Player();
+            resetGame();
             waitForButtonPress(gui);
         }
         
