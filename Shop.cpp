@@ -11,9 +11,14 @@ const int BASE_REROLL_COST = 3;
 const int REROLL_COST_PER_REROLL = 2;
 
 const int COUNT_PLAYER_UPGRADES = 3;
-const int BASE_ENERGY_UP_COST = 8;
-const int ENERGY_PER_ROUND_UP_COST = 15;
-const int HAND_SIZE_COST = 10;
+const int STARTING_BASE_ENERGY_UP_COST = 9;
+const int STARTING_ENERGY_PER_ROUND_UP_COST = 16;
+const int STARTING_HAND_SIZE_COST = 10;
+
+const int BASE_ENERGY_UP_COST_PER_PURCHASE = 3;
+const int ENERGY_PER_ROUND_UP_COST_PER_PURCHASE = 4;
+const int HAND_SIZE_COST_PER_PURCHASE = 5;
+
 
 const int COUNT_PACK_TYPES = 2;
 const int CARD_PACK_COST = 6;
@@ -64,9 +69,9 @@ const std::vector<int> UPGRADE_WEIGHTS = {
 
 } // namespace end
 
-Shop::Shop(int matchNumber) : matchNumber_(matchNumber), items_(SHOP_SLOTS),
+Shop::Shop(int matchNumber, PermanentUpgradePurchases p) : matchNumber_(matchNumber), items_(SHOP_SLOTS),
 generator_(1 + (matchNumber - 1) * MODIFIER_FACTOR_PER_MATCH),
-rerollCost_(BASE_REROLL_COST), selectedUpgrade_(-1) {
+rerollCost_(BASE_REROLL_COST), selectedUpgrade_(-1), p_(p) {
 
     int roll = COUNT_PACK_TYPES + RandomUtil::randIntRange(0, COUNT_PLAYER_UPGRADES - 1);
     ShopItemType s = static_cast<ShopItemType>(roll); // order of the enum matters, put the player upgrades after packs
@@ -308,13 +313,13 @@ int Shop::getPrice(ShopItemType s) const {
     switch (s)
     {
     case ShopItemType::BaseEnergyUp: {
-        return BASE_ENERGY_UP_COST;
+        return STARTING_BASE_ENERGY_UP_COST + BASE_ENERGY_UP_COST_PER_PURCHASE * p_.baseEnergy;
     }
     case ShopItemType::EnergyPerRoundUp: {
-        return ENERGY_PER_ROUND_UP_COST;
+        return STARTING_ENERGY_PER_ROUND_UP_COST + ENERGY_PER_ROUND_UP_COST_PER_PURCHASE * p_.energyPerRound;
     }
     case ShopItemType::HandSize: {
-        return HAND_SIZE_COST;
+        return STARTING_HAND_SIZE_COST + HAND_SIZE_COST_PER_PURCHASE * p_.handSize;
     }
     case ShopItemType::CardPack: {
         return CARD_PACK_COST;

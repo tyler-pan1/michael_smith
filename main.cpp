@@ -264,7 +264,7 @@ int main()
         // -------------- SHOP ------------------
         if (gameState == GameState::SHOP || gameState == GameState::PACK) {
             // printf("shop\n");
-            Shop shop(player.getMatchNumber());
+            Shop shop(player.getMatchNumber(), player.getUpgradePurchaseCount());
             ShopItemType itemType;
             while (gameState == GameState::SHOP || gameState == GameState::PACK)
             {

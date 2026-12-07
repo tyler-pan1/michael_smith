@@ -14,7 +14,8 @@ const int STARTING_HAND_SIZE = 4; // 4
 } // namespace ends
 
 Player::Player(): startingEnergy(STARTING_STARTING_ENERGY), energyPerRound(STARTING_ENERGY_PER_ROUND) ,
-                coins(STARTING_COINS), matchNumber(STARTING_MATCH_NUMBER), handSize(STARTING_HAND_SIZE){}
+                coins(STARTING_COINS), matchNumber(STARTING_MATCH_NUMBER), handSize(STARTING_HAND_SIZE){
+}
 
 void Player::setStartingEnergy(int energy) {
     if (energy < 0) {
@@ -67,4 +68,12 @@ int Player::getHandSize() const {
 
 Deck& Player::getDeck() {
     return deck;
+}
+
+PermanentUpgradePurchases Player::getUpgradePurchaseCount() const {
+    PermanentUpgradePurchases p;
+    p.baseEnergy = startingEnergy - STARTING_STARTING_ENERGY;
+    p.energyPerRound = energyPerRound - STARTING_ENERGY_PER_ROUND;
+    p.handSize = handSize - STARTING_HAND_SIZE;
+    return p;
 }

@@ -19,7 +19,7 @@ struct ShopItem {
 
 class Shop {
     public:
-        Shop(int matchNumber);
+        Shop(int matchNumber, PermanentUpgradePurchases p);
         const std::vector<ShopItem>& getItems() const;
         int getRerollCost() const;
         bool reroll(Player& player);
@@ -58,6 +58,8 @@ class Shop {
 
         void greyoutCards();
         void resetGreyoutCards();
+
+        PermanentUpgradePurchases p_;
 };
 
 #endif

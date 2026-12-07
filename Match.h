@@ -39,8 +39,11 @@ struct PayoutBreakdown {
 
 /*
 Match (class)
-Author: Tyler
+Author: Tyler (wrote function unless specified)
 
+Class for handling parts of combat, statistics, rewards, rendering, and animation.
+Used to render main match background and information other than field cards.
+Holds the player hand, energy, damage, and statistics variables during combat.
 
 
 Sources:
@@ -58,8 +61,6 @@ private:
     int damageDifference;
     // Energy
     int energy;
-    // Field
-    Field field;
     // Background
     std::string backgroundPath;
     // Challenge helpers

@@ -2,13 +2,21 @@
 #define PLAYER_H
 
 #include "Deck.h"
+
+// tracks how many permanent upgrades have been purchased
+struct PermanentUpgradePurchases {
+    int baseEnergy;
+    int energyPerRound;
+    int handSize;
+};
+
 /*
 Player (class)
 Author: Tyler (all functions)
 
 Player object, storing the deck, starting energy, energy/round, coins, matchNumber, and handsize.
 contains getters and setters for all integer variables as well as a getter for the deck reference.
-Uses a default constructor. Uses Deck class.
+Uses a default constructor.
 
 Sources:
     https://en.cppreference.com/cpp/language/constructor
@@ -32,7 +40,7 @@ private:
 public:
     /*
     Instantiates a player object and initializes all members to default values, all listed const ints
-    in Player.cpp. Deck is initalized by the Deck default constructor.
+    in Player.cpp. Deck is initalized by the Deck default constructor. pup initializes all members to 0
     */
     Player();
 
@@ -91,12 +99,17 @@ public:
     */
     int getHandSize() const;
 
-    /*
-    returns a reference to this.deck
-    */
+    // returns a reference to this.deck
     Deck& getDeck();
+
+    /*
+    calculates all members of a PermanentUpgradePurchases struct
+    using current variables and starting constants, and returns it
+    */
+    PermanentUpgradePurchases getUpgradePurchaseCount() const;
 };
 
+// make player instance global among all classes
 extern Player player;
 
 #endif

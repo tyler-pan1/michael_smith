@@ -7,14 +7,14 @@ UpgradeType (enum class)
 Author: Tyler
 
 Holds different types of upgrades that can be applied to cards and appear in upgrade packs
-HealthUp, AttackUp, CostDown - Moves their respective stats up or down, as indicated in their names
-RankUp, RankDown - adds or subtracts 1 from the rank of a card, wrapping (A <--> K)
-Chaos - unpredictably changes card values at random, +/- 1 on quantitative card values
+HealthUp, AttackUp, CostDown: Moves their respective stats up or down, as indicated in their names
+RankUp, RankDown: adds or subtracts 1 from the rank of a card, wrapping (A <--> K)
+Chaos:  unpredictably changes card values at random, +/- 1 on quantitative card values
         with a chance to also change enhancement, and add an edition if the card doesn't
         already have one. Weights and chances are constants in Upgrade.cpp
-MakeStone, MakeGlass, MakeGold - sets a card enhancement to Stone, Glass, or Gold
-RandomEdition - makes a card of Edition::None any random edition with different weights (in Upgrade.cpp)
-Delete - The card is not drawn back into the deck, effectively removed
+MakeStone, MakeGlass, MakeGold: sets a card enhancement to Stone, Glass, or Gold
+RandomEdition: makes a card of Edition::None any random edition with different weights (in Upgrade.cpp)
+Delete: The card is removed from hand and not drawn back into the deck
 
 Sources:
     https://en.cppreference.com/cpp/language/enum
