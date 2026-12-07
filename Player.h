@@ -4,7 +4,6 @@
 #include "Deck.h"
 class Player {
 private:
-
     Deck deck;
     int startingEnergy;
     int energyPerRound;
