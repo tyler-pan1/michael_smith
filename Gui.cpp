@@ -193,12 +193,12 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                 case ButtonType::HAND:
                     // printf("HAND:");
                     // printf(std::to_string(pressed.index).c_str());
-                    printf("\n");
+                    // printf("\n");
                     break;
                 case ButtonType::FIELD_SLOT:
                     // printf("FIELD: ");
                     // printf(std::to_string(pressed.index).c_str());
-                    printf("\n");
+                    // printf("\n");
                     break;
                 default:
                     break;
@@ -244,16 +244,16 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
             }
             switch (pressed.type) {
                 case ButtonType::RE_ROLL:
-                    printf("reroll");
+                    // printf("reroll");
                     break;
                 case ButtonType::LEAVE_SHOP:
-                    printf("LEAVE SHOP");
+                    // printf("LEAVE SHOP");
                     player.setMatchNumber(player.getMatchNumber() + 1);
                     startGame();
                     break;
                 case ButtonType::SHOP_SLOT:
-                    printf("SHOP SLOT!: ");
-                    printf(std::to_string(pressed.index).c_str());
+                    // printf("SHOP SLOT!: ");
+                    // printf(std::to_string(pressed.index).c_str());
                     if (pressed.index >= 1){
                         goToPack();
                     }
@@ -273,7 +273,7 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                 goToShop();
             }
             else if (pressed.type == ButtonType::QUIT) {
-                quitGame();
+                goToMainMenu();
             }
             break;
 
@@ -287,17 +287,17 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
             }
             switch (pressed.type) {
                 case ButtonType::ENTER_SHOP:
-                    printf("returntotshop\n");
+                    // printf("returntotshop\n");
                     returnToShop();
                     break;
                 case ButtonType::PACK_SLOT:
-                    printf("bought");
+                    // printf("bought");
                     break;
                 case ButtonType::HAND:
                     // main should take care of this
                     break;
                 default:
-                    printf("NONE!!");
+                    // printf("NONE!!");
                     break;
             }
             break;
