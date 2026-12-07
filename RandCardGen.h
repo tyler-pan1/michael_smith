@@ -14,6 +14,7 @@ default constructor.
 
 Sources:
     https://www.w3schools.com/cpp/cpp_vectors.asp
+    https://en.cppreference.com/cpp/header/stdexcept
 */
 class RandCardGen {
 private:

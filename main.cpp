@@ -35,28 +35,6 @@ void waitForButtonPress(Gui& gui) {
 
 void resetGame(){
     player = Player();
-    Card c = Card(1, Suit::Diamonds, Enhancement::None);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    player.getDeck().add(c);
-    // c = Card(12, Suit::Spades, Enhancement::Glass);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
-    // player.getDeck().add(c);
 }
 
 FileData loadStats(const std::string& path = STATS_FILE_PATH);
@@ -99,13 +77,16 @@ int main()
         
         // -------------- MATCH ------------------
         if (gameState == GameState::MATCH) {
+            // Match setup phase
             Match match = Match(player.getStartingEnergy());
-            match.setHand(player.getDeck().drawHand(player.getHandSize() + 4));
+            match.setHand(player.getDeck().drawHand(player.getHandSize()));
             Field field;
             vector<Card> discard;
             Enemy enemy(player.getMatchNumber());
             enemy.placeStartingCards(field);
             enemy.placeQueueCards(field);
+            
+            // Match loop
             while (gameState == GameState::MATCH)
             {
                 match.render();

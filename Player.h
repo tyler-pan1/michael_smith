@@ -13,6 +13,7 @@ Uses a default constructor. Uses Deck class.
 Sources:
     https://en.cppreference.com/cpp/language/constructor
     https://learn.microsoft.com/en-us/cpp/cpp/extern-cpp?view=msvc-170
+    https://en.cppreference.com/cpp/header/stdexcept
 */
 class Player {
 private:

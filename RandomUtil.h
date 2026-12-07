@@ -12,6 +12,8 @@ functions with easier usability.
 Sources: 
     https://u.osu.edu/fehproteus/programming-syntax/random/
     https://www.w3schools.com/cpp/cpp_vectors.asp
+    https://www.geeksforgeeks.org/cpp/namespace-in-c/
+    https://en.cppreference.com/cpp/header/stdexcept
 */
 namespace RandomUtil {
     /*
