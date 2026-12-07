@@ -128,7 +128,6 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
     ButtonPress pressed = {ButtonType::NONE, -1};
 
     Card selectedCard;
-    Player player;
     int numTutorialImages = 14;
 
     // Check current gamestate
@@ -282,6 +281,10 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
         case GameState::PACK:
             // check to see if any regular shop-buttons are pressed
             pressed = packSlotButtons_.getPressed(clickX, clickY);
+            // if none, check hand buttons
+            if (pressed.type == ButtonType::NONE){
+                pressed = handButtons_.getPressed(clickX, clickY);
+            }
             switch (pressed.type) {
                 case ButtonType::ENTER_SHOP:
                     printf("returntotshop\n");
@@ -290,7 +293,9 @@ ButtonPress Gui::checkForUpdates(int clickX, int clickY) {
                 case ButtonType::PACK_SLOT:
                     printf("bought");
                     break;
-
+                case ButtonType::HAND:
+                    // main should take care of this
+                    break;
                 default:
                     printf("NONE!!");
                     break;
@@ -418,10 +423,6 @@ void Gui::goToWinScreen(const PayoutBreakdown& payout, const int roundNum) {
     writeNumber(payout.total, "gui_", winTotalCoords, 5, 1, 0);
 }
 
-void Gui::goToShop() {
-    // TODO: PLACEHOLDER
-    printf("shop was went to");
-}
 
 void Gui::goToShop()
 {

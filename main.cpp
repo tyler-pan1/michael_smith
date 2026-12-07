@@ -17,6 +17,7 @@ const std::string STATS_FILE_PATH = "stats.txt";
 GameState gameState;
 int buttonIndex;
 int buttonType;
+Player player;
 
 // MAKE SURE TO RENDER THE CURRENT SCREEN BEFORE CALLING THIS FUNCTION
 void waitForButtonPress(Gui& gui) {
@@ -46,7 +47,6 @@ int main()
     Gui gui;
     gui.loadDataIntoGui(stats);
     Card selectedCard;
-    Player player;
 
     int cardIndex;
     mainMenuImage.Open("img/menu_main.png");
@@ -56,12 +56,28 @@ int main()
     LCD.Clear();
     mainMenuImage.Draw(0, 0);
     // Sleep(2.0);
-    Card c = Card(4, Suit::Diamonds, Enhancement::Gold);
+    Card c = Card(1, Suit::Diamonds, Enhancement::None);
     player.getDeck().add(c);
     player.getDeck().add(c);
     player.getDeck().add(c);
-    c = Card(11, Suit::Spades, Enhancement::Gold);
     player.getDeck().add(c);
+    player.getDeck().add(c);
+    player.getDeck().add(c);
+    player.getDeck().add(c);
+    player.getDeck().add(c);
+    player.getDeck().add(c);
+    // c = Card(12, Suit::Spades, Enhancement::Glass);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
+    // player.getDeck().add(c);
 
     
     // while (!Keyboard.areAnyPressed()) {
@@ -199,10 +215,42 @@ int main()
                 else {printf("SOMETHING IS WRONG!!\n");}
 
                 shop.renderShop(player, gui.getGameState(), itemType);
+                bool wasInPack = (gui.getGameState() == GameState::PACK);
                 waitForButtonPress(gui);
                 if (!(gameState == GameState::SHOP || gameState == GameState::PACK)) break;
                 
-                if (buttonType == ButtonType::SHOP_SLOT) {
+                // was in shop but no longer
+                if (wasInPack && buttonType == ButtonType::SHOP_SLOT) {
+                    shop.closePack(player);
+
+                // still in pack
+                } else if (wasInPack) {
+                    bool packDone = false;
+                    // if in card pack
+                    if (itemType == ShopItemType::CardPack) {
+                        // and a card in the slot was selected
+                        if (buttonType == ButtonType::PACK_SLOT) {
+                            // pick that card
+                            packDone = shop.chooseCard(buttonIndex, player);
+                        }
+                    // if it was an upgrade pack
+                    } else if (itemType == ShopItemType::UpgradePack) {
+                        // check to see what slot was selected
+                        if (buttonType == ButtonType::PACK_SLOT) {
+                            // pick the upgrade and store it
+                            shop.selectUpgrade(buttonIndex);
+                        } else if (buttonType == ButtonType::HAND) {
+                            // if a card was selected, apply the upgrade to the card
+                            packDone = shop.applyToCard(buttonIndex);
+                        }
+                    }
+                    // if successful selecteion, close the pack
+                    if (packDone) {
+                        shop.closePack(player);
+                        gui.returnToShop();
+                        gameState = gui.getGameState();
+                    }
+                } else if (buttonType == ButtonType::SHOP_SLOT) {
                     printf("buy\n");
                     if (shop.buy(buttonIndex, player) && (shop.getItems().at(buttonIndex).type == ShopItemType::CardPack ||shop.getItems().at(buttonIndex).type == ShopItemType::UpgradePack))
                     {

@@ -26,4 +26,6 @@ public:
     Deck& getDeck();
 };
 
+extern Player player;
+
 #endif

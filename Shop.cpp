@@ -179,6 +179,9 @@ void Shop::renderCardSelection(ShopItemType itemType) const
             printf("\n");
         }
     } else if (itemType == ShopItemType::UpgradePack){
+        Match match(player.getStartingEnergy());
+        match.setHand(hand_);
+        match.renderHand();
         for (int i = 0; i<packUpgrades_.size(); i++){
             UpgradeType upType = packUpgrades_.at(i);
             FEHImage upgradeCard, upgradeText;
@@ -226,7 +229,7 @@ void Shop::renderCardSelection(ShopItemType itemType) const
                     break;
                 case UpgradeType::Chaos:
                     upgradeCard.Open("img/upgrade_temp_chaos.png");
-                    upgradeText.Open("img/upgrade_temp_chaos_text");
+                    upgradeText.Open("img/upgrade_temp_chaos_text.png");
                     upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
                     upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
                     upgradeCard.Close();
@@ -365,7 +368,10 @@ bool Shop::buy(int index, Player& player) {
 std::vector<Card> Shop::openCardPack() {
     printf("open cardpack\n");
 
+    hand_.clear();
+    packUpgrades_.clear();
     packCards_.clear();
+    selectedUpgrade_ = -1;
     int max = BASE_BUDGET + (matchNumber_ - 1) * BUDGET_PER_MATCH;
     for (int i = 0; i < 3; i ++) {
         packCards_.push_back(generator_.generateCard(max/3, max));
@@ -376,6 +382,7 @@ std::vector<Card> Shop::openCardPack() {
 std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
     
     printf("open upgrade pack\n");
+    packCards_.clear();
     packUpgrades_.clear();
     selectedUpgrade_ = -1;
     std::vector<int> w = UPGRADE_WEIGHTS;
@@ -393,6 +400,7 @@ void Shop::closePack(Player& player) {
     hand_.clear();
     packCards_.clear();
     packUpgrades_.clear();
+    selectedUpgrade_ = -1;
 }
 
 bool Shop::chooseCard(int i, Player& player) {

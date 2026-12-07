@@ -32,7 +32,7 @@ void Deck::add(const Card& c) {
 }
 
 void Deck::append(const std::vector<Card>& inCards) {
-    cards_.insert(inCards.end(), inCards.begin(), inCards.end());
+    cards_.insert(cards_.end(), inCards.begin(), inCards.end());
 }
 
 bool Deck::isEmpty() const {
