@@ -13,7 +13,7 @@ namespace {
     const int ENHANCEMENT_NONE = 1600;
     const int STONE = 100;
     const int GLASS = 100;
-    const int GOLD = 0;
+    const int GOLD = 100;
 
     const int EDITION_NONE = 3000;
     const int FOIL = 120;

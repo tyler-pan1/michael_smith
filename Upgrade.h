@@ -38,12 +38,7 @@ Sources:
 */
 namespace Upgrade {
     /*
-    canApply
-
     returns true if t can be applied to c, false otherwise
-    Parameters:
-        t - upgrade type to check
-        c - card to check
     requires:
         c is not a null card
     ensures:
@@ -54,18 +49,13 @@ namespace Upgrade {
     bool canApply (UpgradeType t , const Card& c);
 
     /*
-    apply
-
     applies the upgrade t to card c
-    Parameters:
-        t - upgrade type
-        c - card to upgrade
     requires:
         c is not a null card
         canApply(t, c) == true
     ensures:
-        upgrade type t, as described in documentation for UpgradeType, is applied
-        to c
+        upgrade type t, as described in documentation for 
+        UpgradeType, is applied to c
     throws std::logic error if c is null
     throws std::logic error if canApply(t, c) == false
     */

@@ -179,7 +179,7 @@ void Shop::renderCardSelection(ShopItemType itemType) const
             printf("\n");
         }
     } else if (itemType == ShopItemType::UpgradePack){
-        Match match(player.getStartingEnergy());
+        Match match(0);
         match.setHand(hand_);
         match.renderHand();
         for (int i = 0; i<packUpgrades_.size(); i++){
