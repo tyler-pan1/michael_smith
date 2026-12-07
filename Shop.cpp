@@ -166,7 +166,7 @@ void Shop::renderPermanentUpgrade() const
 
 void Shop::renderCardSelection(ShopItemType itemType) const
 {
-    printf("renderingBackground\n");
+    // printf("renderingBackground\n");
     FEHImage overlay;
     overlay.Open("img/menu_packs.png");
     overlay.Draw(0, 0);
@@ -174,9 +174,7 @@ void Shop::renderCardSelection(ShopItemType itemType) const
     
     if (itemType == ShopItemType::CardPack){
         for (int i = 0; i<packCards_.size(); i++){
-            printf("packcard: ");
-            printf(std::to_string(i).c_str());
-            printf("\n");
+            packCards_[i].draw(PACK_SLOT_COORDS[i][0]+(48/2), PACK_SLOT_COORDS[i][1]+(75/2));
         }
     } else if (itemType == ShopItemType::UpgradePack){
         Match match(0);
@@ -328,30 +326,30 @@ bool Shop::canBuy(int index, const Player& player) const {
 
 bool Shop::buy(int index, Player& player) {
     if (canBuy(index, player)) {
-        printf("BUY SUCCESS!\n");
+        // printf("BUY SUCCESS!\n");
         ShopItem& s = items_.at(index);
         s.sold = true;
         player.addCoins(-1*(s.price));
         switch (s.type)
         {
         case ShopItemType::BaseEnergyUp:
-            printf("basenergyup\n");
+            // printf("basenergyup\n");
             player.setStartingEnergy(player.getStartingEnergy() + 1);
             break;
         case ShopItemType::EnergyPerRoundUp:
-            printf("roundup\n");
+            // printf("roundup\n");
             player.setEnergyPerRound(player.getEnergyPerRound() + 1);
             break;
         case ShopItemType::HandSize:
-            printf("handsize\n");
+            // printf("handsize\n");
             player.setHandSize(player.getHandSize() + 1);
             break;
         case ShopItemType::CardPack:
-            printf("cardpack\n");
+            // printf("cardpack\n");
             openCardPack();
             break;
         case ShopItemType::UpgradePack:
-            printf("upgradepack\n");
+            // printf("upgradepack\n");
             openUpgradePack(player);
             break;
         default:
@@ -360,13 +358,13 @@ bool Shop::buy(int index, Player& player) {
         return true;
     }
     else {
-        printf("BUY FAIL!\n");
+        // printf("BUY FAIL!\n");
         return false;
     }
 }
 
 std::vector<Card> Shop::openCardPack() {
-    printf("open cardpack\n");
+    // printf("open cardpack\n");
 
     hand_.clear();
     packUpgrades_.clear();
@@ -381,7 +379,7 @@ std::vector<Card> Shop::openCardPack() {
 
 std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
     
-    printf("open upgrade pack\n");
+    // printf("open upgrade pack\n");
     packCards_.clear();
     packUpgrades_.clear();
     selectedUpgrade_ = -1;
@@ -395,7 +393,7 @@ std::vector<UpgradeType> Shop::openUpgradePack(Player& player) {
     return packUpgrades_;
 }
 
-void Shop::closePack(Player& player) {
+void Shop::closePack() {
     player.getDeck().append(hand_);
     hand_.clear();
     packCards_.clear();
