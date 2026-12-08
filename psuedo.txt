@@ -312,9 +312,6 @@ Button
     createButton(ButtonType type, const ButtonCoords& coords):
         Creates a button with the bounds at the coordinates and adds it to the vector containing all buttons
 
-    clearButtons():
-        clear the vector of buttons. Used for buttons with the same name but different positions/screens
-
     getPressed(int clickX, int clickY):
         takes the mouse location and returns the type of the button at that location or NONE if no button was found at that location.
 */

@@ -113,8 +113,8 @@ Gui::Gui(){
     packSlotButtons_.createButton(ButtonType::ENTER_SHOP, {9, 164, 56, 192}); // farthest right
 
     // win screen buttons
-    winButtons_.createButton(ButtonType::WIN_CONTINUE, {172, 182, 243, 199}); // shop buton
-    winButtons_.createButton(ButtonType::MAIN_MENU, {76, 182, 147, 199}); // gotomain menu button
+    winButtons_.createButton(ButtonType::WIN_CONTINUE, {172, 189, 243, 206}); // shop buton
+    winButtons_.createButton(ButtonType::MAIN_MENU, {76, 189, 147, 206}); // gotomain menu button
 
     // lose screen buttons
     loseButtons_.createButton(ButtonType::MAIN_MENU, {100, 168, 219, 191}); // quit button
