@@ -84,7 +84,7 @@ public:
     Clears and populates packCards_ using generator_
     Formulas:
         max = BASE_BUDGET + (matchNumber_ - 1) * BUDGET_PER_MATCH
-        min = max/3
+        min = max/6
     uses generator_.generateCard(min, max) and saves the card to a vector,
     repeats 3 times and returns the vector of cards as well as saving it
     in packCards_

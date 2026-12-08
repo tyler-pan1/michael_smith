@@ -25,7 +25,7 @@ const int CARD_PACK_COST = 6;
 const int UPGRADE_PACK_COST = 6;
 
 const int BASE_BUDGET = 16;
-const int BUDGET_PER_MATCH = 2;
+const int BUDGET_PER_MATCH = 3;
 
 const int SHOP_SLOTS = 3;
 
@@ -383,7 +383,7 @@ std::vector<Card> Shop::openCardPack() {
     selectedUpgrade_ = -1;
     int max = BASE_BUDGET + (matchNumber_ - 1) * BUDGET_PER_MATCH;
     for (int i = 0; i < 3; i ++) {
-        packCards_.push_back(generator_.generateCard(max/3, max));
+        packCards_.push_back(generator_.generateCard(max/6, max));
     }
     return packCards_;
 }
