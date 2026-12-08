@@ -26,9 +26,12 @@ private:
     std::vector<int> enhancementWeights_;
     // vector holding all edition weights, in same order as enum class Edition (Card.h)
     std::vector<int> editionWeights_;
+    // true if this is generating cards for the enemy
+    bool forEnemy_;
 
     /*
     updates all 3 weight vectors, multiplying all non default modifier weights by modifierFactor_
+    if forEnemy_ == true, will set stone weight to 0
     */
     void updateWeights();
 
@@ -43,10 +46,10 @@ private:
 public:
     /*
     Instantiates a generator object with optional parameter modifierFactor, which is used to initalize
-    the value of modifierFactor_.
+    the value of modifierFactor_. Other optional parameter forEnemy used to initalize forEnemy_
     throws std::logic_error if modifierFactor < 0
     */
-    RandCardGen(float modifierFactor = 1.0);
+    RandCardGen(float modifierFactor = 1.0, bool forEnemy = false);
     /*
     Generates and returns a card with a budget, so that min <= budget <= max.
     Rolls modifiers up to 3 times until at least one card in any rank satisfies

@@ -20,7 +20,7 @@ namespace {
     const int HOLOGRAPHIC = 80;
     const int POLYCHROME = 50;
 }
-RandCardGen::RandCardGen(float modifierFactor): modifierFactor_(modifierFactor) {
+RandCardGen::RandCardGen(float modifierFactor, bool forEnemy): modifierFactor_(modifierFactor), forEnemy_(forEnemy) {
     if (modifierFactor < 0) throw std::logic_error("cannot instantiate RandCardGen with negative modifierFactor");
     updateWeights();
 }
@@ -93,7 +93,8 @@ void RandCardGen::addModifierFactor(float factor) {
 }
 
 void RandCardGen::updateWeights() {
+    int stone = forEnemy_ ? 0 : static_cast<int>(STONE * modifierFactor_);
     suitWeights_ = {CLUBS, static_cast<int>(HEARTS * modifierFactor_), static_cast<int>(DIAMONDS * modifierFactor_), static_cast<int>(SPADES * modifierFactor_)};
-    enhancementWeights_ = {ENHANCEMENT_NONE, static_cast<int>(STONE * modifierFactor_), static_cast<int>(GLASS * modifierFactor_), static_cast<int>(GOLD * modifierFactor_)};
+    enhancementWeights_ = {ENHANCEMENT_NONE, static_cast<int>(stone * modifierFactor_), static_cast<int>(GLASS * modifierFactor_), static_cast<int>(GOLD * modifierFactor_)};
     editionWeights_ = {EDITION_NONE, static_cast<int>(FOIL * modifierFactor_), static_cast<int>(HOLOGRAPHIC * modifierFactor_), static_cast<int>(POLYCHROME * modifierFactor_)};
 }

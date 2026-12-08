@@ -7,15 +7,15 @@
 
 namespace {
     const int BASE_STARTING_BUDGET = 10;
-    const int BASE_BUDGET_PER_ROUND = 5;
+    const int BASE_BUDGET_PER_ROUND = 6;
     const int STARTING_BUDGET_GROWTH_PER_MATCH = 1;
-    const int MATCHES_PER_ONE_BUDGET_PER_ROUND_GROWTH = 2;
+    const float BUDGET_PER_ROUND_GROWTH_PER_MATCH = 0.67f;
     const float MODIFIER_FACTOR_PER_MATCH = 0.15f;
 }
 
 Enemy::Enemy(int matchNumber) : matchNumber_(matchNumber), generator_(1 + (matchNumber_ - 1) * MODIFIER_FACTOR_PER_MATCH){
     budget_ = BASE_STARTING_BUDGET + STARTING_BUDGET_GROWTH_PER_MATCH * (matchNumber_ - 1);
-    budgetPerRound_ = BASE_BUDGET_PER_ROUND + (matchNumber_ - 1)/MATCHES_PER_ONE_BUDGET_PER_ROUND_GROWTH;
+    budgetPerRound_ = BASE_BUDGET_PER_ROUND + (matchNumber_ - 1)*BUDGET_PER_ROUND_GROWTH_PER_MATCH + 0.0001f;
 }
 
 void Enemy::placeStartingCards(Field& field) {
