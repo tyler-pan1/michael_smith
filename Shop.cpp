@@ -183,7 +183,6 @@ void Shop::renderCardSelection(ShopItemType itemType) const
         }
     } else if (itemType == ShopItemType::UpgradePack){
         Match match(0);
-        std::vector<Card> greyoutHand = hand_;
         match.setHand(hand_);
         match.renderHand();
         for (int i = 0; i<packUpgrades_.size(); i++){
@@ -341,7 +340,7 @@ bool Shop::buy(int index, Player& player) {
         // printf("BUY SUCCESS!\n");
         ShopItem& s = items_.at(index);
         s.sold = true;
-        player.addCoins(-1*(s.price));
+        player.addCoins(-s.price);
         switch (s.type)
         {
         case ShopItemType::BaseEnergyUp:
