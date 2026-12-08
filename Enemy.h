@@ -36,7 +36,8 @@ public:
     max = budget_
     Subtracts the generated card's budget from budget_ each card
     Loops until there are no empty slots left, or if gemerateCards returns a null card.
-    Cards generated from generateCards are placed randomly into an empty slot
+    Cards generated from generateCards are placed using a scoring system into an empty slot,
+    defined in scoreSlot in Enemy.cpp
     */
     void placeStartingCards(Field& field);
     /*
@@ -48,7 +49,8 @@ public:
     Loops through enemy back row, and saves indicies of empty slots
     Subtracts the generated card's budget from budget_ each card
     Loops until there are no empty slots left, or if gemerateCards returns a null card.
-    Cards generated from generateCards are placed randomly into an empty slot
+    Cards generated from generateCards are placed using a scoring system into an empty slot,
+    defined in scoreSlot in Enemy.cpp
     */
     void placeQueueCards(Field& field);
 private:

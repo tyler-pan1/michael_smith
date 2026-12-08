@@ -106,7 +106,7 @@ public:
     void closePack();
     /*
     Author: Josh
-
+    Picks card packCards_.at(i) and adds it to player deck
     */    
     bool chooseCard(int i, Player& player);
 
