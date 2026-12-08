@@ -21,7 +21,7 @@ public:
     All variables in SCREAMING_SNAKE_CASE in this documentation
     can be assumed to be constants declared in Enemy.cpp
     Initializes matchNumber_ to matchNumber
-    instantiates generator_(mf) where
+    instantiates generator_(mf, true) where
     mf = 1 + (matchNumber_ - 1) * MODIFIER_FACTOR_PER_MATCH
     initializes budget_ and budgetPerRound_ according to the following formulas:
     budget_ = BASE_STARTING_BUDGET + STARTING_BUDGET_GROWTH_PER_MATCH * (matchNumber_ - 1);

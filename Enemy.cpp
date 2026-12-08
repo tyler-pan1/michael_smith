@@ -13,7 +13,7 @@ namespace {
     const float MODIFIER_FACTOR_PER_MATCH = 0.15f;
 }
 
-Enemy::Enemy(int matchNumber) : matchNumber_(matchNumber), generator_(1 + (matchNumber_ - 1) * MODIFIER_FACTOR_PER_MATCH){
+Enemy::Enemy(int matchNumber) : matchNumber_(matchNumber), generator_(1 + (matchNumber_ - 1) * MODIFIER_FACTOR_PER_MATCH, true){
     budget_ = BASE_STARTING_BUDGET + STARTING_BUDGET_GROWTH_PER_MATCH * (matchNumber_ - 1);
     budgetPerRound_ = BASE_BUDGET_PER_ROUND + (matchNumber_ - 1)*BUDGET_PER_ROUND_GROWTH_PER_MATCH + 0.0001f;
 }
