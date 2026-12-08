@@ -82,6 +82,8 @@ bool Upgrade::canApply(UpgradeType t, const Card& c) {
         return c.getEdition() == Edition::None;
     case UpgradeType::Delete:
         return true;
+    case UpgradeType::SuitChange:
+        return true;
     default:
         throw std::logic_error("unknown upgrade type");
     }
@@ -124,6 +126,13 @@ void Upgrade::apply(UpgradeType t, Card& c) {
     case UpgradeType::Delete:
         throw std::logic_error("Delete is handled by the shop, not apply");
         break;
+    case UpgradeType::SuitChange: {
+        int current = static_cast<int>(c.getSuit());
+        int roll = RandomUtil::randIntRange(0, SUIT_COUNT - 2);
+        if (roll >= current) roll++; // skip current suit
+        c.setSuit(static_cast<Suit>(roll));
+        break;
+    }
     default:
         throw std::logic_error("unknown upgrade type");
     }

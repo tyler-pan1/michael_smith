@@ -23,7 +23,7 @@ enum class UpgradeType {
     HealthUp, AttackUp, CostDown,
     RankUp, RankDown, Chaos,
     MakeStone, MakeGlass, MakeGold, RandomEdition,
-    Delete
+    Delete, SuitChange
 };
 
 /*

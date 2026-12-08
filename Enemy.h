@@ -13,6 +13,7 @@ Used to fill enemy field slots given a scaling budget.
 
 Sources:
     https://www.w3schools.com/cpp/cpp_vectors.asp
+    https://cppreference.com/cpp/algorithm
 */
 class Enemy {
 public:
@@ -62,5 +63,7 @@ private:
     int budgetPerRound_;
     // enemy random card generator (RandCardGen instance)
     RandCardGen generator_;
+    // minimum value used to generate cards
+    int minCardValue_;
 };
 #endif

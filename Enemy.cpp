@@ -1,16 +1,19 @@
 #include "Enemy.h"
 #include <vector>
+#include <algorithm>
 #include "Field.h"
 #include "Card.h"
 #include "RandCardGen.h"
 #include "RandomUtil.h"
 
 namespace {
-    const int BASE_STARTING_BUDGET = 10;
-    const int BASE_BUDGET_PER_ROUND = 6;
-    const int STARTING_BUDGET_GROWTH_PER_MATCH = 1;
-    const float BUDGET_PER_ROUND_GROWTH_PER_MATCH = 0.67f;
+    const int BASE_STARTING_BUDGET = 12;
+    const int BASE_BUDGET_PER_ROUND = 7;
+    const float STARTING_BUDGET_GROWTH_PER_MATCH = 2.0f;
+    const float BUDGET_PER_ROUND_GROWTH_PER_MATCH = 1.0f;
     const float MODIFIER_FACTOR_PER_MATCH = 0.15f;
+    const int BASE_MIN_CARD_VALUE = 5;               // plain 2 of Clubs
+    const float MIN_CARD_VALUE_GROWTH_PER_MATCH = 0.67f;
 
 /*
 Created this function cuz the enemy is too stupid, so I wanted to give it some rhyme
@@ -46,7 +49,7 @@ int scoreSlot(const Field& field, const Card& c, int row, int slot) {
             // check if card will force a response
             if (across.isNull()) {
                 // check card "pressure" if card is damage dealing
-                grade += c.getAttack() < 3 ? c.getAttack() : 3; // min(c.getAttack(), 3) essentially limit to 3 max
+                grade += std::min(c.getAttack(), 3); // essentially limit to 3 max
             }
         }
         else {
@@ -73,8 +76,9 @@ int scoreSlot(const Field& field, const Card& c, int row, int slot) {
 } // namespace end
 
 Enemy::Enemy(int matchNumber) : matchNumber_(matchNumber), generator_(1 + (matchNumber_ - 1) * MODIFIER_FACTOR_PER_MATCH, true){
-    budget_ = BASE_STARTING_BUDGET + STARTING_BUDGET_GROWTH_PER_MATCH * (matchNumber_ - 1);
-    budgetPerRound_ = BASE_BUDGET_PER_ROUND + (matchNumber_ - 1)*BUDGET_PER_ROUND_GROWTH_PER_MATCH + 0.0001f;
+    budget_ = BASE_STARTING_BUDGET + STARTING_BUDGET_GROWTH_PER_MATCH * static_cast<int>((matchNumber_ - 1) + 0.001f);
+    budgetPerRound_ = BASE_BUDGET_PER_ROUND + static_cast<int>((matchNumber_ - 1)*BUDGET_PER_ROUND_GROWTH_PER_MATCH + 0.001f);
+    minCardValue_ = BASE_MIN_CARD_VALUE + static_cast<int>((matchNumber_ - 1) * MIN_CARD_VALUE_GROWTH_PER_MATCH + 0.001f);
 }
 
 void Enemy::placeStartingCards(Field& field) {
@@ -109,10 +113,11 @@ void Enemy::placeQueueCards(Field& field) {
     }
     budget_ += budgetPerRound_;
 
-    while (!emptySlots.empty()) {
+    while (!emptySlots.empty() && budget_ >= minCardValue_) {
         int share = budget_ / static_cast<int>(emptySlots.size());
-        Card c = generator_.generateCard(share / 2, budget_);
-        if (c.isNull()) break;
+        int minValue = std::max(minCardValue_ + RandomUtil::randIntRange(0, 4) - 2, share / 2); // add some randomness
+        Card c = generator_.generateCard(minValue, budget_);
+        if (c.isNull() || c.getBudgetCost() < minCardValue_ - 2) break;
 
         // pick the highest-scoring empty slot (row 1 = queue)
         int pick = 0;

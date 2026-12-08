@@ -65,6 +65,7 @@ const std::vector<int> UPGRADE_WEIGHTS = {
     5,  // MakeGold
     1,  // RandomEdition
     4,  // Delete
+    6,  // SuitChange
 };
 
 } // namespace end
@@ -278,7 +279,14 @@ void Shop::renderCardSelection(ShopItemType itemType) const
                     upgradeCard.Close();
                     upgradeText.Close();
                     break;
-
+                case UpgradeType::SuitChange:
+                    upgradeCard.Open("img/upgrade_temp_suit.png");
+                    upgradeText.Open("img/upgrade_temp_suit_text.png");
+                    upgradeCard.Draw(PACK_SLOT_COORDS[i][0], PACK_SLOT_COORDS[i][1]);
+                    upgradeText.Draw(PACK_SLOT_COORDS[i][0]-21, PACK_SLOT_COORDS[i][1]+2);
+                    upgradeCard.Close();
+                    upgradeText.Close();
+                    break;
                 default:
                     break;
             }
