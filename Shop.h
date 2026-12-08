@@ -112,7 +112,13 @@ public:
 
     /*
     Author: Josh
-
+    Selects an upgrade from the currently opened upgrade pack and stores it for application.
+    Parameters:
+        i: Index of the selected upgrade in packUpgrades_.
+    Returns:
+        true if the upgrade is successfully selected, false otherwise.
+    Requires:
+        0 <= i < packUpgrades_.size()
     */
     bool selectUpgrade(int i);
 
@@ -127,25 +133,43 @@ public:
 
     /*
     Author: Josh
+    Renders the appropriate shop background and items.
+    Parameters:
+        player: Player whose current resources and information are displayed.
+        gameState: Current GUI state, used to determine which shop-related 
+        screen should be rendered.
+        itemType: Type of shop item being displayed or interacted with.
 
     */
     void renderShop(const Player& player, GameState gameState, ShopItemType itemType) const;
 
     /*
     Author: Josh
-
+    Draws a card pack at the specified coordinates.
+    Parameters:
+        x: X-coordinate of the top-left corner of the pack.
+        y: Y-coordinate of the top-left corner of the pack.
+        design: Design number identifying which pack appearance to render.
     */
     void drawCardPack(int x, int y, int design) const;
 
     /*
     Author: Josh
-
+    Draws an upgrade pack at the specified screen coordinates.
+    Parameters:
+        x: X-coordinate of the top-left corner of the pack.
+        y: Y-coordinate of the top-left corner of the pack.
+        design: Design number identifying which pack appearance to render.
     */
     void drawUpgradePack(int x, int y, int design) const;
 
     /*
     Author: Josh
-
+    Draws a permanent upgrade at the specified screen coordinates.
+    Parameters:
+        x: X-coordinate of the top-left corner of the upgrade.
+        y: Y-coordinate of the top-left corner of the upgrade.
+        design: String identifying which permanent upgrade appearance to render.
     */
     void drawUpgradePermanent(int x, int y, std::string design) const;
 private:
@@ -182,17 +206,17 @@ private:
 
     /*
     Author: Josh
-
+    Renders the packs to the screen
     */
     void renderPacks() const;
     /*
     Author: Josh
-    
+    enders the permanent upgrade to the screen
     */
     void renderPermanentUpgrade() const;
     /*
     Author: Josh
-    
+    Renders the selection screen for either cards or ugprades in a pack
     */
     void renderCardSelection(ShopItemType itemType) const;
 
