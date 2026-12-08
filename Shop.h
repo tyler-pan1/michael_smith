@@ -197,14 +197,14 @@ private:
     void renderCardSelection(ShopItemType itemType) const;
 
     /*
-    Loops through hand, checking if the currently selected upgrade is able to be applied to each.
+    Loops through hand_, checking if the currently selected upgrade is able to be applied to each.
     If it can be applied, setGrayout(false) on the card,
     otherwise, setGrayout(true).
     Card rendering handles the actual grey out visual
     */
     void greyoutCards();
     /*
-    Loops through hand, calling setGrayout(false) on all cards in the vector
+    Loops through hand_, calling setGrayout(false) on all cards in the vector
     */
     void resetGreyoutCards();
 
