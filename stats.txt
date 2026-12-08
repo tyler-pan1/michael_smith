@@ -1,7 +1,7 @@
-wins 54
-losses 2
-damDealt 1195
-damTaken 425
-energyUsed 872
-cardsPlayed 289
-cardsSacrificed 40
+wins 1
+losses 1
+damDealt 37
+damTaken 28
+energyUsed 33
+cardsPlayed 9
+cardsSacrificed 4

@@ -254,10 +254,12 @@ int main()
         // -------------- WIN SCREEN ------------------
         if (gameState == GameState::WIN_SCREEN) {
             LCD.Update();
+            gui.loadDataIntoGui(stats);
             waitForButtonPress(gui);
         }
         if (gameState == GameState::LOSE_SCREEN) {
             LCD.Update();
+            gui.loadDataIntoGui(stats);
             waitForButtonPress(gui);
         }
 

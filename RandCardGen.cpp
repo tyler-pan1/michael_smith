@@ -20,6 +20,7 @@ namespace {
     const int HOLOGRAPHIC = 80;
     const int POLYCHROME = 50;
 }
+
 RandCardGen::RandCardGen(float modifierFactor, bool forEnemy): modifierFactor_(modifierFactor), forEnemy_(forEnemy) {
     if (modifierFactor < 0) throw std::logic_error("cannot instantiate RandCardGen with negative modifierFactor");
     updateWeights();
