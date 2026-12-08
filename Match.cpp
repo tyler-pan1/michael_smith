@@ -18,7 +18,7 @@ const float SPADES_TIME_BETWEEN_ATTACKS = 0.1f;
 
 // reward constants
 const int BASE_REWARD = 5;
-const int CHALLENGE_REWARD = 2;
+const int CHALLENGE_REWARD = 4;
 const int HOARDER_MAX_CARDS = 5;
 const int SPEEDRUN_MAX_ROUNDS = 5;
 const int COINS_PER_GOLD = 3;

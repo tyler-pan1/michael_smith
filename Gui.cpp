@@ -59,8 +59,9 @@ Gui::Gui(){
     fieldGuiButtons_.createButton(ButtonType::END_TURN, {229, 153, 310, 173}); // end turn
 
     // Tutorial
-    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {268, 225, 316, 235}); // next tutorial page
-    tutorialButtons_.createButton(ButtonType::MAIN_MENU, {301, 12, 307, 18}); // Main Menu
+    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {0, 0, 268, 240}); // next tutorial page
+    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {268, 15, 320, 240}); // next tutorial page
+    tutorialButtons_.createButton(ButtonType::MAIN_MENU, {300, 10, 308, 19}); // Main Menu
     
     // Credits
     creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 18}); // Main menu
