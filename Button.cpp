@@ -12,11 +12,6 @@ void Button::createButton(ButtonType type, const ButtonCoords& coords, int index
     buttons_.push_back({type, coords, index});
 }
 
-void Button::clearButtons() {
-    // clears the vector
-    buttons_.clear();
-}
-
 ButtonPress Button::getPressed(int clickX, int clickY) {
     // iterate through all buttons
     for (const Entry& button : buttons_) {
