@@ -167,7 +167,7 @@ public:
     Parameters:
         stats: FileData struct containing the statistics from the match.
     */
-    void goToLoseScreen(FileData stats);
+    void goToLoseScreen(FileData stats, int roundNumber);
 
 private:
     // new button sets for each state

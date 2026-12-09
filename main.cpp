@@ -231,7 +231,7 @@ int main()
                         } else {
                             stats.losses++;
                             statsRun.losses++;
-                            gui.goToLoseScreen(statsRun);
+                            gui.goToLoseScreen(statsRun, player.getMatchNumber());
                             // FEHImage background;
                             // background.Open("img/menu_match_defeat.png");
                             // background.Draw(0, 0);

@@ -31,6 +31,7 @@ const int winTotalCoords[2] = {winXCoord, 170};
 
 // defeat screen number coordinate constants
 const int defeatXCoord = 263;
+const int roundNumberLostCoords[2] = {defeatXCoord, 84};
 const int defeatDamTakenCoords[2] = {defeatXCoord, 97};
 const int defeatDamDealtCoords[2] = {defeatXCoord, 110};
 const int defeatEnergyUsedCoords[2] = {defeatXCoord, 123};
@@ -453,14 +454,15 @@ void Gui::goToWinScreen(const PayoutBreakdown& payout, const int roundNum) {
     writeNumber(payout.total, "gui_", winTotalCoords, winTotalCoords, 5, 1, 0);
 }
 
-void Gui::goToLoseScreen(FileData stats) {
+void Gui::goToLoseScreen(FileData stats, int roundNumber) {
     state_ = GameState::LOSE_SCREEN;
     FEHImage background;
     background.Open("img/menu_match_defeat.png");
     background.Draw(0, 0);
     background.Close();
-    writeNumber(stats.damDealt, "gui_", defeatDamTakenCoords, defeatDamTakenCoords, 5, 1, 1);
-    writeNumber(stats.damTaken, "gui_", defeatDamDealtCoords, defeatDamDealtCoords, 5, 1, 1);
+    writeNumber(roundNumber, "gui_", roundNumberLostCoords, roundNumberLostCoords, 5, 1, 1);
+    writeNumber(stats.damTaken, "gui_", defeatDamTakenCoords, defeatDamTakenCoords, 5, 1, 1);
+    writeNumber(stats.damDealt, "gui_", defeatDamDealtCoords, defeatDamDealtCoords, 5, 1, 1);
     writeNumber(stats.energyUsed, "gui_", defeatEnergyUsedCoords, defeatEnergyUsedCoords, 5, 1, 1);
     writeNumber(stats.cardsPlayed, "gui_", defeatCardsPlayed, defeatCardsPlayed, 5, 1, 1);
     writeNumber(stats.cardsSacrificed, "gui_", defeatCardsSacrificed, defeatCardsSacrificed, 5, 1, 1);
