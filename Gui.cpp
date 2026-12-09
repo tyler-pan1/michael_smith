@@ -60,11 +60,11 @@ Gui::Gui(){
 
     // Tutorial
     tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {0, 0, 268, 240}); // next tutorial page
-    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {268, 15, 320, 240}); // next tutorial page
-    tutorialButtons_.createButton(ButtonType::MAIN_MENU, {300, 10, 308, 19}); // Main Menu
+    tutorialButtons_.createButton(ButtonType::TUTORIAL_NEXT, {268, 20, 320, 240}); // next tutorial page
+    tutorialButtons_.createButton(ButtonType::MAIN_MENU, {301, 12, 308, 19}); // Main Menu
     
     // Credits
-    creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 18}); // Main menu
+    creditsButtons_.createButton(ButtonType::MAIN_MENU, {297, 13, 303, 19}); // Main menu
 
     // buttons for each card in hand
     handButtons_.createButton(ButtonType::HAND, {8, 197, 23, 233}, 0); // 0-based indexing; Farthest left
