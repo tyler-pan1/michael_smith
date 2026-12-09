@@ -416,6 +416,10 @@ void Card::setSelect(bool selected) {
     selected_ = selected;
 }
 
+bool Card::getSelect() const{
+    return selected_;
+}
+
 void Card::setGreyout(bool greyout) {
     greyout_ = greyout;
 }

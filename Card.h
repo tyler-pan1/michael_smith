@@ -148,6 +148,7 @@ public:
     int getBudgetCost() const;
     // ensures selected_ = selected
     void setSelect(bool selected);
+    bool getSelect() const;
     // ensures greyout_ = greyout
     void setGreyout(bool greyout);
 private:

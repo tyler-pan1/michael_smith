@@ -236,6 +236,19 @@ Card Field::sacrifice(int pos) {
         throw std::logic_error("cannot sacrifice from position: " + std::to_string(pos));
     }
     Card c = playerFieldCards[pos];
-    playerFieldCards[pos] = Card();
-    return c;
+    if (c.getSelect()) {
+        playerFieldCards[pos] = Card();
+        return c;
+    }
+    return Card();
+}
+
+void Field::setSelectedIndex(int i) {
+    playerFieldCards[i].setSelect(true);
+}
+
+void Field::clearSelected() {
+    for (int i = 0; i < 4; i++) {
+        playerFieldCards[i].setSelect(false);
+    }
 }

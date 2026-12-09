@@ -154,6 +154,10 @@ public:
     returns killed player cards to playerKilled
     */
     int enemyHit(int slot, int target, std::vector<Card>& playerKilled);
+
+    void setSelectedIndex(int i);
+
+    void clearSelected();
 };
 
 #endif

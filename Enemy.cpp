@@ -13,7 +13,7 @@ namespace {
     const float BUDGET_PER_ROUND_GROWTH_PER_MATCH = 0.67f;
     const float MODIFIER_FACTOR_PER_MATCH = 0.15f;
     const int BASE_MIN_CARD_VALUE = 5;               // plain 2 of Clubs
-    const float MIN_CARD_VALUE_GROWTH_PER_MATCH = 0.67f;
+    const float MIN_CARD_VALUE_GROWTH_PER_MATCH = 0.50f;
 
 /*
 Created this function cuz the enemy is too stupid, so I wanted to give it some rhyme

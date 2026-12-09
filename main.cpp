@@ -170,9 +170,18 @@ int main()
                     else if (!field.getPlayerFieldCard(buttonIndex).isNull()) {
                         // if a card exists in the current slot, sacrifice and gain energy for sacrificing
                         Card s = field.sacrifice(buttonIndex);
-                        match.setEnergy(match.getEnergy() + s.getCost());
-                        discard.push_back(s);
-                        match.incrementSacrifice();
+                        if (s.getSelect()){
+                            match.setEnergy(match.getEnergy() + s.getCost());
+                            discard.push_back(s);
+                            match.incrementSacrifice();
+                        }
+                        else {
+                            field.clearSelected();
+                            field.setSelectedIndex(buttonIndex);
+                        }
+                    }
+                    else {
+                        field.clearSelected();
                     }
                 }
                 else if (buttonType == ButtonType::END_TURN) {
@@ -185,6 +194,7 @@ int main()
                     match.setEnergy(match.getEnergy() + player.getEnergyPerRound() + field.diamondCount());
                     match.addCardsLost(static_cast<int>(playerKilled.size()));
                     WinLoseState result = match.getWinLoseState();
+                    field.clearSelected();
                     if (result != WinLoseState::None) {
                         // get gold count
                         int numGold = field.goldCount();
@@ -236,12 +246,12 @@ int main()
                     }
                     match.setRoundNumber(match.getRoundNumber()+1);
                 }
-
                 // Set card to null
                 selectedCard = Card();
                 // check if click occured on a card in hand
                 if (buttonType == ButtonType::HAND){
                     // Check to see if we're selecting a spot that isn't part of the hand
+                    field.clearSelected();
                     if ((match.getHand().size()) > buttonIndex) {
                         selectedCard = match.getHand().at(buttonIndex);
                         match.highlightCard(buttonIndex);
