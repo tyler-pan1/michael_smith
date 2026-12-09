@@ -7,10 +7,10 @@
 #include "RandomUtil.h"
 
 namespace {
-    const int BASE_STARTING_BUDGET = 12;
-    const int BASE_BUDGET_PER_ROUND = 7;
-    const float STARTING_BUDGET_GROWTH_PER_MATCH = 2.0f;
-    const float BUDGET_PER_ROUND_GROWTH_PER_MATCH = 1.0f;
+    const int BASE_STARTING_BUDGET = 11;
+    const int BASE_BUDGET_PER_ROUND = 6;
+    const float STARTING_BUDGET_GROWTH_PER_MATCH = 1.5f;
+    const float BUDGET_PER_ROUND_GROWTH_PER_MATCH = 0.67f;
     const float MODIFIER_FACTOR_PER_MATCH = 0.15f;
     const int BASE_MIN_CARD_VALUE = 5;               // plain 2 of Clubs
     const float MIN_CARD_VALUE_GROWTH_PER_MATCH = 0.67f;
@@ -116,6 +116,7 @@ void Enemy::placeQueueCards(Field& field) {
     while (!emptySlots.empty() && budget_ >= minCardValue_) {
         int share = budget_ / static_cast<int>(emptySlots.size());
         int minValue = std::max(minCardValue_ + RandomUtil::randIntRange(0, 4) - 2, share / 2); // add some randomness
+        minValue = std::min(minValue, budget_ - 1);
         Card c = generator_.generateCard(minValue, budget_);
         if (c.isNull() || c.getBudgetCost() < minCardValue_ - 2) break;
 

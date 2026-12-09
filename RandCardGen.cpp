@@ -40,7 +40,7 @@ std::vector<int> RandCardGen::fittingRanks(Suit s, Enhancement en, Edition ed, i
 
 Card RandCardGen::generateCard(int min, int max) const {
     if (max < 0) throw std::logic_error("cannot form card with budget < 0");
-    if (max < min) throw std::logic_error("cannot generate card: min > max");
+    if (max < min) throw std::logic_error("cannot create card: max < min");
     if (max == 0) return Card();
     std::vector<int> acceptableList;
     Suit s = Suit::Clubs;
