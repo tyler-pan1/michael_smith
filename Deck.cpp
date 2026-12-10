@@ -3,6 +3,8 @@
 #include "RandomUtil.h"
 #include <stdexcept>
 #include <vector>
+#include "math.h"
+#include <string>
 
 Deck::Deck() {
     for (int i = 1; i <= 13; i++) {
@@ -45,4 +47,15 @@ std::vector<Card> Deck::drawHand(int n) {
         hand.push_back(drawCard());
     }
     return hand;
+}
+
+void Deck::printDeck(){
+    int maxCardsInLine = 19;
+    for (int i = 0; i< static_cast<int>(cards_.size()); i++) {
+        // because int division, I SHOULDN'T need floor, but just to be safe
+        // add +1 so no divide by 0
+        int layer = std::floor((i+1)/(maxCardsInLine+1));
+        Card card = cards_.at(i);
+        card.draw(16*(i%maxCardsInLine), (25*layer));
+    }
 }

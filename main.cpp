@@ -20,6 +20,7 @@ int buttonIndex;
 int buttonType;
 Player player;
 FileData statsRun;
+bool printDeckAtEndOfRun = true;
 
 /*
 Author: Josh
@@ -52,16 +53,16 @@ resets the stats for the current run as well
 void resetGame(){
     player = Player();
     statsRun = {0,0,0,0,0,0,0};
-    // Card c = Card(1, Suit::Diamonds, Enhancement::Glass);
-    // for (int i = 0; i<2; i++){
+    // Card c = Card(1, Suit::Diamonds, Enhancement::Glass, Edition::Polychrome);
+    // for (int i = 0; i<4; i++){
     //     player.getDeck().add(c);
     // }
     //     c = Card(3, Suit::Hearts, Enhancement::Stone);
-    // for (int i = 0; i<2; i++){
+    // for (int i = 0; i<4; i++){
     //     player.getDeck().add(c);
     // }
     //     c = Card(6, Suit::Spades, Enhancement::Glass);
-    // for (int i = 0; i<2; i++){
+    // for (int i = 0; i<4; i++){
     //     player.getDeck().add(c);
     // }
 }
@@ -231,7 +232,9 @@ int main()
                         } else {
                             stats.losses++;
                             statsRun.losses++;
+                            field.clear();
                             gui.goToLoseScreen(statsRun, player.getMatchNumber());
+                            if (printDeckAtEndOfRun){player.getDeck().printDeck();}
                             // FEHImage background;
                             // background.Open("img/menu_match_defeat.png");
                             // background.Draw(0, 0);

@@ -46,6 +46,8 @@ public:
     draw until size() == 0 then return the drawn cards
     */
     std::vector<Card> drawHand(int n);
+
+    void printDeck(); 
 private:
     // actual vector container for all cards in the deck
     std::vector<Card> cards_;
